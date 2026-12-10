@@ -6,8 +6,8 @@
 // =====================================================================
 window.CONFIG = {
   // Supabase > Project Settings > API (ou botão "Connect"): Project URL
-  supabaseUrl: '',
+  supabaseUrl: 'https://tjknurnjrdtcrlrpdjgz.supabase.co',
 
   // Supabase > Project Settings > API Keys: "Publishable key" (ou a antiga "anon public")
-  supabaseKey: ''
+  supabaseKey: 'sb_publishable_jexlbCVdBtAT6uHRVZAspg_qXW8yNh5'
 };
