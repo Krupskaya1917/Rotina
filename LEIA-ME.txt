@@ -1,0 +1,94 @@
+ROTINA E ESTUDOS (versão 3)
+Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
+É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 3
+- Dicionário: campos novos (tipo, cada caractere, observações) e o botão
+  "Colar lista", que aceita linhas copiadas direto de uma planilha.
+- Ao abrir esta versão pela primeira vez, o app adiciona sozinho:
+  - as 60 palavras do caderno (págs. 1 a 6) ao dicionário de chinês;
+  - o edital-base da PRF (edital de 2014) e o do INSS (Técnico do Seguro
+    Social, edital de 2022).
+  Isso acontece uma vez só; abrir de novo não duplica nada.
+
+NOVO NA VERSÃO 2
+- Treino: musculação (A, B e C) e muay thai, com plano da semana, séries,
+  repetições e carga, gráfico de treinos por semana e evolução de carga.
+  A carga já vem com a do último treino.
+- Idiomas: em Ajustes › Idiomas você adiciona outras línguas (por exemplo
+  inglês), cada uma com dicionário e unidades próprias.
+- Editais:
+  - "Adicionar edital" aceita edital publicado ou PREVISTO (usando o
+    conteúdo de um edital anterior como base).
+  - Quando o edital novo sair, abra o concurso e toque em
+    "Atualizar com o edital novo": o que você já estudou continua marcado,
+    os tópicos novos entram, e os que saíram ficam marcados como
+    "fora do edital".
+  - Tópicos iguais aos de outro edital (por exemplo, Português da PRF e do
+    Coren) aproveitam o que você já estudou.
+- Sincronização: com o banco no Supabase, celular e computador veem os
+  mesmos dados.
+
+ARQUIVOS (todos soltos na mesma pasta do repositório)
+  index.html, config.js, sw.js, manifest.webmanifest,
+  icon-192.png, icon-512.png, apple-touch-icon.png
+  rotina.sql e LEIA-ME.txt podem ir junto (não atrapalham).
+
+======================================================================
+1. ATUALIZAR O APP NO GITHUB
+======================================================================
+No repositório Rotina: Add file › Upload files › arraste todos os arquivos
+› Commit changes. Os arquivos com o mesmo nome são substituídos.
+Seus dados do aparelho continuam lá: o app novo aproveita tudo.
+
+======================================================================
+2. CRIAR O BANCO DO ROTINA NO SUPABASE (uns 10 minutos, gratuito)
+======================================================================
+1. supabase.com › Start your project (dá para entrar com a conta do GitHub).
+2. New project:
+   - Nome: rotina
+   - Database password: crie uma senha forte e guarde. Ela NÃO vai no app.
+   - Region: South America (São Paulo)
+   O plano gratuito permite 2 projetos ativos.
+3. SQL Editor › New query › cole TODO o conteúdo de rotina.sql › Run.
+   Deve aparecer "Success".
+4. Crie o seu usuário: Authentication › Users › Add user › Create new user.
+   E-mail e senha à sua escolha. Marque "Auto Confirm User".
+   É com eles que você entra no app.
+5. Feche o cadastro para mais ninguém: Authentication › Sign In / Providers ›
+   desligue "Allow new users to sign up" › Save.
+6. Pegue os dois dados em Project Settings › API Keys (ou botão "Connect"):
+   - Project URL (algo como https://abcdefgh.supabase.co)
+   - Publishable key (começa com sb_publishable_) ou a antiga "anon public"
+   NUNCA use a "secret key" nem a "service_role".
+
+======================================================================
+3. LIGAR O APP AO BANCO
+======================================================================
+No GitHub, abra o config.js do repositório Rotina › ícone de lápis (Edit) ›
+preencha os dois campos › Commit changes:
+   supabaseUrl: 'https://SEU-PROJETO.supabase.co',
+   supabaseKey: 'sb_publishable_...'
+(Esses dois valores não são senhas. Ficar visíveis no GitHub não expõe
+seus dados: o acesso depende do login.)
+
+Depois, em cada aparelho: abra o app › Ajustes › Sincronização ›
+entre com o e-mail e a senha do passo 2.4.
+- No primeiro aparelho, os dados que já estavam nele vão para a nuvem.
+- Nos outros, o app baixa os dados da nuvem.
+
+======================================================================
+NO DIA A DIA
+======================================================================
+- Cada mudança vai para a nuvem em poucos segundos, e o app busca as
+  novidades quando você volta para ele.
+- Se dois aparelhos mudarem ao mesmo tempo, vale a mudança mais recente.
+- Sem internet, o app continua funcionando e sincroniza quando a conexão
+  voltar.
+- Projeto gratuito sem nenhum uso por 7 dias é PAUSADO pelo Supabase (os
+  dados não se perdem). Se a sincronização parar, entre em supabase.com e
+  clique em "Restore project".
+- Ajustes › Seus dados › Exportar backup: uma cópia extra, por garantia.
+
+ATUALIZAR NO FUTURO
+- Envie os arquivos novos, MENOS o config.js (o seu já está preenchido).

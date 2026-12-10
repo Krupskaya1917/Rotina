@@ -117,6 +117,7 @@ details>summary::-webkit-details-marker{display:none}
 <nav class="nav" aria-label="Navegação" id="nav"></nav>
 <div id="foco"></div>
 <div id="folha"></div>
+<script src="config.js"></script>
 <script>
 'use strict';
 /* ============ constantes ============ */
@@ -140,6 +141,19 @@ const DIF = {
 const MODOS = { cheio: 'Cheio', normal: 'Normal', livre: 'Livre', pausa: 'Pausa', fimdesemana: 'Fim de semana' };
 const ETAPAS_PROJ = ['Ideia','Referências','Storyboard','Animação','Finalização','Publicado'];
 const CATS = ['Casa','Cachorros','Carro','Pessoal'];
+const TIPOS_PALAVRA = ['Substantivo', 'Verbo', 'Adjetivo', 'Advérbio', 'Pronome', 'Preposição', 'Conjunção', 'Partícula', 'Pergunta', 'Expressão', 'Outro'];
+/* conteúdo enviado pela Carolina em 10/12/2026: vocabulário do caderno e editais-base */
+const PACOTES = [{"id": "pacote-2026-12-10", "lingua": "Chinês", "palavras": [{"termo": "我", "pron": "wǒ", "signif": "eu", "partes": "", "tipo": "Pronome", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "你", "pron": "nǐ", "signif": "você", "partes": "", "tipo": "Pronome", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "他", "pron": "tā", "signif": "ele", "partes": "亻= radical de pessoa", "tipo": "Pronome", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "她", "pron": "tā", "signif": "ela", "partes": "女 = radical de mulher", "tipo": "Pronome", "obs": "Mesma pronúncia de 他; só a escrita muda.", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "们", "pron": "men", "signif": "sufixo de plural (pessoas)", "partes": "亻 pessoa + 门 porta (dá o som)", "tipo": "Partícula", "obs": "Tom neutro, sem acento. 我们 wǒmen = nós · 你们 nǐmen = vocês · 他们 tāmen = eles", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "公司", "pron": "gōngsī", "signif": "empresa", "partes": "公 público + 司 administrar", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "工", "pron": "gōng", "signif": "trabalho, mão de obra", "partes": "", "tipo": "Substantivo", "obs": "Sozinho é mais \"trabalho/operário\". Para o verbo trabalhar, use 工作.", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "给", "pron": "gěi", "signif": "para; dar", "partes": "", "tipo": "Preposição", "obs": "给我 gěi wǒ = para mim · 给我打电话 gěi wǒ dǎ diànhuà = me ligue", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "打电话", "pron": "dǎ diànhuà", "signif": "telefonar", "partes": "打 bater + 电 elétrico + 话 palavra, fala", "tipo": "Expressão", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "可以", "pron": "kěyǐ", "signif": "poder (ter permissão)", "partes": "可 aprovar, poder + 以 com, por meio de", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "发", "pron": "fā", "signif": "enviar (e-mail, mensagem)", "partes": "", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "叫", "pron": "jiào", "signif": "chamar(-se)", "partes": "", "tipo": "Verbo", "obs": "我叫Carolina。 Wǒ jiào Carolina. = Eu me chamo Carolina.", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "是", "pron": "shì", "signif": "ser", "partes": "", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "有", "pron": "yǒu", "signif": "ter (posse)", "partes": "", "tipo": "Verbo", "obs": "A negação é 没有 méiyǒu, nunca 不有.", "licao": "Caderno, pág. 1", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "不", "pron": "bù", "signif": "não", "partes": "", "tipo": "Advérbio", "obs": "Vem antes de verbos, adjetivos e advérbios. Vira bú antes de 4º tom: 不是 bú shì.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "说", "pron": "shuō", "signif": "falar", "partes": "讠= radical de fala", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "巴西人", "pron": "Bāxīrén", "signif": "brasileiro(a)", "partes": "巴西 Brasil (imita o som) + 人 pessoa", "tipo": "Substantivo", "obs": "西 sozinho = oeste.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "汉语", "pron": "Hànyǔ", "signif": "língua chinesa", "partes": "汉 dinastia Han + 语 língua", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "多", "pron": "duō", "signif": "muitos, mais", "partes": "", "tipo": "Adjetivo", "obs": "Oposto de 少.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "少", "pron": "shǎo", "signif": "pouco; faltar", "partes": "", "tipo": "Adjetivo", "obs": "Oposto de 多.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "多少", "pron": "duōshao", "signif": "quanto(s)?", "partes": "多 muito + 少 pouco", "tipo": "Pergunta", "obs": "O 少 fica em tom neutro aqui.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "很", "pron": "hěn", "signif": "muito", "partes": "", "tipo": "Advérbio", "obs": "Liga sujeito e adjetivo: 我很好 wǒ hěn hǎo = estou bem.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "这", "pron": "zhè", "signif": "este, isto", "partes": "", "tipo": "Pronome", "obs": "Oposto: 那 nà = aquele, aquilo.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "大学", "pron": "dàxué", "signif": "universidade", "partes": "大 grande + 学 estudar", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "认识", "pron": "rènshi", "signif": "conhecer (alguém), reconhecer", "partes": "认 reconhecer + 识 conhecimento (shí)", "tipo": "Verbo", "obs": "识 fica em tom neutro aqui. Para \"saber\" um fato, o mais comum é 知道 zhīdào.", "licao": "Caderno, pág. 2", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "工作", "pron": "gōngzuò", "signif": "trabalhar; trabalho", "partes": "工 trabalho + 作 fazer", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "文学", "pron": "wénxué", "signif": "literatura", "partes": "文 escrita + 学 estudo", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "进出口", "pron": "jìnchūkǒu", "signif": "importação e exportação", "partes": "进 entrar + 出 sair + 口 boca, porta", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "学校", "pron": "xuéxiào", "signif": "escola", "partes": "学 estudar + 校 escola", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "号码", "pron": "hàomǎ", "signif": "número", "partes": "号 nome, número + 码 sinal que representa um número", "tipo": "Substantivo", "obs": "码 tem o radical 石 (pedra) à esquerda, não é 马 (cavalo).", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "电话号码", "pron": "diànhuà hàomǎ", "signif": "número de telefone", "partes": "电话 telefone + 号码 número", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "在", "pron": "zài", "signif": "estar (em), existir", "partes": "", "tipo": "Verbo", "obs": "Diz onde algo está: 你在哪儿？ Nǐ zài nǎr? = Onde você está?", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "哪儿", "pron": "nǎr", "signif": "onde?", "partes": "哪 qual + 儿 criança (aqui só acrescenta o som \"r\")", "tipo": "Pergunta", "obs": "Mesmo sentido de 哪里 nǎlǐ.", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "那里", "pron": "nàli", "signif": "lá, ali", "partes": "那 aquilo + 里 dentro, lugar", "tipo": "Pronome", "obs": "Não é \"onde\": onde é 哪里/哪儿 (nǎ, 3º tom). 那 nà, 4º tom = aquilo.", "licao": "Caderno, pág. 3", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "的", "pron": "de", "signif": "de (partícula de posse)", "partes": "", "tipo": "Partícula", "obs": "Tom neutro. 我的 wǒ de = meu, minha · 你的电脑 nǐ de diànnǎo = o seu computador", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "你好", "pron": "nǐ hǎo", "signif": "olá", "partes": "你 você + 好 bom (好 = 女 mulher + 子 criança)", "tipo": "Expressão", "obs": "Dois 3º tons seguidos: o primeiro vira 2º na fala, então soa \"ní hǎo\".", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "谢谢", "pron": "xièxie", "signif": "obrigado(a)", "partes": "", "tipo": "Expressão", "obs": "O segundo 谢 fica em tom neutro.", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "不客气", "pron": "bú kèqi", "signif": "de nada", "partes": "不 não + 客 hóspede + 气 ar", "tipo": "Expressão", "obs": "不 vira bú porque vem antes de kè (4º tom). Literalmente: \"não faça cerimônia\".", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "高兴", "pron": "gāoxìng", "signif": "feliz, contente", "partes": "高 alto + 兴 humor, entusiasmo", "tipo": "Adjetivo", "obs": "认识你很高兴。 Rènshi nǐ hěn gāoxìng. = Prazer em te conhecer.", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "系", "pron": "xì", "signif": "departamento (de faculdade)", "partes": "", "tipo": "Substantivo", "obs": "文学系 wénxué xì = departamento de literatura", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "可是", "pron": "kěshì", "signif": "mas, porém", "partes": "可 poder + 是 ser", "tipo": "Conjunção", "obs": "", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "什么", "pron": "shénme", "signif": "o quê? qual?", "partes": "", "tipo": "Pergunta", "obs": "Sozinho ou antes do substantivo: 你叫什么名字？ Nǐ jiào shénme míngzi? = Qual é o seu nome? 么 fica em tom neutro.", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "电脑", "pron": "diànnǎo", "signif": "computador", "partes": "电 elétrico + 脑 cérebro, cabeça", "tipo": "Substantivo", "obs": "Literalmente \"cérebro elétrico\".", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "电视", "pron": "diànshì", "signif": "televisão", "partes": "电 elétrico + 视 olhar, ver", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "电影", "pron": "diànyǐng", "signif": "filme (cinema)", "partes": "电 elétrico + 影 sombra, imagem", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "月", "pron": "yuè", "signif": "mês; lua", "partes": "", "tipo": "Substantivo", "obs": "Meses = número + 月: 一月 yīyuè = janeiro.", "licao": "Caderno, pág. 4", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "电子邮件", "pron": "diànzǐ yóujiàn", "signif": "e-mail", "partes": "电子 eletrônico + 邮 correio + 件 item, carta", "tipo": "Substantivo", "obs": "Combina com 发: 发电子邮件 fā diànzǐ yóujiàn = enviar e-mail.", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "朋友", "pron": "péngyou", "signif": "amigo(a)", "partes": "朋 companheiro (dois 月 lado a lado) + 友 amigo", "tipo": "Substantivo", "obs": "友 fica em tom neutro. 男朋友 nán péngyou = namorado.", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "那", "pron": "nà", "signif": "aquele, aquilo", "partes": "", "tipo": "Pronome", "obs": "Oposto de 这 zhè. Cuidado: 哪 nǎ (3º tom) = qual?", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "请", "pron": "qǐng", "signif": "por favor; convidar", "partes": "", "tipo": "Verbo", "obs": "请坐 qǐng zuò = sente-se, por favor · 请喝茶 qǐng hē chá = tome um chá", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "坐", "pron": "zuò", "signif": "sentar", "partes": "", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "喝", "pron": "hē", "signif": "beber", "partes": "口 boca + 曷 (dá o som)", "tipo": "Verbo", "obs": "", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "茶", "pron": "chá", "signif": "chá", "partes": "艹 radical de planta", "tipo": "Substantivo", "obs": "A palavra \"chá\" do português veio do chinês!", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "哪", "pron": "nǎ", "signif": "qual?", "partes": "", "tipo": "Pergunta", "obs": "Pergunta \"qual\" entre opções: 你是哪国人？ Nǐ shì nǎ guó rén? = De que país você é? Para \"o que\", use 什么.", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "学院", "pron": "xuéyuàn", "signif": "instituto, faculdade", "partes": "学 estudar + 院 pátio, instituição", "tipo": "Substantivo", "obs": "", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "怎么", "pron": "zěnme", "signif": "como?", "partes": "", "tipo": "Pergunta", "obs": "Com tom de surpresa, pode ser \"por que?\". 么 fica em tom neutro. 怎么样 zěnmeyàng = como está? que tal?", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "样", "pron": "yàng", "signif": "aparência, jeito", "partes": "木 árvore + 羊 ovelha (dá o som)", "tipo": "Substantivo", "obs": "一样 yíyàng = igual, parecido. 一 vira yí antes de 4º tom.", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "漂亮", "pron": "piàoliang", "signif": "bonito(a)", "partes": "漂 + 亮 brilhante", "tipo": "Adjetivo", "obs": "亮 fica em tom neutro. 她很漂亮。 Tā hěn piàoliang. = Ela é muito bonita.", "licao": "Caderno, pág. 5", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "喜欢", "pron": "xǐhuan", "signif": "gostar", "partes": "喜 alegria + 欢 alegre", "tipo": "Verbo", "obs": "欢 fica em tom neutro. 我喜欢喝茶。 Wǒ xǐhuan hē chá. = Eu gosto de beber chá.", "licao": "Caderno, pág. 6", "nivel": "HSK 1", "status": "conhecido"}, {"termo": "男", "pron": "nán", "signif": "homem, masculino", "partes": "田 campo + 力 força", "tipo": "Substantivo", "obs": "男人 nánrén = homem · 男朋友 nán péngyou = namorado", "licao": "Caderno, pág. 6", "nivel": "HSK 1", "status": "conhecido"}], "editais": [{"chave": "PRF", "nome": "PRF — Agente Administrativo", "banca": "Funcab (2014)", "base": "edital de 2014 (Funcab, 60 questões de múltipla escolha)", "texto": "# Conhecimentos básicos (24 questões)\nLíngua Portuguesa | Compreensão e interpretação de textos; tipologia textual | 2\nLíngua Portuguesa | Ortografia oficial e acentuação gráfica | 1.5\nLíngua Portuguesa | Emprego das classes de palavras | 1.5\nLíngua Portuguesa | Crase | 1\nLíngua Portuguesa | Sintaxe da oração e do período | 2\nLíngua Portuguesa | Pontuação | 1\nLíngua Portuguesa | Concordância nominal e verbal | 1.5\nLíngua Portuguesa | Regência nominal e verbal | 1.5\nLíngua Portuguesa | Significação das palavras | 1\nLíngua Portuguesa | Redação oficial (Manual de Redação da Presidência) | 1.5\nÉtica e Conduta Pública | Ética e moral; princípios e valores; ética e democracia | 1.5\nÉtica e Conduta Pública | Ética no setor público: Decretos 1.171/1994 e 6.029/2007 | 2\nÉtica e Conduta Pública | Lei 8.112/1990: regime disciplinar | 2\nÉtica e Conduta Pública | Lei 8.429/1992: improbidade administrativa | 1.5\nRaciocínio Lógico | Estruturas lógicas e lógica de argumentação | 2\nRaciocínio Lógico | Lógica proposicional: tabelas-verdade, equivalências, De Morgan e diagramas | 3\nRaciocínio Lógico | Lógica de primeira ordem | 1.5\nRaciocínio Lógico | Princípios de contagem e probabilidade | 2\nRaciocínio Lógico | Operações com conjuntos | 1\nRaciocínio Lógico | Problemas aritméticos, geométricos e matriciais | 2\n# Conhecimentos específicos (36 questões)\nNoções de Direito Constitucional | Constituição: conceito, classificações e princípios fundamentais | 1\nNoções de Direito Constitucional | Direitos e garantias fundamentais | 2.5\nNoções de Direito Constitucional | Organização político-administrativa | 1.5\nNoções de Direito Constitucional | Administração pública e servidores na Constituição | 1.5\nNoções de Direito Constitucional | Poderes Legislativo, Executivo e Judiciário; CNJ | 2.5\nNoções de Direito Constitucional | Funções essenciais à justiça | 1\nNoções de Direito Administrativo | Ato administrativo: requisitos, atributos, espécies, anulação e revogação | 2\nNoções de Direito Administrativo | Controle da administração pública | 1\nNoções de Direito Administrativo | Agentes públicos e processo administrativo | 1.5\nNoções de Direito Administrativo | Poderes da administração | 1.5\nNoções de Direito Administrativo | Princípios, responsabilidade objetiva e improbidade | 1.5\nNoções de Direito Administrativo | Serviços públicos | 1\nNoções de Direito Administrativo | Administração direta e indireta | 1\nNoções de Direito Administrativo | Lei 8.112/1990 | 2.5\nNoções de Direito Administrativo | Licitações e contratos (o edital de 2014 cobrava a Lei 8.666/1993; hoje vale a Lei 14.133/2021) | 2.5\nNoções de Direito Administrativo | Lei 9.784/1999: processo administrativo federal | 1.5\nNoções de Administração | Evolução da administração pública e reforma do Estado; gestão pública x privada | 2\nNoções de Administração | Gestão de pessoas no setor público: planejamento de RH e gestão de desempenho | 2\nNoções de Administração | Comportamento, clima e cultura organizacional; competências; qualidade de vida no trabalho | 2\nNoções de Administração | Estrutura organizacional e departamentalização | 1\nNoções de Administração | Liderança, motivação e satisfação no trabalho | 1\nNoções de Administração | Recrutamento e seleção; análise e descrição de cargos | 1\nNoções de Administração | Educação corporativa e educação a distância | 1\nNoções de Arquivologia | Arquivística: princípios e conceitos | 1\nNoções de Arquivologia | Gestão de documentos e protocolo | 1.5\nNoções de Arquivologia | Classificação, arquivamento e ordenação | 1.5\nNoções de Arquivologia | Tabela de temporalidade | 1\nNoções de Arquivologia | Acondicionamento, armazenamento, preservação e conservação | 1\nNoções de Informática | Editores de texto, planilhas e apresentações | 2\nNoções de Informática | Internet e intranet: conceitos e navegadores | 1.5\nNoções de Informática | Correio eletrônico, grupos de discussão, busca e pesquisa | 1\nNoções de Informática | Sistemas de informação e segurança da informação | 1.5\nLegislação Relativa à PRF | Art. 144 da Constituição Federal | 0.5\nLegislação Relativa à PRF | Art. 20 do Código de Trânsito (Lei 9.503/1997) | 0.5\nLegislação Relativa à PRF | Decreto 1.655/1995 | 1\nLegislação Relativa à PRF | Decreto 6.061/2007 | 1\n"}, {"chave": "INSS", "nome": "INSS — Técnico do Seguro Social", "banca": "Cebraspe (2022)", "base": "edital de 2022 (Cebraspe, 120 itens de certo ou errado)", "texto": "# Conhecimentos básicos (50 itens)\nLíngua Portuguesa | Compreensão e interpretação de textos; tipologia textual | 2\nLíngua Portuguesa | Ortografia oficial e acentuação gráfica | 1.5\nLíngua Portuguesa | Emprego das classes de palavras | 1.5\nLíngua Portuguesa | Crase | 1\nLíngua Portuguesa | Sintaxe da oração e do período | 2\nLíngua Portuguesa | Pontuação | 1\nLíngua Portuguesa | Concordância nominal e verbal | 1.5\nLíngua Portuguesa | Regência nominal e verbal | 1.5\nLíngua Portuguesa | Significação das palavras | 1\nLíngua Portuguesa | Redação oficial (Manual de Redação da Presidência) | 1.5\nÉtica no Serviço Público | Ética no setor público: Decretos 1.171/1994 e 6.029/2007 | 2\nNoções de Direito Constitucional | Direitos e garantias fundamentais | 2.5\nNoções de Direito Constitucional | Administração pública: arts. 37 a 41 da Constituição | 2\nNoções de Direito Administrativo | Estado, governo e administração pública; conceito, fontes e princípios | 1.5\nNoções de Direito Administrativo | Administração direta e indireta | 1\nNoções de Direito Administrativo | Agentes públicos e Lei 8.112/1990 (provimento, vacância, direitos, regime disciplinar) | 3\nNoções de Direito Administrativo | Poderes da administração | 1.5\nNoções de Direito Administrativo | Ato administrativo: validade, atributos, extinção e classificação | 2\nNoções de Direito Administrativo | Serviços públicos | 1\nNoções de Direito Administrativo | Controle, responsabilidade civil do Estado e Lei 8.429/1992 | 2\nNoções de Direito Administrativo | Lei 9.784/1999: processo administrativo federal | 1.5\nNoções de Informática | Internet e intranet: conceitos e navegadores | 1.5\nNoções de Informática | LibreOffice: textos, planilhas e apresentações | 2.5\nNoções de Informática | Windows 7 e 10 | 1\nNoções de Informática | Correio eletrônico | 0.5\nNoções de Informática | Segurança: vírus, worms e derivados | 1\nRaciocínio Lógico-Matemático | Proposições, conectivos e tabela-verdade | 2\nRaciocínio Lógico-Matemático | Tautologia | 1\nRaciocínio Lógico-Matemático | Operações com conjuntos | 1\nRaciocínio Lógico-Matemático | Porcentagem | 1.5\n# Conhecimentos específicos (70 itens)\nSeguridade Social e custeio | Seguridade social: origem, evolução, conceito, organização e princípios constitucionais | 2\nSeguridade Social e custeio | Legislação previdenciária: fontes, aplicação, vigência, hierarquia e interpretação | 1\nSeguridade Social e custeio | RGPS: segurados obrigatórios, filiação e inscrição | 3\nSeguridade Social e custeio | Segurado facultativo, trabalhadores excluídos, empresa e empregador doméstico | 1.5\nSeguridade Social e custeio | Financiamento: receitas e contribuições sociais | 3\nSeguridade Social e custeio | Salário de contribuição | 2.5\nSeguridade Social e custeio | Arrecadação e recolhimento: prazos, juros, multa e atualização | 2\nSeguridade Social e custeio | Decadência, prescrição e crimes contra a seguridade social | 1.5\nSeguridade Social e custeio | Recurso das decisões administrativas | 1\nBenefícios previdenciários | Plano de benefícios: beneficiários, prestações, carência, salário de benefício e renda mensal | 6\nBenefícios previdenciários | Manutenção, perda e restabelecimento da qualidade de segurado | 1.5\nBenefícios previdenciários | Serviço social e reabilitação profissional | 1\nBenefícios previdenciários | Benefícios de legislações especiais (pensões especiais) | 1.5\nBenefícios previdenciários | Seguro-defeso do pescador artesanal | 1\nAssistência social e regimes próprios | LOAS: BPC e Auxílio-Inclusão | 2.5\nAssistência social e regimes próprios | Regimes próprios: certidão de tempo de contribuição, contagem recíproca e compensação | 1.5\nLegislação previdenciária | EC 103/2019 (Reforma da Previdência) | 3\nLegislação previdenciária | LC 142/2013 (aposentadoria da pessoa com deficiência) | 1\nLegislação previdenciária | Leis 8.212/1991 e 8.213/1991 (leitura dirigida) | 4\nLegislação previdenciária | Decreto 3.048/1999 | 2.5\nLegislação previdenciária | IN PRES/INSS 128/2022 | 3\nServidor público | Servidor como agente de desenvolvimento social; saúde e qualidade de vida no serviço público | 1\n"}]}, {"id": "pacote-2026-12-10-inss-tecnico", "editais": [{"chave": "INSS", "nome": "INSS — Técnico do Seguro Social", "banca": "Cebraspe (2022)", "base": "edital de 2022 (Cebraspe, 120 itens de certo ou errado)", "texto": "# Conhecimentos básicos (50 itens)\nLíngua Portuguesa | Compreensão e interpretação de textos; tipologia textual | 2\nLíngua Portuguesa | Ortografia oficial e acentuação gráfica | 1.5\nLíngua Portuguesa | Emprego das classes de palavras | 1.5\nLíngua Portuguesa | Crase | 1\nLíngua Portuguesa | Sintaxe da oração e do período | 2\nLíngua Portuguesa | Pontuação | 1\nLíngua Portuguesa | Concordância nominal e verbal | 1.5\nLíngua Portuguesa | Regência nominal e verbal | 1.5\nLíngua Portuguesa | Significação das palavras | 1\nLíngua Portuguesa | Redação oficial (Manual de Redação da Presidência) | 1.5\nÉtica no Serviço Público | Ética no setor público: Decretos 1.171/1994 e 6.029/2007 | 2\nNoções de Direito Constitucional | Direitos e garantias fundamentais | 2.5\nNoções de Direito Constitucional | Administração pública: arts. 37 a 41 da Constituição | 2\nNoções de Direito Administrativo | Estado, governo e administração pública; conceito, fontes e princípios | 1.5\nNoções de Direito Administrativo | Administração direta e indireta | 1\nNoções de Direito Administrativo | Agentes públicos e Lei 8.112/1990 (provimento, vacância, direitos, regime disciplinar) | 3\nNoções de Direito Administrativo | Poderes da administração | 1.5\nNoções de Direito Administrativo | Ato administrativo: validade, atributos, extinção e classificação | 2\nNoções de Direito Administrativo | Serviços públicos | 1\nNoções de Direito Administrativo | Controle, responsabilidade civil do Estado e Lei 8.429/1992 | 2\nNoções de Direito Administrativo | Lei 9.784/1999: processo administrativo federal | 1.5\nNoções de Informática | Internet e intranet: conceitos e navegadores | 1.5\nNoções de Informática | LibreOffice: textos, planilhas e apresentações | 2.5\nNoções de Informática | Windows 7 e 10 | 1\nNoções de Informática | Correio eletrônico | 0.5\nNoções de Informática | Segurança: vírus, worms e derivados | 1\nRaciocínio Lógico-Matemático | Proposições, conectivos e tabela-verdade | 2\nRaciocínio Lógico-Matemático | Tautologia | 1\nRaciocínio Lógico-Matemático | Operações com conjuntos | 1\nRaciocínio Lógico-Matemático | Porcentagem | 1.5\n# Conhecimentos específicos (70 itens)\nSeguridade Social e custeio | Seguridade social: origem, evolução, conceito, organização e princípios constitucionais | 2\nSeguridade Social e custeio | Legislação previdenciária: fontes, aplicação, vigência, hierarquia e interpretação | 1\nSeguridade Social e custeio | RGPS: segurados obrigatórios, filiação e inscrição | 3\nSeguridade Social e custeio | Segurado facultativo, trabalhadores excluídos, empresa e empregador doméstico | 1.5\nSeguridade Social e custeio | Financiamento: receitas e contribuições sociais | 3\nSeguridade Social e custeio | Salário de contribuição | 2.5\nSeguridade Social e custeio | Arrecadação e recolhimento: prazos, juros, multa e atualização | 2\nSeguridade Social e custeio | Decadência, prescrição e crimes contra a seguridade social | 1.5\nSeguridade Social e custeio | Recurso das decisões administrativas | 1\nBenefícios previdenciários | Plano de benefícios: beneficiários, prestações, carência, salário de benefício e renda mensal | 6\nBenefícios previdenciários | Manutenção, perda e restabelecimento da qualidade de segurado | 1.5\nBenefícios previdenciários | Serviço social e reabilitação profissional | 1\nBenefícios previdenciários | Benefícios de legislações especiais (pensões especiais) | 1.5\nBenefícios previdenciários | Seguro-defeso do pescador artesanal | 1\nAssistência social e regimes próprios | LOAS: BPC e Auxílio-Inclusão | 2.5\nAssistência social e regimes próprios | Regimes próprios: certidão de tempo de contribuição, contagem recíproca e compensação | 1.5\nLegislação previdenciária | EC 103/2019 (Reforma da Previdência) | 3\nLegislação previdenciária | LC 142/2013 (aposentadoria da pessoa com deficiência) | 1\nLegislação previdenciária | Leis 8.212/1991 e 8.213/1991 (leitura dirigida) | 4\nLegislação previdenciária | Decreto 3.048/1999 | 2.5\nLegislação previdenciária | IN PRES/INSS 128/2022 | 3\nServidor público | Servidor como agente de desenvolvimento social; saúde e qualidade de vida no serviço público | 1\n", "substituir": "INSS — Analista do Seguro Social (Administração)"}]}];
+const exT = (nome, series = 3, reps = '10-12') => ({ nome, series, reps });
+const DIVISOES_PADRAO = {
+  A: { nome: 'Treino A · Peito, ombros e tríceps', tipo: 'musculacao', exercicios: [exT('Supino reto'), exT('Supino inclinado com halteres'), exT('Desenvolvimento com halteres'), exT('Elevação lateral', 3, '12-15'), exT('Tríceps na polia'), exT('Prancha', 3, '40 s')] },
+  B: { nome: 'Treino B · Costas e bíceps', tipo: 'musculacao', exercicios: [exT('Puxada frontal'), exT('Remada baixa'), exT('Remada unilateral'), exT('Rosca direta'), exT('Rosca martelo'), exT('Abdominal infra', 3, '15')] },
+  C: { nome: 'Treino C · Pernas', tipo: 'musculacao', exercicios: [exT('Agachamento livre', 4, '8-10'), exT('Leg press 45°'), exT('Cadeira extensora'), exT('Mesa flexora'), exT('Stiff'), exT('Panturrilha em pé', 4, '15')] },
+  MT: { nome: 'Muay thai', tipo: 'muaythai', exercicios: [] },
+};
+const PLANO_PADRAO = { 1: 'A', 2: 'MT', 3: 'B', 4: 'MT', 5: 'C' };
+const FOCOS_MT = ['Técnica', 'Saco e aparador', 'Sparring', 'Condicionamento', 'Misto'];
+const corTreino = (t) => (t === 'muaythai' ? '#E0705A' : t === 'musculacao' ? '#394B9B' : '#49AD33');
 const ICON = {
   hoje: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   concurso: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg>',
@@ -190,6 +204,9 @@ function corenSeed() {
     disciplinas: COREN.map(([bloco, nome, dif, tops, final]) => ({ id: uid(), bloco, nome, dificuldade: dif, final: !!final, topicos: tops.map(([n, h]) => novoTopico(n, h)) })),
   };
 }
+const HSK = ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6'];
+const CEFR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+const novaLingua = (nome, pronLabel, niveis, principal) => ({ id: uid(), nome, pronLabel: pronLabel || 'Pronúncia', niveis: niveis && niveis.length ? niveis : CEFR, principal: !!principal, unidades: [], dicionario: [] });
 const MOTION = [['O que é motion design', 2], ['Conhecendo o After Effects (com o desafio 1.1)', 16], ['Princípios de movimento e design', 11], ['Técnicas de motion graphics estilizado', 16], ['Rigging e animação de personagens', 7], ['Histórias com motion design', 10], ['Expressões', 6]];
 
 function seed() {
@@ -203,7 +220,7 @@ function seed() {
       { id: uid(), nome: 'PRF — Agente Administrativo', banca: '', prova: '', status: 'manutencao', blocos: {}, disciplinas: [] },
       { id: uid(), nome: 'INSS', banca: '', prova: '', status: 'manutencao', blocos: {}, disciplinas: [] }],
     questoes: [],
-    idioma: { nome: 'Chinês', pronLabel: 'Pinyin', unidades: [], dicionario: [] },
+    linguas: [novaLingua('Chinês', 'Pinyin', HSK, true)],
     motion: { modulos: MOTION.map(([nome, total], i) => ({ n: i, nome, total, feitas: 0 })), projetos: [] },
     hobbies: ['Desenhar', 'Assistir série', 'Ouvir podcast', 'Ler'],
     tarefas: [
@@ -211,21 +228,127 @@ function seed() {
       { id: uid(), titulo: 'Lavar o quintal', cat: 'Casa', rec: 'semanal', data: '', hora: '', min: 30, feitaEm: null },
     ],
     semanas: {}, foco: null, cicloTotal: 0,
+    corpo: { plano: PLANO_PADRAO, divisoes: DIVISOES_PADRAO }, treinos: [],
   };
 }
 
 /* ============ estado ============ */
 let memoria = null;
+function migrar(x) {
+  if (!x.linguas) {
+    const old = x.idioma || {};
+    x.linguas = [Object.assign(novaLingua(old.nome || 'Chinês', old.pronLabel || 'Pinyin', HSK, true), { unidades: old.unidades || [], dicionario: old.dicionario || [] })];
+    delete x.idioma;
+  }
+  if (!x.linguas.some((l) => l.principal) && x.linguas[0]) x.linguas[0].principal = true;
+  (x.editais || []).forEach((e) => { e.blocos = e.blocos || {}; });
+  if (!x.corpo) x.corpo = { plano: PLANO_PADRAO, divisoes: DIVISOES_PADRAO };
+  if (!x.treinos) x.treinos = [];
+  return x;
+}
 function carregar() {
   let raw = null;
   try { raw = localStorage.getItem(KEY); } catch (e) { raw = memoria; }
-  if (raw) { try { return JSON.parse(raw); } catch (e) { /* segue */ } }
+  if (raw) { try { return migrar(JSON.parse(raw)); } catch (e) { /* segue */ } }
   return seed();
 }
 let S = carregar();
-function salvar() {
+function localSalvar() {
   const txt = JSON.stringify(S);
   try { localStorage.setItem(KEY, txt); } catch (e) { memoria = txt; }
+}
+function salvar() {
+  S._v = Date.now(); localSalvar();
+  if (NUVEM.logado()) { clearTimeout(sync.timer); sync.timer = setTimeout(() => sincronizar(), 2500); }
+}
+
+/* ============ nuvem: banco próprio do Rotina no Supabase ============ */
+const NUVEM = {
+  chaveSessao: 'rotina.sessao', chaveCfg: 'rotina.nuvem', sessao: null,
+  cfg() {
+    const c = window.CONFIG || {}; let l = {};
+    try { l = JSON.parse(localStorage.getItem(this.chaveCfg)) || {}; } catch (e) { l = {}; }
+    const url = String(c.supabaseUrl || l.url || '').trim().replace(/\/+$/, ''); const key = String(c.supabaseKey || l.key || '').trim();
+    return url && key ? { url, key, doArquivo: !!(c.supabaseUrl && c.supabaseKey) } : null;
+  },
+  carregar() { try { this.sessao = JSON.parse(localStorage.getItem(this.chaveSessao)); } catch (e) { this.sessao = null; } },
+  guardar(x) {
+    if (!x) { this.sessao = null; try { localStorage.removeItem(this.chaveSessao); } catch (e) { /* ok */ } return; }
+    const expira = x.expires_at || Math.floor(Date.now() / 1000) + (x.expires_in || 3600);
+    this.sessao = { access_token: x.access_token, refresh_token: x.refresh_token, expires_at: expira, user: x.user ? { id: x.user.id, email: x.user.email } : this.sessao && this.sessao.user };
+    try { localStorage.setItem(this.chaveSessao, JSON.stringify(this.sessao)); } catch (e) { /* ok */ }
+  },
+  logado() { return !!(this.cfg() && this.sessao && this.sessao.refresh_token); },
+  async auth(caminho, corpo) {
+    const c = this.cfg(); let r;
+    try { r = await fetch(`${c.url}/auth/v1/${caminho}`, { method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }); } catch (e) { throw new Error('Sem conexão com a internet.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(traduzErro(j.error_description || j.msg || j.message || j.error || r.statusText));
+    return j;
+  },
+  async entrar(email, senha) { this.guardar(await this.auth('token?grant_type=password', { email, password: senha })); },
+  async renovar() {
+    if (!this.sessao || !this.sessao.refresh_token) throw new Error('Entre de novo em Ajustes › Sincronização.');
+    if (!this._renovando) this._renovando = this.auth('token?grant_type=refresh_token', { refresh_token: this.sessao.refresh_token }).then((j) => this.guardar(j)).catch((e) => { if (!/conexão/.test(e.message)) this.guardar(null); throw e; }).finally(() => { this._renovando = null; });
+    return this._renovando;
+  },
+  async token() { if (this.sessao.expires_at - 60 < Date.now() / 1000) await this.renovar(); return this.sessao.access_token; },
+  async req(caminho, { metodo = 'GET', corpo, cab = {} } = {}, tentou) {
+    const c = this.cfg(); const h = Object.assign({ apikey: c.key, Authorization: 'Bearer ' + (await this.token()) }, cab);
+    if (corpo !== undefined) h['Content-Type'] = 'application/json';
+    let r;
+    try { r = await fetch(c.url + caminho, { method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo) }); } catch (e) { throw new Error('Sem conexão com a internet.'); }
+    if (r.status === 401 && !tentou) { await this.renovar(); return this.req(caminho, { metodo, corpo, cab }, true); }
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(traduzErro(j.message || j.error || j.msg || r.statusText)); }
+    if (r.status === 204) return null;
+    const t = await r.text(); return t ? JSON.parse(t) : null;
+  },
+  async sair() {
+    try { const c = this.cfg(); if (c && this.sessao) await fetch(`${c.url}/auth/v1/logout`, { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + this.sessao.access_token } }); } catch (e) { /* ok */ }
+    this.guardar(null);
+  },
+};
+function traduzErro(m) {
+  m = String(m || '');
+  if (/invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+  if (/email not confirmed/i.test(m)) return 'E-mail ainda não confirmado no Supabase.';
+  if (/rotina_estado/.test(m)) return 'A tabela do Rotina ainda não existe: rode o arquivo rotina.sql no Supabase.';
+  if (/relation .* does not exist|could not find the table|schema cache/i.test(m)) return 'Falta uma tabela no banco: rode o arquivo rotina.sql no Supabase.';
+  if (/jwt expired/i.test(m)) return 'Sessão expirada. Entre de novo.';
+  return m || 'Erro desconhecido.';
+}
+const novoUuid = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
+const sync = { estado: 'off', quando: null, msg: '', rodando: false, timer: null };
+function temUso(x) { return (x.sessoes && x.sessoes.length) || (x.treinos && x.treinos.length) || Object.values(x.dias || {}).some((d) => d.min && Object.keys(d.min).length); }
+function digitando() { const a = document.activeElement; return a && /INPUT|TEXTAREA|SELECT/.test(a.tagName); }
+async function subirEstado() {
+  const agora = new Date().toISOString(); const v = S._v;
+  S._base = Date.parse(agora); S._sync = v;
+  await NUVEM.req('/rest/v1/rotina_estado?on_conflict=user_id', { metodo: 'POST', corpo: { user_id: NUVEM.sessao.user.id, dados: S, atualizado_em: agora }, cab: { Prefer: 'resolution=merge-duplicates,return=minimal' } });
+  localSalvar();
+}
+function adotar(dados, rt) {
+  const foco = S.foco; S = migrar(dados); if (foco && !S.foco) S.foco = foco;
+  S._base = rt; S._v = S._sync = Date.now(); fecharPendentes(); localSalvar();
+}
+async function sincronizar() {
+  if (!NUVEM.logado() || sync.rodando) return;
+  sync.rodando = true; sync.estado = 'sincronizando';
+  let trouxe = false;
+  try {
+    const rows = await NUVEM.req('/rest/v1/rotina_estado?select=dados,atualizado_em&limit=1');
+    const rem = rows && rows[0]; const rt = rem ? Date.parse(rem.atualizado_em) : 0;
+    const sujo = (S._v || 1) > (S._sync || 0);
+    if (rem && rt > (S._base || 0)) {
+      if (!S._base && temUso(S)) {
+        if (confirm('Já existem dados do Rotina na nuvem.\n\nOK: usar os dados da nuvem neste aparelho.\nCancelar: enviar os dados deste aparelho para a nuvem (substitui os de lá).')) { adotar(rem.dados, rt); trouxe = true; } else await subirEstado();
+      } else if (!sujo || rt > (S._v || 0)) { adotar(rem.dados, rt); trouxe = true; } else await subirEstado();
+    } else if (!rem || sujo) await subirEstado();
+    sync.estado = 'ok'; sync.quando = Date.now(); sync.msg = '';
+  } catch (e) { sync.estado = 'erro'; sync.msg = e.message; }
+  finally { sync.rodando = false; }
+  if (!ui.folha && !digitando()) render();
+  return trouxe;
 }
 const ui = { tab: 'hoje', folha: null, tempo: 50, busca: '', abertos: {}, editalId: null, focoMin: false, ultimoEmpurrao: 0, msg: '' };
 const P = () => S.config.pomodoro;
@@ -290,8 +413,43 @@ function acharTopico(id) {
   for (const e of S.editais) for (const d of e.disciplinas) for (const t of d.topicos) if (t.id === id) return { e, d, t };
   return null;
 }
-const horasDisc = (d) => d.topicos.reduce((a, t) => a + t.horas, 0);
-const vistoDisc = (d) => d.topicos.reduce((a, t) => a + Math.min(t.feitasMin, t.horas * 60), 0);
+const ativos = (d) => d.topicos.filter((t) => !t.fora);
+const horasDisc = (d) => ativos(d).reduce((a, t) => a + t.horas, 0);
+const vistoDisc = (d) => ativos(d).reduce((a, t) => a + Math.min(t.feitasMin, t.horas * 60), 0);
+const normal = (x) => semAcento(x).replace(/[^a-z0-9]+/g, ' ').trim();
+function acharEquivalente(nome, exceto) {
+  const n = normal(nome);
+  for (const e of S.editais) { if (e.id === exceto) continue; for (const d of e.disciplinas) for (const t of d.topicos) if (normal(t.nome) === n && (t.etapa > 0 || t.feitasMin > 0)) return t; }
+  return null;
+}
+function importarConteudo(e, texto, atualizar) {
+  const linhas = String(texto || '').split('\n').map((l) => l.trim()).filter(Boolean);
+  let bloco = 'Conteúdo'; const r = { novos: 0, mantidos: 0, aproveitados: 0, fora: 0 }; const vistos = new Set();
+  for (const l of linhas) {
+    if (l.startsWith('#')) { const m = l.replace(/^#+\s*/, ''); const mm = m.match(/^(.*?)\s*\((.*)\)\s*$/); bloco = (mm ? mm[1] : m).trim() || 'Conteúdo'; if (mm) e.blocos[bloco] = mm[2]; continue; }
+    const partes = l.split('|').map((x) => x.trim()); if (partes.length < 2 || !partes[0] || !partes[1]) continue;
+    const [disc, top, h] = partes; const horas = Number(String(h || '').replace(',', '.')) || 0;
+    let d = e.disciplinas.find((x) => normal(x.nome) === normal(disc));
+    if (!d) { d = { id: uid(), bloco, nome: disc, dificuldade: 'medio', final: false, topicos: [] }; e.disciplinas.push(d); }
+    let t = d.topicos.find((x) => normal(x.nome) === normal(top));
+    if (t) { if (t.fora) t.fora = false; if (horas) t.horas = horas; r.mantidos++; }
+    else {
+      t = novoTopico(top, horas || 2); const eq = acharEquivalente(top, e.id);
+      if (eq) { t.etapa = eq.etapa; t.feitasMin = Math.min(eq.feitasMin, t.horas * 60); t.proxRev = eq.proxRev; r.aproveitados++; }
+      d.topicos.push(t); r.novos++;
+    }
+    vistos.add(t.id);
+  }
+  if (atualizar && vistos.size) for (const d of e.disciplinas) for (const t of d.topicos) if (!vistos.has(t.id) && !t.fora) { t.fora = true; r.fora++; }
+  return r;
+}
+function resumoImport(r) {
+  const p = [`${r.novos} tópico${r.novos === 1 ? '' : 's'} novo${r.novos === 1 ? '' : 's'}`];
+  if (r.mantidos) p.push(`${r.mantidos} já existia${r.mantidos === 1 ? '' : 'm'} e ${r.mantidos === 1 ? 'manteve' : 'mantiveram'} o progresso`);
+  if (r.aproveitados) p.push(`${r.aproveitados} aproveit${r.aproveitados === 1 ? 'ou' : 'aram'} o que você já estudou em outro edital`);
+  if (r.fora) p.push(r.fora === 1 ? '1 saiu do edital e ficou marcado como "fora do edital"' : `${r.fora} saíram do edital e ficaram marcados como "fora do edital"`);
+  return p.join(' · ') + '.';
+}
 function proxTopico(excluir) {
   const e = principal(); if (!e) return null;
   const t = hoje();
@@ -299,7 +457,7 @@ function proxTopico(excluir) {
   let melhor = null, nota = Infinity;
   for (const d of e.disciplinas) {
     if (d.final && !finalOk) continue;
-    const resta = d.topicos.find((tp) => tp.etapa < 2 && tp.id !== excluir);
+    const resta = d.topicos.find((tp) => !tp.fora && tp.etapa < 2 && tp.id !== excluir);
     if (!resta) continue;
     const r = vistoDisc(d) / Math.max(1, horasDisc(d) * 60) / DIF[d.dificuldade].peso;
     if (r < nota) { nota = r; melhor = { d, t: resta }; }
@@ -308,7 +466,7 @@ function proxTopico(excluir) {
 }
 function revisoesVencidas() {
   const t = hoje(); const out = [];
-  for (const e of S.editais) for (const d of e.disciplinas) for (const tp of d.topicos) if (tp.proxRev && tp.proxRev <= t) out.push({ e, d, t: tp });
+  for (const e of S.editais) for (const d of e.disciplinas) for (const tp of d.topicos) if (!tp.fora && tp.proxRev && tp.proxRev <= t) out.push({ e, d, t: tp });
   return out.sort((a, b) => (a.t.proxRev < b.t.proxRev ? -1 : 1));
 }
 function avancarEtapa(id) {
@@ -335,7 +493,13 @@ function projecao(e) {
 }
 
 /* ============ idioma, motion, hobbies, tarefas ============ */
-const unidadeAtual = () => S.idioma.unidades.find((u) => !u.feita);
+const LP = () => S.linguas.find((l) => l.principal) || S.linguas[0];
+const LU = () => S.linguas.find((l) => l.id === ui.lingua) || LP();
+const nomeIdiomas = () => (S.linguas.length === 1 ? S.linguas[0].nome : 'Idiomas');
+const nomeT = (t) => (t === 'idiomas' ? nomeIdiomas() : TRILHAS[t].nome);
+const minLingua = (s, id) => (S.dias[s] && S.dias[s].minL && S.dias[s].minL[id]) || 0;
+const temCJK = (x) => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(String(x || ''));
+const unidadeAtual = (L) => { L = L || LP(); return L ? L.unidades.find((u) => !u.feita) : null; };
 const moduloAtual = () => S.motion.modulos.find((m) => m.feitas < m.total);
 const projetoAtivo = () => S.motion.projetos.find((p) => p.ativo && p.etapa < ETAPAS_PROJ.length);
 function sequenciaIdioma() {
@@ -362,10 +526,93 @@ function tarefasHoje() {
   return { pend, feitas };
 }
 
+/* ============ treino ============ */
+const corpoCfg = () => S.corpo || { plano: PLANO_PADRAO, divisoes: DIVISOES_PADRAO };
+const divisoes = () => corpoCfg().divisoes || DIVISOES_PADRAO;
+const planoSem = () => corpoCfg().plano || PLANO_PADRAO;
+const treinos = () => (S.treinos || []).slice().sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+function planoTreino(s) { const k = planoSem()[dow(s)]; if (!k) return null; const d = divisoes()[k]; return d ? { chave: k, tipo: d.tipo, nome: d.nome } : null; }
+function ultimoDoExercicio(nome) { const t = treinos().find((r) => (r.dados.exercicios || []).some((e) => e.nome === nome)); return t ? t.dados.exercicios.find((e) => e.nome === nome) : null; }
+function salvarTreino(id, data, dados) {
+  if (id) { const t = S.treinos.find((x) => x.id === id); if (t) { t.data = data; t.dados = dados; } } else S.treinos.push({ id: uid(), data, dados });
+  salvar();
+}
+function apagarTreinoReg(id) { S.treinos = S.treinos.filter((x) => x.id !== id); salvar(); }
+function salvarPlanoTreino(c) { S.corpo = Object.assign({}, S.corpo, c); salvar(); }
+function capturarTreino() {
+  const f = document.querySelector('form[data-form=treino]'); if (!f) return {};
+  const fd = new FormData(f); const r = {};
+  ['divisao', 'data', 'duracao', 'pse', 'notas', 'rounds', 'foco', 'atividade'].forEach((k) => { if (fd.has(k)) r[k] = fd.get(k); });
+  const cs = [...f.querySelectorAll('[data-ex]')];
+  if (cs.length) { r.exercicios = []; for (let i = 0; i + 3 < cs.length; i += 4) r.exercicios.push({ nome: cs[i].value, series: cs[i + 1].value, reps: cs[i + 2].value, carga: cs[i + 3].value }); }
+  return r;
+}
+function grafBarras(vals, rots, meta) {
+  const W = 340, H = 120, max = Math.max(meta || 0, ...vals, 1), bw = W / vals.length; const ym = H - (meta / max) * H;
+  return `<svg viewBox="0 0 ${W} ${H + 22}" width="100%" role="img" aria-label="Treinos por semana nas últimas ${vals.length} semanas">${vals.map((v, i) => { const h = (v / max) * H; return `<rect x="${i * bw + bw * 0.2}" y="${H - h}" width="${bw * 0.6}" height="${Math.max(h, 0)}" rx="6" fill="#394B9B" opacity="${i === vals.length - 1 ? 1 : 0.45}"/>${v ? `<text x="${i * bw + bw / 2}" y="${H - h - 5}" text-anchor="middle" font-size="11" fill="#2B2B30">${v}</text>` : ''}<text x="${i * bw + bw / 2}" y="${H + 16}" text-anchor="middle" font-size="10" fill="#5F5F68">${rots[i]}</text>`; }).join('')}${meta ? `<line x1="0" x2="${W}" y1="${ym}" y2="${ym}" stroke="#9A6DAD" stroke-width="1.5" stroke-dasharray="5 4"/>` : ''}</svg>`;
+}
+function grafLinha(pts) {
+  if (pts.length < 2) return '<div class="vazio">Registre este exercício com carga pelo menos duas vezes para ver a evolução.</div>';
+  const W = 340, H = 120, P = 26; const vs = pts.map((p) => p.v); const mn = Math.min(...vs), mx = Math.max(...vs), rg = mx - mn || 1;
+  const X = (i) => P + (i / (pts.length - 1)) * (W - 2 * P), Y = (v) => H - 10 - ((v - mn) / rg) * (H - 34);
+  const d = pts.map((p, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+  const kg = (v) => String(v).replace('.', ',') + ' kg';
+  return `<svg viewBox="0 0 ${W} ${H + 18}" width="100%" role="img" aria-label="Carga de ${kg(vs[0])} para ${kg(vs[vs.length - 1])}"><path d="${d}" fill="none" stroke="#394B9B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="3.5" fill="#fff" stroke="#394B9B" stroke-width="2"/>`).join('')}
+    <text x="${X(0)}" y="${Y(vs[0]) - 9}" text-anchor="middle" font-size="11" fill="#2B2B30">${kg(vs[0])}</text><text x="${X(pts.length - 1)}" y="${Y(vs[vs.length - 1]) - 9}" text-anchor="middle" font-size="11" font-weight="600" fill="#2B2B30">${kg(vs[vs.length - 1])}</text>
+    <text x="${P}" y="${H + 14}" font-size="10" fill="#5F5F68" text-anchor="middle">${dataCurta(pts[0].d)}</text><text x="${W - P}" y="${H + 14}" font-size="10" fill="#5F5F68" text-anchor="middle">${dataCurta(pts[pts.length - 1].d)}</text></svg>`;
+}
+
+/* ============ dicionário em lote e pacotes de conteúdo ============ */
+function linhaPalavra(l) {
+  const c = String(l || '').split(/\t|\|/).map((x) => x.trim());
+  if (!c[0] || /^caracteres?$|^palavra$/i.test(c[0])) return null;
+  const pag = c[6] || '';
+  return { termo: c[0], pron: c[1] || '', signif: c[2] || '', partes: c[3] || '', tipo: c[4] || '', obs: c[5] || '', licao: /^\d+([.,]0)?$/.test(pag) ? `Caderno, pág. ${parseInt(pag, 10)}` : pag };
+}
+function adicionarPalavras(L, lista) {
+  const r = { novas: 0, repetidas: 0 }; const tem = new Set(L.dicionario.map((w) => w.termo.trim()));
+  for (const w of lista) {
+    if (!w.termo || tem.has(w.termo.trim())) { r.repetidas++; continue; }
+    L.dicionario.push(Object.assign({ id: uid(), data: hoje(), exemplo: '', pron: '', signif: '', nivel: L.niveis[0] || '', licao: '', status: 'conhecido' }, w));
+    tem.add(w.termo.trim()); r.novas++;
+  }
+  return r;
+}
+function aplicarPacotes() {
+  S.pacotes = S.pacotes || [];
+  const msgs = [];
+  for (const p of PACOTES) {
+    if (S.pacotes.includes(p.id)) continue;
+    if (p.palavras) {
+      let L = S.linguas.find((l) => normal(l.nome) === normal(p.lingua));
+      if (!L) { L = novaLingua(p.lingua, 'Pinyin', HSK, !S.linguas.length); S.linguas.push(L); }
+      const r = adicionarPalavras(L, p.palavras); if (r.novas) msgs.push(`${r.novas} palavras no dicionário de ${p.lingua.toLowerCase()}`);
+    }
+    for (const x of p.editais || []) {
+      if (x.substituir) {
+        const velho = S.editais.find((k) => k.nome === x.substituir);
+        const semProgresso = (e) => e.disciplinas.every((d) => d.topicos.every((t) => !t.feitasMin && !t.etapa && !t.pendencias.length)) && !S.questoes.some((q) => q.editalId === e.id);
+        if (velho && semProgresso(velho)) { S.editais = S.editais.filter((k) => k !== velho); if (ui.editalId === velho.id) ui.editalId = null; }
+      }
+      let e = S.editais.find((k) => k.nome === x.nome) || S.editais.find((k) => !k.disciplinas.length && normal(k.nome.split(' — ')[0]) === normal(x.chave));
+      if (x.substituir && e && e.disciplinas.length) continue;
+      if (!e) { e = { id: uid(), nome: x.nome, banca: '', prova: '', status: 'manutencao', blocos: {}, disciplinas: [] }; S.editais.push(e); }
+      const vazio = !e.disciplinas.length;
+      e.nome = x.nome; if (!e.banca) e.banca = x.banca;
+      if (vazio) { e.previsto = true; e.base = x.base; }
+      importarConteudo(e, x.texto, false);
+      msgs.push(x.substituir ? 'edital-base de Técnico do Seguro Social (INSS, 2022)' : `edital-base ${x.chave}`);
+    }
+    S.pacotes.push(p.id);
+  }
+  if (msgs.length) { salvar(); ui.msg = `Adicionei ao app: ${msgs.join(', ')}.`; render(); }
+}
+
 /* ============ fila do "Tô livre" ============ */
 function alvoTopico(x, motivo) { return { trilha: 'concurso', tipo: 'topico', id: x.t.id, titulo: x.t.nome, sub: `${x.d.nome} · ${motivo}` }; }
 function alvoRevisao(x) { return { trilha: 'concurso', tipo: 'revisao', id: x.t.id, titulo: x.t.nome, sub: `Revisão vencida · ${x.d.nome}` }; }
-function alvoIdioma(motivo) { const u = unidadeAtual(); return { trilha: 'idiomas', tipo: 'unidade', id: u ? u.id : null, titulo: u ? u.nome : 'Revisão de vocabulário', sub: `${S.idioma.nome} · ${motivo}` }; }
+function escolherLingua() { const s = hoje(); return S.linguas.slice().sort((a, b) => minLingua(s, a.id) - minLingua(s, b.id) || (b.principal ? 1 : 0) - (a.principal ? 1 : 0))[0] || LP(); }
+function alvoIdioma(motivo, L) { L = L || LP(); const u = unidadeAtual(L); return { trilha: 'idiomas', tipo: 'unidade', id: u ? u.id : null, linguaId: L.id, titulo: u ? u.nome : 'Revisão de vocabulário', sub: `${L.nome} · ${motivo}` }; }
 function alvoMotion() {
   const p = projetoAtivo(); if (p) return { trilha: 'motion', tipo: 'projeto', id: p.id, titulo: p.nome, sub: `Portfólio · próxima etapa: ${ETAPAS_PROJ[p.etapa]}` };
   const m = moduloAtual(); return { trilha: 'motion', tipo: 'modulo', id: m ? m.n : null, titulo: m ? `Módulo ${m.n}: ${m.nome}` : 'Projeto livre', sub: m ? `Motion · ${m.feitas} de ${m.total} lições` : 'Motion design' };
@@ -385,7 +632,7 @@ function fila(tempo) {
   if (S.banco.concurso > 0) { const x = proxTopico(); if (x) out.push(alvoTopico(x, `quitando ${fmtMin(S.banco.concurso)} do banco`)); }
   if (S.banco.idiomas > 0) out.push(alvoIdioma(`quitando ${fmtMin(S.banco.idiomas)} do banco`));
   if (minDia(s, 'concurso') < meta('concurso', s)) { const a = alvoConcurso('rotina do dia'); if (a) out.push(a); }
-  if (minDia(s, 'idiomas') < meta('idiomas', s)) out.push(alvoIdioma('rotina do dia'));
+  if (minDia(s, 'idiomas') < meta('idiomas', s)) out.push(alvoIdioma('rotina do dia', escolherLingua()));
   if (tempo >= 50) out.push(alvoMotion());
   out.push(alvoHobby());
   return out;
@@ -419,6 +666,7 @@ function avisar(titulo, corpo) {
 function registrar(f, m) {
   if (m <= 0) return;
   f.minutos += m; addMinutos(f.alvo.trilha, m);
+  if (f.alvo.trilha === 'idiomas' && f.alvo.linguaId) { const d = dia(hoje()); d.minL = d.minL || {}; d.minL[f.alvo.linguaId] = (d.minL[f.alvo.linguaId] || 0) + m; }
   if ((f.alvo.tipo === 'topico' || f.alvo.tipo === 'revisao') && f.alvo.id) { const a = acharTopico(f.alvo.id); if (a) a.t.feitasMin += m; }
 }
 function iniciarFoco(alvo, n, sugerido) {
@@ -467,7 +715,7 @@ function finalizarFoco(resultado, pendencia) {
 function render() {
   const s = hoje(); const m = modoDo(s);
   document.body.className = `modo-${m}`;
-  const v = { hoje: vHoje, concurso: vConcurso, idiomas: vIdiomas, semana: vSemana, tarefas: vTarefas, motion: vMotion, hobbies: vHobbies, ajustes: vAjustes }[ui.tab] || vHoje;
+  const v = { hoje: vHoje, concurso: vConcurso, idiomas: vIdiomas, semana: vSemana, tarefas: vTarefas, motion: vMotion, hobbies: vHobbies, ajustes: vAjustes, treino: vTreino }[ui.tab] || vHoje;
   document.getElementById('app').innerHTML = v();
   document.getElementById('nav').innerHTML = vNav();
   document.getElementById('foco').innerHTML = S.foco && !ui.focoMin ? vFoco() : '';
@@ -489,7 +737,7 @@ function linhaTrilha(t, s, sub) {
   let status = mt ? `${fmtMin(feito)} de ${fmtMin(mt)}` : feito ? `${fmtMin(feito)} · bônus` : 'livre hoje';
   if (mi && feito >= mi) status += ' · mínimo feito';
   return `<div style="display:flex;flex-direction:column;gap:6px">
-    <div class="linha-tit" style="font-size:14px"><span><span class="ponto" style="background:${TRILHAS[t].cor}"></span>${TRILHAS[t].nome}</span><span class="mute med">${status}</span></div>
+    <div class="linha-tit" style="font-size:14px"><span><span class="ponto" style="background:${TRILHAS[t].cor}"></span>${nomeT(t)}</span><span class="mute med">${status}</span></div>
     ${sub ? `<div class="peq mute" style="padding-left:16px">${esc(sub)}</div>` : ''}
     ${barra(mt ? (feito / mt) * 100 : feito ? 100 : 0, TRILHAS[t].cor)}</div>`;
 }
@@ -503,10 +751,12 @@ function vHoje() {
     ? (m === 'fimdesemana' ? `<button class="sec largo" data-a="modo" data-m="livre">Quero estudar hoje</button>` : `<button class="sec largo" data-a="modo" data-m="fimdesemana">Voltar ao descanso</button>`)
     : `<div class="seg" role="group" aria-label="Modo do dia">${['cheio', 'normal', 'livre', 'pausa'].map((k) => `<button data-a="modo" data-m="${k}" aria-pressed="${m === k}">${MODOS[k]}</button>`).join('')}</div>`;
   const avisos = [];
-  if (p) avisos.push(`<div class="aviso"><b>${esc(p.nome)}</b> até ${dataCurta(p.fim)}. ${p.tipo === 'idioma' ? 'Só os 15 min de chinês; nada vira dívida.' : 'Pausa total: nada é cobrado.'}</div>`);
+  if (p) avisos.push(`<div class="aviso"><b>${esc(p.nome)}</b> até ${dataCurta(p.fim)}. ${p.tipo === 'idioma' ? `Só o mínimo de ${esc(nomeIdiomas().toLowerCase())}; nada vira dívida.` : 'Pausa total: nada é cobrado.'}</div>`);
   const teto = S.config.teto;
-  for (const t of ['concurso', 'idiomas']) if (S.banco[t] >= teto) avisos.push(`<div class="aviso">O banco de ${TRILHAS[t].nome.toLowerCase()} chegou a ${fmtMin(teto)} e parou de acumular. Que tal replanejar? <div class="acoes" style="margin-top:10px"><button class="sec" data-a="perdoar" data-t="${t}">Reduzir à metade</button><button class="sec" data-a="zerar" data-t="${t}">Zerar</button></div></div>`);
+  for (const t of ['concurso', 'idiomas']) if (S.banco[t] >= teto) avisos.push(`<div class="aviso">O banco de ${nomeT(t).toLowerCase()} chegou a ${fmtMin(teto)} e parou de acumular. Que tal replanejar? <div class="acoes" style="margin-top:10px"><button class="sec" data-a="perdoar" data-t="${t}">Reduzir à metade</button><button class="sec" data-a="zerar" data-t="${t}">Zerar</button></div></div>`);
   if (ui.msg) avisos.push(`<div class="aviso" role="status">${ui.msg}</div>`);
+  if (NUVEM.cfg() && !NUVEM.logado()) avisos.push(`<div class="aviso">Entre para sincronizar o celular e o computador. <button class="lnk" style="min-height:0;padding:0 0 0 4px" data-a="tab" data-t="ajustes">Entrar</button></div>`);
+  else if (sync.estado === 'erro') avisos.push(`<div class="aviso">Não consegui sincronizar: ${esc(sync.msg)} <button class="lnk" style="min-height:0;padding:0 0 0 4px" data-a="syncAgora">Tentar de novo</button></div>`);
   const x = proxTopico(); const u = unidadeAtual();
   const rv = revisoesVencidas();
   const bancoTot = S.banco.concurso + S.banco.idiomas;
@@ -536,7 +786,8 @@ function vHoje() {
       ${tarefasHtml || '<div class="vazio">Nenhuma tarefa para hoje.</div>'}
       <form data-form="tarefaRapida" style="display:flex;gap:8px"><label class="sr" for="tr">Nova tarefa</label><input id="tr" name="titulo" placeholder="Nova tarefa" style="flex:1;min-height:44px;border-radius:999px;border:1px solid rgba(43,43,48,.12);background:rgba(255,255,255,.8);padding:0 16px"><button class="sec" style="min-height:44px">Adicionar</button></form>
     </section>
-    <div class="chips" style="justify-content:center"><button class="chipt" data-a="tab" data-t="motion">Motion</button><button class="chipt" data-a="tab" data-t="hobbies">Hobbies</button><button class="chipt" data-a="tab" data-t="ajustes">${ICON.ajustes} Ajustes</button></div>
+    ${(() => { const pl = planoTreino(s); const ft = treinos().find((t) => t.data === s); if (!pl && !ft) return ''; return `<section class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px"><div><h2>Treino</h2><div class="peq mute" style="margin-top:4px">${ft ? `${esc(ft.dados.nome || 'Treino')} · feito` : esc(pl.nome)}</div></div>${ft ? `<button class="sec" style="min-height:44px" data-a="tab" data-t="treino">Ver</button>` : `<button class="prim baixo" style="width:auto;min-height:44px;padding:0 18px" data-a="folha" data-f="treino">Registrar</button>`}</section>`; })()}
+    <div class="chips" style="justify-content:center"><button class="chipt" data-a="tab" data-t="treino">Treino</button><button class="chipt" data-a="tab" data-t="motion">Motion</button><button class="chipt" data-a="tab" data-t="hobbies">Hobbies</button><button class="chipt" data-a="tab" data-t="ajustes">${ICON.ajustes} Ajustes</button></div>
     ${d.fechado ? '<div class="peq mute" style="text-align:center">Dia fechado. Até amanhã!</div>' : `<button class="sec largo" data-a="folha" data-f="checkout">Fazer o check-out do dia</button>`}
   </div>`;
 }
@@ -578,12 +829,13 @@ function vConcurso() {
   if (pj.fim) { const alerta = e.prova && pj.fim > addDays(e.prova, -23); proj = `No ritmo atual (${fmtMin(pj.semanal)} por semana), você termina o edital em ${dataCurta(pj.fim)}.${alerta ? ' <b>Isso é tarde:</b> o ideal é terminar até ' + dataCurta(addDays(e.prova, -23)) + ', antes da reta final.' : ''}`; }
   else if (pj.total) proj = 'A projeção de quando você termina o edital aparece depois de uma semana de uso.';
   const blocos = [...new Set(e.disciplinas.map((d) => d.bloco))];
-  const outros = S.editais.length > 1 ? `<div class="chips">${S.editais.map((x) => `<button class="chipt" data-a="edital" data-id="${x.id}" aria-pressed="${x.id === e.id}">${esc(x.nome.split(' — ')[0])}${x.status === 'manutencao' ? ' · leve' : ''}</button>`).join('')}</div>` : '';
+  const outros = S.editais.length > 1 ? `<div class="chips">${S.editais.map((x) => `<button class="chipt" data-a="edital" data-id="${x.id}" aria-pressed="${x.id === e.id}">${esc(x.nome.split(' — ')[0])}${S.editais.filter((k) => k.nome.split(' — ')[0] === x.nome.split(' — ')[0]).length > 1 && x.nome.split(' — ')[1] ? ' ' + esc(x.nome.split(' — ')[1].split(' ')[0]) : ''}${x.previsto ? ' · previsto' : x.status === 'manutencao' ? ' · leve' : ''}</button>`).join('')}</div>` : '';
   const discHtml = (d) => {
     const h = horasDisc(d); const v = vistoDisc(d); const ds = desempenho(d.id);
     const pend = d.topicos.reduce((a, t) => a + t.pendencias.filter((p) => !p.feita).length, 0);
     const emAndamento = d.topicos.find((t) => t.etapa > 0 && t.etapa < 5) || d.topicos.find((t) => t.etapa === 0);
     const iniciado = d.topicos.some((t) => t.etapa > 0);
+    if (!ativos(d).length) return `<div class="item" style="opacity:.55"><div class="item-l"><button data-a="abrir" data-id="${d.id}" aria-expanded="${!!ui.abertos[d.id]}" style="background:none;border:0;padding:0;text-align:left;font-size:14px;flex:1;min-height:32px">${esc(d.nome)}</button></div><div class="peq" style="color:var(--verm)">Fora do edital novo</div>${ui.abertos[d.id] ? d.topicos.map((t) => `<div class="item-l"><span class="peq">${esc(t.nome)}</span><button class="lnk peq" style="min-height:0;padding:0" data-a="removerTopico" data-id="${t.id}">Remover</button></div>`).join('') : ''}</div>`;
     let st = v === 0 && !iniciado ? `Não iniciado · ${String(h).replace('.', ',')} h estimadas` : `${iniciado && emAndamento ? ETAPAS[emAndamento.etapa] : 'Em andamento'} · ${fmtMin(v)} de ${String(h).replace('.', ',')} h`;
     if (pend) st += ` · ${pend} pendente${pend > 1 ? 's' : ''}`;
     if (ds.pct != null) st += ` · ${ds.pct}% de acerto`;
@@ -594,51 +846,62 @@ function vConcurso() {
     return `<div class="item"><div class="item-l"><button data-a="abrir" data-id="${d.id}" aria-expanded="${!!aberto}" style="background:none;border:0;padding:0;text-align:left;font-size:14px;flex:1;min-height:32px">${esc(d.nome)}</button>${chipDif(d, true)}</div>
       <div class="peq mute">${st}</div>${barra((v / Math.max(1, h * 60)) * 100, TRILHAS.concurso.cor, true)}
       ${dica ? `<div class="aviso">${dica}</div>` : ''}
-      ${aberto ? `<div class="lista" style="padding-left:8px;border-left:2px solid var(--linha);margin-top:4px">${d.topicos.map((t) => `<div class="item"><div class="item-l"><span class="med">${esc(t.nome)}</span></div>
+      ${aberto ? `<div class="lista" style="padding-left:8px;border-left:2px solid var(--linha);margin-top:4px">${d.topicos.map((t) => `<div class="item" style="${t.fora ? 'opacity:.55' : ''}"><div class="item-l"><span class="med">${esc(t.nome)}</span>${t.fora ? `<button class="lnk peq" style="min-height:0;padding:0" data-a="removerTopico" data-id="${t.id}">Remover</button>` : ''}</div>${t.fora ? '<div class="peq" style="color:var(--verm)">Fora do edital novo</div>' : ''}
         <div class="peq mute">${ETAPAS[t.etapa]}${t.proxRev ? ` · revisão em ${dataCurta(t.proxRev)}` : ''}${t.pendencias.filter((p) => !p.feita).length ? ` · ${t.pendencias.filter((p) => !p.feita).length} pendente(s)` : ''} · ${fmtMin(t.feitasMin)} de ${String(t.horas).replace('.', ',')} h</div>
         <div class="acoes"><button class="sec" style="min-height:40px" data-a="estudar" data-id="${t.id}">Estudar</button><button class="sec" style="min-height:40px" data-a="folha" data-f="topico" data-id="${t.id}">Detalhes</button></div></div>`).join('')}</div>` : ''}</div>`;
   };
-  return `${cabecalho(faltam != null && faltam >= 0 ? `Faltam <b>${faltam} dias</b> para a prova` : esc(e.nome), esc(e.nome) + (e.banca ? ' · ' + esc(e.banca) : ''))}
-  <div class="pilha">${outros}
+  const sub = esc(e.nome) + (e.banca ? ' · ' + esc(e.banca) : '') + (e.previsto ? ' · previsto' : '');
+  const titulo = faltam != null && faltam >= 0 ? `Faltam <b>${faltam} dias</b> para a prova` : e.previsto ? `${esc(e.nome.split(' — ')[0])} <b>previsto</b>` : esc(e.nome);
+  const avisoPrev = e.previsto ? `<div class="aviso">Este edital ainda não saiu. ${e.disciplinas.length ? `O conteúdo vem de <b>${esc(e.base || 'um edital anterior')}</b> e serve de base para você já ir estudando.` : 'Cole o conteúdo do edital anterior para ter uma base de estudo.'} Quando o novo for publicado, toque em "Atualizar com o edital novo": o que você já estudou continua marcado.</div>` : '';
+  return `${cabecalho(titulo, sub)}
+  <div class="pilha">${outros}${avisoPrev}
     <section class="card"><div class="linha-tit"><h2>Edital visto</h2><span class="med mute">${fmtMin(pj.visto)} de ${fmtMin(pj.total)}</span></div>${barra(pct, TRILHAS.concurso.cor)}${proj ? `<p class="med mute" style="margin:0;line-height:18px">${proj}</p>` : ''}</section>
-    <div class="acoes"><button class="prim baixo" data-a="folha" data-f="questoes">Lançar questões</button><button class="sec" data-a="folha" data-f="edital">Adicionar edital</button></div>
+    <div class="acoes"><button class="prim baixo" data-a="folha" data-f="questoes" data-id="${e.id}">Lançar questões</button><button class="sec" data-a="folha" data-f="edital">Adicionar edital</button></div>
+    <button class="lnk" data-a="folha" data-f="atualizarEdital" data-id="${e.id}">${e.disciplinas.length ? (e.previsto ? 'Saiu o edital? Atualizar com o edital novo' : 'Atualizar com um edital novo') : 'Colar o conteúdo deste edital'}</button>
     ${e.disciplinas.length ? blocos.map((b) => `<div style="display:flex;flex-direction:column;gap:8px"><div class="linha-tit peq mute" style="padding:0 4px"><b style="color:var(--ink)">${esc(b)}</b><span>${esc((e.blocos || {})[b] || '')}</span></div>
       <div class="card" style="padding:4px 16px;gap:0"><div class="lista">${e.disciplinas.filter((d) => d.bloco === b).map(discHtml).join('')}</div></div></div>`).join('')
-      : `<div class="card"><div class="vazio">Este edital ainda não tem conteúdo. Quando sair o edital novo, use "Adicionar edital" para colar o conteúdo programático. Até lá, ele fica em manutenção leve.</div></div>`}
+      : `<div class="card"><div class="vazio">Este edital ainda não tem conteúdo. Toque em "Colar o conteúdo deste edital" e cole a lista do edital publicado ou, se ele ainda não saiu, a do edital anterior, para ter uma base de estudo.</div></div>`}
     ${e.status !== 'principal' ? `<button class="sec largo" data-a="tornarPrincipal" data-id="${e.id}">Tornar este o edital principal</button>` : ''}
   </div>`;
 }
 
 /* ---- Idiomas ---- */
-function vIdiomas() {
-  const s = hoje(); const L = S.idioma; const seq = sequenciaIdioma();
+function filtrarDic(L) {
   const q = semAcento(ui.busca);
-  const dic = L.dicionario.filter((w) => !q || semAcento(w.termo).includes(q) || semAcento(w.pron).replace(/\s/g, '').includes(q.replace(/\s/g, '')) || semAcento(w.signif).includes(q));
+  return L.dicionario.filter((w) => !q || semAcento(w.termo).includes(q) || semAcento(w.pron).replace(/\s/g, '').includes(q.replace(/\s/g, '')) || semAcento(w.signif).includes(q) || semAcento(w.tipo).includes(q));
+}
+function vIdiomas() {
+  const s = hoje(); const L = LU(); const seq = sequenciaIdioma();
   const conhecidas = L.dicionario.filter((w) => w.status === 'conhecido').length;
   const porNivel = {}; L.dicionario.forEach((w) => { const k = w.nivel || 'Sem nível'; porNivel[k] = (porNivel[k] || 0) + 1; });
-  const u = unidadeAtual();
-  return `${cabecalho(`${esc(L.nome)}`, 'Idiomas')}
-  <div class="pilha">
-    <section class="card"><div class="linha-tit"><h2>Hoje</h2><span class="med mute">${seq} dia${seq === 1 ? '' : 's'} seguido${seq === 1 ? '' : 's'}</span></div>
+  const u = unidadeAtual(L);
+  const trocar = S.linguas.length > 1 ? `<div class="chips" role="group" aria-label="Idioma">${S.linguas.map((x) => `<button class="chipt" data-a="lingua" data-id="${x.id}" aria-pressed="${x.id === L.id}">${esc(x.nome)}${x.principal ? ' · principal' : ''}</button>`).join('')}</div>` : '';
+  return `${cabecalho(esc(L.nome), 'Idiomas')}
+  <div class="pilha">${trocar}
+    <section class="card"><div class="linha-tit"><h2>Hoje</h2><span class="med mute">${seq === 1 ? '1 dia útil seguido' : `${seq} dias úteis seguidos`}</span></div>
       ${linhaTrilha('idiomas', s, u ? u.nome : 'Revisão de vocabulário')}
-      <button class="prim baixo" data-a="estudarIdioma">${ICON.relogio} Estudar agora</button></section>
+      ${S.linguas.length > 1 ? `<div class="peq mute">Hoje em ${esc(L.nome.toLowerCase())}: ${fmtMin(minLingua(s, L.id))}</div>` : ''}
+      <button class="prim baixo" data-a="estudarIdioma">${ICON.relogio} Estudar ${esc(L.nome.toLowerCase())} agora</button></section>
     <section class="card"><div class="linha-tit"><h2>Unidades</h2><button class="lnk peq" style="min-height:0;padding:0" data-a="folha" data-f="unidade">Adicionar</button></div>
       ${L.unidades.length ? `<div class="lista">${L.unidades.map((x) => `<div class="item"><div class="item-l"><span class="med" style="${x.feita ? 'color:var(--mute);text-decoration:line-through' : ''}">${esc(x.nome)}</span><span class="peq mute">${esc(x.nivel || '')}</span></div>
-        <div class="chips">${['Vocabulário', 'Caracteres', 'Escuta', 'Tons'].map((k, i) => `<button class="chipt" style="height:32px" data-a="itemUnidade" data-id="${x.id}" data-i="${i}" aria-pressed="${!!x.itens[i]}">${k}</button>`).join('')}</div></div>`).join('')}</div>`
-      : '<div class="vazio">Adicione as lições do material do Instituto Confúcio, por exemplo "Lição 1". Cada uma tem vocabulário, caracteres, escuta e tons para marcar.</div>'}</section>
-    <section class="card"><div class="linha-tit"><h2>Dicionário</h2><button class="lnk peq" style="min-height:0;padding:0" data-a="folha" data-f="palavra">Nova palavra</button></div>
+        <div class="chips">${['Vocabulário', 'Escrita', 'Escuta', 'Pronúncia'].map((k, i) => `<button class="chipt" style="height:32px" data-a="itemUnidade" data-id="${x.id}" data-i="${i}" aria-pressed="${!!x.itens[i]}">${i === 1 && /chin|japon|core/i.test(L.nome) ? 'Caracteres' : i === 3 && /chin/i.test(L.nome) ? 'Tons' : k}</button>`).join('')}</div></div>`).join('')}</div>`
+      : `<div class="vazio">Adicione as lições do material que você usa, por exemplo "Lição 1". Cada uma tem vocabulário, escrita, escuta e pronúncia para marcar.</div>`}</section>
+    <section class="card"><div class="linha-tit"><h2>Dicionário</h2><span style="display:flex;gap:14px"><button class="lnk peq" style="min-height:0;padding:0" data-a="folha" data-f="colarPalavras">Colar lista</button><button class="lnk peq" style="min-height:0;padding:0" data-a="folha" data-f="palavra">Nova palavra</button></span></div>
       <div class="grade3">${[['Palavras', L.dicionario.length], ['Conhecidas', conhecidas], ['Aprendendo', L.dicionario.length - conhecidas]].map(([k, n]) => `<div style="text-align:center;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.6)"><div style="font-size:24px">${n}</div><div class="peq mute">${k}</div></div>`).join('')}</div>
       ${Object.keys(porNivel).length ? `<div class="peq mute">${Object.entries(porNivel).map(([k, n]) => `${esc(k)}: ${n}`).join(' · ')}</div>` : ''}
-      <label class="campo"><span class="sr">Buscar</span><input id="busca" value="${esc(ui.busca)}" placeholder="Buscar por caractere, ${esc(L.pronLabel.toLowerCase())} ou português" autocomplete="off"></label>
-      <div class="lista" id="dicLista">${vDicLista(dic)}</div></section>
+      <label class="campo"><span class="sr">Buscar</span><input id="busca" value="${esc(ui.busca)}" placeholder="Buscar por palavra, ${esc(L.pronLabel.toLowerCase())} ou português" autocomplete="off"></label>
+      <div class="lista" id="dicLista">${vDicLista(filtrarDic(L))}</div></section>
+    <div class="vazio" style="text-align:center">Para estudar outra língua, adicione em Ajustes › Idiomas.</div>
   </div>`;
 }
 function vDicLista(dic) {
-  if (!S.idioma.dicionario.length) return '<div class="vazio">As palavras que você for aprendendo entram aqui. O dicionário é só seu, para consultar e ver o quanto já aprendeu.</div>';
+  const L = LU();
+  if (!L.dicionario.length) return '<div class="vazio">As palavras que você for aprendendo entram aqui. O dicionário é só seu, para consultar e ver o quanto já aprendeu.</div>';
   if (!dic.length) return '<div class="vazio">Nada encontrado.</div>';
-  return dic.slice().reverse().slice(0, 200).map((w) => `<button class="item" data-a="folha" data-f="palavra" data-id="${w.id}" style="background:none;border:0;border-bottom:1px solid var(--linha);text-align:left;width:100%">
-    <div class="item-l"><span class="zh" style="font-size:22px">${esc(w.termo)}</span><span class="peq mute">${w.status === 'conhecido' ? 'conhecida' : 'aprendendo'}</span></div>
-    <div class="med">${esc(w.pron)}${w.pron && w.signif ? ' · ' : ''}${esc(w.signif)}</div>${w.exemplo ? `<div class="peq mute zh">${esc(w.exemplo)}</div>` : ''}</button>`).join('');
+  return dic.slice().reverse().slice(0, 300).map((w) => `<button class="item" data-a="folha" data-f="palavra" data-id="${w.id}" style="background:none;border:0;border-bottom:1px solid var(--linha);text-align:left;width:100%">
+    <div class="item-l"><span class="${temCJK(w.termo) ? 'zh' : ''}" style="font-size:${temCJK(w.termo) ? 22 : 17}px">${esc(w.termo)}</span><span class="peq mute">${esc(w.tipo || '')}${w.tipo ? ' · ' : ''}${w.status === 'conhecido' ? 'conhecida' : 'aprendendo'}</span></div>
+    <div class="med">${esc(w.pron)}${w.pron && w.signif ? ' · ' : ''}${esc(w.signif)}</div>
+    ${w.partes ? `<div class="peq mute ${temCJK(w.partes) ? 'zh' : ''}">${esc(w.partes)}</div>` : ''}${w.obs ? `<div class="peq ${temCJK(w.obs) ? 'zh' : ''}" style="line-height:18px">${esc(w.obs)}</div>` : ''}${w.exemplo ? `<div class="peq mute ${temCJK(w.exemplo) ? 'zh' : ''}">${esc(w.exemplo)}</div>` : ''}</button>`).join('');
 }
 
 /* ---- Semana ---- */
@@ -651,7 +914,7 @@ function vSemana() {
   const pomos = dias.reduce((a, x) => a + ((S.dias[x] && S.dias[x].pomodoros) || 0), 0);
   const fds = dias.filter(fimDeSemana).reduce((a, x) => a + ['concurso', 'idiomas', 'motion', 'hobbies'].reduce((b, t) => b + minDia(x, t), 0), 0);
   const etapas = S.log.filter((l) => l.tipo === 'etapa' && l.data >= ws).length;
-  const palavras = S.idioma.dicionario.filter((w) => w.data >= ws).length;
+  const palavras = S.linguas.reduce((a, L) => a + L.dicionario.filter((w) => w.data >= ws).length, 0);
   const tarefas = S.log.filter((l) => l.tipo === 'tarefa' && l.data >= ws).length;
   const lic = S.log.filter((l) => (l.tipo === 'licao' || l.tipo === 'unidade') && l.data >= ws).length;
   const rv = revisoesVencidas().length;
@@ -663,13 +926,13 @@ function vSemana() {
   let destaque;
   if (ant.length && totalSem > Math.max(...ant)) destaque = `Sua melhor semana de estudo até agora: ${fmtMin(totalSem)}.`;
   else if (media && totalSem > media) destaque = `${Math.round(((totalSem - media) / media) * 100)}% acima da sua média das últimas semanas.`;
-  else if (sequenciaIdioma() >= 5) destaque = `${sequenciaIdioma()} dias úteis seguidos de chinês.`;
+  else if (sequenciaIdioma() >= 5) destaque = `${sequenciaIdioma()} dias úteis seguidos de ${nomeIdiomas().toLowerCase()}.`;
   else if (pomos) destaque = `${pomos} pomodoro${pomos > 1 ? 's feitos' : ' feito'} nesta semana.`;
   else destaque = 'Toda semana recomeça na segunda. O primeiro pomodoro é o mais difícil.';
   const sugs = [];
   if (desemp.length && desemp[desemp.length - 1].x.pct < 60) sugs.push(`${desemp[desemp.length - 1].d.nome} ficou em ${desemp[desemp.length - 1].x.pct}% de acerto: 2 pomodoros extras de questões.`);
   if (S.banco.concurso >= 120) sugs.push(`Reserve o próximo dia livre para o banco de concurso (${fmtMin(S.banco.concurso)}).`);
-  if (uteis.length && uteis.some((x) => minDia(x, 'idiomas') < minimo('idiomas', x))) sugs.push('Chinês: mantenha os 15 min nos dias úteis; constância vale mais que volume.');
+  if (uteis.length && uteis.some((x) => minDia(x, 'idiomas') < minimo('idiomas', x))) sugs.push(`${nomeIdiomas()}: mantenha o mínimo nos dias úteis; constância vale mais que volume.`);
   if (e) { const pj = projecao(e); if (pj.fim && e.prova && pj.fim > addDays(e.prova, -23)) sugs.push(`No ritmo atual o edital termina em ${dataCurta(pj.fim)}. Use os dias livres para adiantar.`); }
   if (rv > 0) sugs.push(`Comece a segunda pelas ${rv} revisões atrasadas.`);
   if (!sugs.length) sugs.push('Siga o mesmo ritmo e use os dias livres para adiantar o edital.');
@@ -682,14 +945,15 @@ function vSemana() {
     <section class="card"><h2>Cumpri</h2>
       ${linha('Dias com os mínimos feitos', `${cumpridos} de ${uteis.length}`)}
       ${linha('Concurso', `${fmtMin(soma('concurso'))} de ${fmtMin(metaSem('concurso'))}`)}${barra((soma('concurso') / Math.max(1, metaSem('concurso'))) * 100, TRILHAS.concurso.cor, true)}
-      ${linha('Chinês', `${fmtMin(soma('idiomas'))} de ${fmtMin(metaSem('idiomas'))}`)}${barra((soma('idiomas') / Math.max(1, metaSem('idiomas'))) * 100, TRILHAS.idiomas.cor, true)}
+      ${linha(esc(nomeIdiomas()), `${fmtMin(soma('idiomas'))} de ${fmtMin(metaSem('idiomas'))}`)}${barra((soma('idiomas') / Math.max(1, metaSem('idiomas'))) * 100, TRILHAS.idiomas.cor, true)}
       ${linha('Motion', fmtMin(soma('motion')))}${linha('Hobbies', fmtMin(soma('hobbies')))}
+      ${linha('Treinos', `${treinos().filter((t) => t.data >= ws && t.data <= addDays(ws, 6)).length} de ${Object.keys(planoSem()).length}`)}
       ${linha('Pomodoros', pomos)}${fds ? linha('Bônus de fim de semana', fmtMin(fds)) : ''}
-      ${linha('Sequência de chinês', `${sequenciaIdioma()} dias úteis`)}</section>
+      ${linha(`Sequência de ${esc(nomeIdiomas().toLowerCase())}`, `${sequenciaIdioma()} dias úteis`)}</section>
     <section class="card"><h2>Avancei</h2>
-      ${linha('Etapas de tópicos concluídas', etapas)}${linha('Lições de chinês e motion', lic)}${linha('Palavras novas no dicionário', palavras)}${linha('Tarefas da casa feitas', tarefas)}</section>
+      ${linha('Etapas de tópicos concluídas', etapas)}${linha('Lições de idiomas e motion', lic)}${linha('Palavras novas no dicionário', palavras)}${linha('Tarefas da casa feitas', tarefas)}</section>
     <section class="card"><h2>Ficou para trás</h2>
-      ${linha('Banco de concurso', fmtMin(S.banco.concurso))}${linha('Banco de chinês', fmtMin(S.banco.idiomas))}${linha('Revisões atrasadas', rv)}${linha('Pontos pendentes abertos', pend)}</section>
+      ${linha('Banco de concurso', fmtMin(S.banco.concurso))}${linha(`Banco de ${esc(nomeIdiomas().toLowerCase())}`, fmtMin(S.banco.idiomas))}${linha('Revisões atrasadas', rv)}${linha('Pontos pendentes abertos', pend)}</section>
     <section class="card"><h2>Desempenho em questões</h2>
       ${desemp.length ? desemp.map((o) => linha(esc(o.d.nome), `${o.x.pct}% · saldo ${o.x.saldo >= 0 ? '+' : ''}${o.x.saldo}`)).join('') : '<div class="vazio">Nenhuma questão lançada nesta semana. Lançar é opcional, mas ajuda o app a dividir melhor o tempo.</div>'}</section>
     <section class="card"><h2>Para a próxima semana</h2>${sugs.slice(0, 2).map((x) => `<div class="med" style="line-height:20px">${esc(x)}</div>`).join('')}</section>
@@ -707,6 +971,36 @@ function vTarefas() {
   return `${cabecalho('Tarefas', 'Casa e pessoal', true)}
   <div class="pilha"><button class="prim baixo" data-a="folha" data-f="tarefa">Nova tarefa</button>
   ${grupos.length ? grupos.map(([c, l]) => `<section class="card"><h2>${c}</h2>${l.map((t) => { const p = tarefaPendente(t, s); return `<div class="tarefa"><input type="checkbox" ${p ? '' : 'checked'} data-a="${p ? 'tarefaOk' : 'tarefaDesfaz'}" data-id="${t.id}" aria-label="${esc(t.titulo)}"><button style="flex:1;text-align:left;background:none;border:0;padding:0;font-size:14px;min-height:40px" data-a="folha" data-f="tarefa" data-id="${t.id}"><span class="${p ? '' : 'feita'}">${esc(t.titulo)}</span><br><span class="peq mute">${t.rec === 'diaria' ? 'Todo dia' : t.rec === 'semanal' ? 'Toda semana' : t.data ? dataCurta(t.data) : 'Sem data'}${t.hora ? ' · ' + esc(t.hora) : ''}${t.min ? ` · ${t.min} min` : ''}</span></button></div>`; }).join('')}</section>`).join('') : '<div class="vazio">Nenhuma tarefa ainda.</div>'}
+  </div>`;
+}
+
+/* ---- Treino ---- */
+function vTreino() {
+  const s = hoje(); const ini = segunda(s); const ts = treinos(); const plan = planoTreino(s); const feitoHoje = ts.find((t) => t.data === s);
+  const metaSem = Object.keys(planoSem()).length;
+  const semana = Array.from({ length: 7 }, (_, i) => {
+    const d = addDays(ini, i); const pl = planoTreino(d); const f = ts.some((t) => t.data === d);
+    const est = f ? 'background:var(--btn);border:1.5px solid var(--btnb);font-weight:600' : pl ? 'border:1.5px solid rgba(43,43,48,.25)' : 'border:1px dashed rgba(43,43,48,.18);color:var(--mute)';
+    return `<div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1"><span style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;${est}${d === s ? ';box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--btnb)' : ''}" aria-label="${DIAS[dow(d)]}: ${f ? 'treino feito' : pl ? 'planejado ' + esc(pl.nome) : 'descanso'}">${'STQQSSD'[i]}</span><small class="peq mute">${pl ? (pl.tipo === 'muaythai' ? 'MT' : esc(pl.chave)) : '–'}</small></div>`;
+  }).join('');
+  const feitosSem = ts.filter((t) => t.data >= ini && t.data <= addDays(ini, 6)).length;
+  const semanas = Array.from({ length: 8 }, (_, i) => { const w = addDays(ini, (i - 7) * 7); return { r: dataCurta(w), n: ts.filter((t) => t.data >= w && t.data <= addDays(w, 6)).length }; });
+  const nomesEx = [...new Set(ts.flatMap((t) => (t.dados.exercicios || []).filter((e) => e.carga).map((e) => e.nome)))];
+  if (!ui.exSel || !nomesEx.includes(ui.exSel)) ui.exSel = nomesEx[0] || null;
+  const pontos = ui.exSel ? ts.filter((t) => (t.dados.exercicios || []).some((e) => e.nome === ui.exSel && e.carga)).map((t) => ({ d: t.data, v: Math.max(...t.dados.exercicios.filter((e) => e.nome === ui.exSel && e.carga).map((e) => Number(e.carga))) })).reverse() : [];
+  const mt = ts.filter((t) => t.dados.tipo === 'muaythai'); const rounds = mt.reduce((a, t) => a + (Number(t.dados.rounds) || 0), 0);
+  return `${cabecalho('Treino', 'Musculação e muay thai', true)}
+  <div class="pilha">
+    <section class="card"><div class="linha-tit"><h2>Esta semana</h2><span class="med mute">${feitosSem} de ${metaSem}</span></div>
+      <div style="display:flex;gap:2px">${semana}</div>
+      <div class="aviso">${feitoHoje ? `<b>Hoje:</b> ${esc(feitoHoje.dados.nome || 'Treino')} feito.` : plan ? `<b>Hoje:</b> ${esc(plan.nome)}.` : '<b>Hoje:</b> descanso.'}</div>
+      <div class="acoes"><button class="prim baixo" data-a="folha" data-f="treino">Registrar treino</button><button class="sec" data-a="folha" data-f="planoTreino">Editar plano</button></div></section>
+    <section class="card"><h2>Treinos por semana</h2>${grafBarras(semanas.map((x) => x.n), semanas.map((x) => x.r), metaSem)}
+      <div class="peq mute">Linha tracejada: ${metaSem} treinos por semana${mt.length ? ` · Muay thai: ${mt.length} aula${mt.length > 1 ? 's' : ''}, ${rounds} rounds` : ''}</div></section>
+    <section class="card"><h2>Evolução de carga</h2>${nomesEx.length ? `<label class="campo"><span class="sr">Exercício</span><select id="exSel">${nomesEx.map((n) => `<option ${n === ui.exSel ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${grafLinha(pontos)}` : '<div class="vazio">Registre treinos de musculação com carga para ver a evolução de cada exercício.</div>'}</section>
+    <section class="card"><h2>Últimos treinos</h2>${ts.length ? `<div class="lista">${ts.slice(0, 10).map((t) => `<button class="item" data-a="folha" data-f="treino" data-id="${t.id}" style="background:none;border:0;border-bottom:1px solid var(--linha);text-align:left;width:100%">
+        <div class="item-l"><span class="med"><span class="ponto" style="background:${corTreino(t.dados.tipo)}"></span>${esc(t.dados.nome || 'Treino')}</span><span class="peq mute">${dataCurta(t.data)}</span></div>
+        <div class="peq mute">${[t.dados.duracao ? t.dados.duracao + ' min' : '', t.dados.pse ? 'esforço ' + t.dados.pse + '/10' : '', t.dados.rounds ? t.dados.rounds + ' rounds' : '', t.dados.exercicios ? t.dados.exercicios.length + ' exercícios' : ''].filter(Boolean).join(' · ')}</div></button>`).join('')}</div>` : '<div class="vazio">Nenhum treino registrado ainda.</div>'}</section>
   </div>`;
 }
 
@@ -744,15 +1038,35 @@ function vAjustes() {
   return `${cabecalho('Ajustes', 'Regras do app', true)}
   <div class="pilha">
     <form class="card" data-form="config"><h2>Tempos</h2>
-      <div class="grade2">${num('cmin', c.trilhas.concurso.minimo, 'Concurso: mínimo (min)')}${num('cpad', c.trilhas.concurso.padrao, 'Concurso: padrão (min)')}${num('imin', c.trilhas.idiomas.minimo, 'Chinês: mínimo (min)')}${num('ipad', c.trilhas.idiomas.padrao, 'Chinês: padrão (min)')}${num('hob', c.hobbyMeta, 'Hobbies: meta (min)')}${num('teto', c.teto, 'Teto do banco (min)')}</div>
+      <div class="grade2">${num('cmin', c.trilhas.concurso.minimo, 'Concurso: mínimo (min)')}${num('cpad', c.trilhas.concurso.padrao, 'Concurso: padrão (min)')}${num('imin', c.trilhas.idiomas.minimo, 'Idiomas: mínimo (min)')}${num('ipad', c.trilhas.idiomas.padrao, 'Idiomas: padrão (min)')}${num('hob', c.hobbyMeta, 'Hobbies: meta (min)')}${num('teto', c.teto, 'Teto do banco (min)')}</div>
       <h2>Pomodoro</h2><div class="grade2">${num('pf', p.foco, 'Foco (min)')}${num('pp', p.pausa, 'Pausa curta (min)')}${num('pl', p.longa, 'Pausa longa (min)')}${num('pc', p.ciclos, 'Pomodoros até a pausa longa')}</div>
       <button class="prim baixo">Salvar tempos</button></form>
     <section class="card"><div class="linha-tit"><h2>Pausas programadas</h2><button class="lnk peq" style="min-height:0;padding:0" data-a="folha" data-f="pausa">Nova pausa</button></div>
-      ${S.pausas.length ? S.pausas.slice().sort((a, b) => (a.inicio < b.inicio ? -1 : 1)).map((x) => `<div class="item"><div class="item-l"><span class="med">${esc(x.nome)}</span><button class="lnk peq" style="min-height:0;padding:0" data-a="apagarPausa" data-id="${x.id}">Remover</button></div><div class="peq mute">${dataCurta(x.inicio)} a ${dataCurta(x.fim)} · ${x.tipo === 'idioma' ? 'mantém 15 min de chinês' : 'pausa total'}</div></div>`).join('') : '<div class="vazio">Nenhuma pausa programada.</div>'}</section>
+      ${S.pausas.length ? S.pausas.slice().sort((a, b) => (a.inicio < b.inicio ? -1 : 1)).map((x) => `<div class="item"><div class="item-l"><span class="med">${esc(x.nome)}</span><button class="lnk peq" style="min-height:0;padding:0" data-a="apagarPausa" data-id="${x.id}">Remover</button></div><div class="peq mute">${dataCurta(x.inicio)} a ${dataCurta(x.fim)} · ${x.tipo === 'idioma' ? 'mantém o mínimo de idiomas' : 'pausa total'}</div></div>`).join('') : '<div class="vazio">Nenhuma pausa programada.</div>'}</section>
+    <section class="card"><h2>Idiomas</h2>
+      ${S.linguas.map((l) => `<div class="item"><div class="item-l"><span class="med">${esc(l.nome)}</span><span class="peq mute">${l.principal ? 'principal' : `${l.dicionario.length} palavra${l.dicionario.length === 1 ? '' : 's'}`}</span></div>${!l.principal ? `<div class="acoes"><button class="sec" style="min-height:40px" data-a="linguaPrincipal" data-id="${l.id}">Tornar principal</button><button class="sec" style="min-height:40px" data-a="apagarLingua" data-id="${l.id}">Remover</button></div>` : ''}</div>`).join('')}
+      <div class="vazio">O mínimo diário de idiomas vale para a soma das línguas. A principal é a que o app sugere primeiro para cumprir o mínimo.</div>
+      <form data-form="lingua" style="display:flex;flex-direction:column;gap:10px"><h2 style="margin-top:6px">Adicionar idioma</h2>
+        <div class="grade2"><label class="campo">Idioma<input name="nome" required placeholder="Ex.: Inglês"></label><label class="campo">Nome do campo de pronúncia<input name="pron" placeholder="Pronúncia"></label></div>
+        <label class="campo">Níveis (separados por vírgula)<input name="niveis" value="A1, A2, B1, B2, C1, C2"></label>
+        <button class="sec">Adicionar idioma</button></form></section>
     <form class="card" data-form="hobbies"><h2>Hobbies</h2><label class="campo">Separe por vírgula<input name="h" value="${esc(S.hobbies.join(', '))}"></label><button class="sec">Salvar hobbies</button></form>
-    <section class="card"><h2>Editais</h2>${S.editais.map((e) => `<div class="item"><div class="item-l"><span class="med">${esc(e.nome)}</span><span class="peq mute">${e.status === 'principal' ? 'principal' : 'manutenção leve'}</span></div>${e.status !== 'principal' ? `<div class="acoes"><button class="sec" style="min-height:40px" data-a="tornarPrincipal" data-id="${e.id}">Tornar principal</button><button class="sec" style="min-height:40px" data-a="apagarEdital" data-id="${e.id}">Remover</button></div>` : ''}</div>`).join('')}</section>
+    <section class="card"><h2>Editais</h2>${S.editais.map((e) => `<div class="item"><div class="item-l"><span class="med">${esc(e.nome)}</span><span class="peq mute">${e.status === 'principal' ? 'principal' : 'manutenção leve'}${e.previsto ? ' · previsto' : ''}</span></div>${e.status !== 'principal' ? `<div class="acoes"><button class="sec" style="min-height:40px" data-a="tornarPrincipal" data-id="${e.id}">Tornar principal</button><button class="sec" style="min-height:40px" data-a="apagarEdital" data-id="${e.id}">Remover</button></div>` : ''}</div>`).join('')}</section>
+    <section class="card"><h2>Sincronização</h2>${(() => {
+      const c = NUVEM.cfg();
+      if (!c) return `<div class="vazio">Para ter os mesmos dados no celular e no computador, ligue o app ao banco do Rotina no Supabase (o passo a passo está no LEIA-ME). Preencha aqui ou no arquivo config.js:</div>
+        <form data-form="nuvemCfg" style="display:flex;flex-direction:column;gap:10px"><label class="campo">Project URL<input name="url" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off"></label><label class="campo">Publishable key (ou anon public)<input name="key" autocomplete="off" placeholder="sb_publishable_..."></label><button class="sec">Salvar</button></form>`;
+      if (!NUVEM.logado()) return `<div class="vazio">Entre com o e-mail e a senha que você criou no Supabase do Rotina.</div>
+        <form data-form="entrar" style="display:flex;flex-direction:column;gap:10px"><label class="campo">E-mail<input name="email" type="email" required autocomplete="username"></label><label class="campo">Senha<input name="senha" type="password" required autocomplete="current-password"></label><button class="prim baixo">${sync.estado === 'sincronizando' ? 'Entrando…' : 'Entrar e sincronizar'}</button></form>
+        ${!c.doArquivo ? '<button class="lnk peq" data-a="esquecerCfg">Trocar o endereço do banco</button>' : ''}`;
+      const q = sync.quando ? new Date(sync.quando).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+      return `<div class="med">Conectada como <b>${esc(NUVEM.sessao.user && NUVEM.sessao.user.email)}</b></div>
+        <div class="peq mute">${sync.estado === 'sincronizando' ? 'Sincronizando…' : sync.estado === 'erro' ? 'Erro: ' + esc(sync.msg) : q ? 'Última sincronização às ' + q : 'Ainda não sincronizado nesta sessão'}</div>
+        <div class="vazio">Cada mudança vai para a nuvem em poucos segundos. Se dois aparelhos mudarem ao mesmo tempo, vale a mudança mais recente.</div>
+        <div class="acoes"><button class="sec" data-a="syncAgora">Sincronizar agora</button><button class="sec" data-a="sairNuvem">Sair</button></div>`;
+    })()}</section>
     <section class="card"><h2>Notificações</h2><div class="vazio">Avisam o fim de cada pomodoro e pausa enquanto o app estiver aberto ou em segundo plano.</div><button class="sec" data-a="notif">Permitir notificações</button></section>
-    <section class="card"><h2>Seus dados</h2><div class="vazio">Os dados ficam guardados neste aparelho. Para levar para outro aparelho, exporte aqui e importe lá.</div>
+    <section class="card"><h2>Seus dados</h2><div class="vazio">${NUVEM.logado() ? 'Os dados ficam na nuvem e também neste aparelho. O backup é uma cópia extra, por garantia.' : 'Sem sincronização, os dados ficam só neste aparelho. Exporte aqui e importe no outro aparelho, ou ligue a sincronização acima.'}</div>
       <div class="acoes"><button class="sec" data-a="exportar">Exportar backup</button><button class="sec" data-a="importar">Importar backup</button></div>
       <input type="file" id="arquivo" accept="application/json,.json" class="sr" tabindex="-1">
       <button class="lnk peq" data-a="apagarTudo">Apagar tudo e recomeçar</button></section>
@@ -764,7 +1078,7 @@ function vFolha() {
   const f = ui.folha; const s = hoje();
   const opcao = (dados, titulo, sub) => `<button class="opcao" ${dados}><span>${titulo}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
   switch (f.tipo) {
-    case 'mais': return `<h2>Adicionar</h2>${opcao('data-a="folha" data-f="tarefa"', 'Nova tarefa', 'Casa, cachorros, carro, pessoal')}${opcao('data-a="folha" data-f="registrar"', 'Registrar estudo', 'Algo que você estudou fora do previsto')}${opcao('data-a="folha" data-f="questoes"', 'Lançar questões', 'Acertos e erros por matéria')}${opcao('data-a="folha" data-f="palavra"', 'Nova palavra', 'Dicionário de chinês')}${opcao('data-a="folha" data-f="pausa"', 'Programar uma pausa', 'Viagem, folga, doença')}`;
+    case 'mais': return `<h2>Adicionar</h2>${opcao('data-a="folha" data-f="tarefa"', 'Nova tarefa', 'Casa, cachorros, carro, pessoal')}${opcao('data-a="folha" data-f="treino"', 'Registrar treino', 'Musculação, muay thai ou outro')}${opcao('data-a="folha" data-f="registrar"', 'Registrar estudo', 'Algo que você estudou fora do previsto')}${opcao('data-a="folha" data-f="questoes"', 'Lançar questões', 'Acertos e erros por matéria')}${opcao('data-a="folha" data-f="palavra"', 'Nova palavra', `Dicionário de ${esc(LU().nome.toLowerCase())}`)}${opcao('data-a="folha" data-f="pausa"', 'Programar uma pausa', 'Viagem, folga, doença')}`;
     case 'outra': {
       const ops = [];
       const x = proxTopico(); if (x) ops.push([alvoTopico(x, 'próximo do edital')]);
@@ -780,15 +1094,16 @@ function vFolha() {
       const e = principal();
       const tops = e ? e.disciplinas.map((d) => `<optgroup label="${esc(d.nome)}">${d.topicos.map((t) => `<option value="${t.id}">${esc(t.nome)}</option>`).join('')}</optgroup>`).join('') : '';
       return `<h2>Registrar estudo</h2><form data-form="registrar" style="display:flex;flex-direction:column;gap:12px">
-        <label class="campo">Trilha<select name="trilha">${Object.entries(TRILHAS).map(([k, v]) => `<option value="${k}">${v.nome}</option>`).join('')}</select></label>
+        <label class="campo">Trilha<select name="trilha">${Object.keys(TRILHAS).map((k) => `<option value="${k}">${esc(nomeT(k))}</option>`).join('')}</select></label>
+        ${S.linguas.length > 1 ? `<label class="campo">Idioma (se a trilha for idiomas)<select name="lingua">${S.linguas.map((l) => `<option value="${l.id}" ${l.principal ? 'selected' : ''}>${esc(l.nome)}</option>`).join('')}</select></label>` : ''}
         <label class="campo">Tópico do concurso (opcional)<select name="topico"><option value="">—</option>${tops}</select></label>
         <div class="grade2"><label class="campo">Minutos<input type="number" inputmode="numeric" name="min" min="1" value="25" required></label><label class="campo">Data<input type="date" name="data" value="${s}" max="${s}"></label></div>
         <label class="campo">O que foi (opcional)<input name="titulo" placeholder="Ex.: aula do Gran sobre LGPD"></label>
         <button class="prim baixo">Registrar</button></form>`;
     }
     case 'questoes': {
-      const e = principal(); if (!e) return '<div class="vazio">Sem edital.</div>';
-      return `<h2>Lançar questões</h2><div class="peq mute">Preencha só as matérias que você fez. Em branco é opcional.</div><form data-form="questoes" style="display:flex;flex-direction:column;gap:10px">
+      const e = (f.id && edital(f.id)) || principal(); if (!e) return '<div class="vazio">Sem edital.</div>';
+      return `<h2>Lançar questões · ${esc(e.nome.split(' — ')[0])}</h2><div class="peq mute">Preencha só as matérias que você fez. Em branco é opcional.</div><form data-form="questoes" style="display:flex;flex-direction:column;gap:10px"><input type="hidden" name="e" value="${e.id}">
         ${e.disciplinas.filter((d) => !d.final && d.bloco !== 'Discursiva').map((d) => `<fieldset style="border:0;padding:0;margin:0"><legend class="med" style="margin-bottom:6px">${esc(d.nome)}</legend><div class="grade3">
           <label class="campo">Certas<input type="number" inputmode="numeric" min="0" name="c_${d.id}"></label><label class="campo">Erradas<input type="number" inputmode="numeric" min="0" name="e_${d.id}"></label><label class="campo">Em branco<input type="number" inputmode="numeric" min="0" name="b_${d.id}"></label></div></fieldset>`).join('')}
         <button class="prim baixo">Salvar</button></form>`;
@@ -804,12 +1119,14 @@ function vFolha() {
         <button class="prim baixo">Salvar</button>${t ? `<button type="button" class="lnk" data-a="apagarTarefa" data-id="${t.id}">Apagar tarefa</button>` : ''}</form>`;
     }
     case 'palavra': {
-      const w = f.id ? S.idioma.dicionario.find((x) => x.id === f.id) : null;
-      return `<h2>${w ? 'Editar palavra' : 'Nova palavra'}</h2><form data-form="palavra" style="display:flex;flex-direction:column;gap:12px"><input type="hidden" name="id" value="${w ? w.id : ''}">
-        <label class="campo">Caractere(s)<input name="termo" class="zh" required value="${esc(w ? w.termo : '')}" placeholder="你好" style="font-size:22px"></label>
-        <div class="grade2"><label class="campo">${esc(S.idioma.pronLabel)} com tom<input name="pron" value="${esc(w ? w.pron : '')}" placeholder="nǐ hǎo"></label><label class="campo">Significado<input name="signif" value="${esc(w ? w.signif : '')}" placeholder="olá"></label></div>
-        <label class="campo">Frase de exemplo (opcional)<input name="exemplo" class="zh" value="${esc(w ? w.exemplo : '')}"></label>
-        <div class="grade2"><label class="campo">Nível<select name="nivel">${['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4', 'HSK 5', 'HSK 6', 'Outro'].map((n) => `<option ${w && w.nivel === n ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="campo">Lição<input name="licao" value="${esc(w ? w.licao : '')}" placeholder="Lição 1"></label></div>
+      const Lg = LU(); const w = f.id ? Lg.dicionario.find((x) => x.id === f.id) : null; const zh = /chin/i.test(Lg.nome);
+      return `<h2>${w ? 'Editar palavra' : 'Nova palavra'} · ${esc(Lg.nome)}</h2><form data-form="palavra" style="display:flex;flex-direction:column;gap:12px"><input type="hidden" name="id" value="${w ? w.id : ''}">
+        <label class="campo">${zh ? 'Caractere(s)' : 'Palavra ou expressão'}<input name="termo" class="${zh ? 'zh' : ''}" required value="${esc(w ? w.termo : '')}" placeholder="${zh ? '你好' : 'Ex.: good morning'}" style="font-size:${zh ? 22 : 16}px"></label>
+        <div class="grade2"><label class="campo">${esc(Lg.pronLabel)}<input name="pron" value="${esc(w ? w.pron : '')}" placeholder="${zh ? 'nǐ hǎo' : 'opcional'}"></label><label class="campo">Significado<input name="signif" value="${esc(w ? w.signif : '')}" placeholder="${zh ? 'olá' : 'bom dia'}"></label></div>
+        <div class="grade2"><label class="campo">Tipo<select name="tipo"><option value="">—</option>${TIPOS_PALAVRA.map((t) => `<option ${w && w.tipo === t ? 'selected' : ''}>${t}</option>`).join('')}</select></label><label class="campo">${zh ? 'Cada caractere' : 'Partes da palavra'} (opcional)<input name="partes" class="${zh ? 'zh' : ''}" value="${esc(w ? w.partes || '' : '')}" placeholder="${zh ? '你 você + 好 bom' : 'opcional'}"></label></div>
+        <label class="campo">Observações (opcional)<textarea name="obs" class="${zh ? 'zh' : ''}" style="min-height:64px">${esc(w ? w.obs || '' : '')}</textarea></label>
+        <label class="campo">Frase de exemplo (opcional)<input name="exemplo" class="${zh ? 'zh' : ''}" value="${esc(w ? w.exemplo : '')}"></label>
+        <div class="grade2"><label class="campo">Nível<select name="nivel">${Lg.niveis.concat(['Outro']).map((n) => `<option ${w && w.nivel === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label><label class="campo">Lição<input name="licao" value="${esc(w ? w.licao : '')}" placeholder="Lição 1"></label></div>
         <label class="campo">Status<select name="status"><option value="aprendendo" ${w && w.status === 'aprendendo' ? 'selected' : ''}>Aprendendo</option><option value="conhecido" ${w && w.status === 'conhecido' ? 'selected' : ''}>Já conheço</option></select></label>
         <button class="prim baixo">Salvar</button>${w ? `<button type="button" class="lnk" data-a="apagarPalavra" data-id="${w.id}">Apagar palavra</button>` : ''}</form>`;
     }
@@ -831,23 +1148,74 @@ function vFolha() {
         ${t.etapa > 0 ? `<button class="lnk peq" data-a="voltarEtapa" data-id="${t.id}">Voltar uma etapa</button>` : ''}`;
     }
     case 'checkout': {
-      const linhas = ['concurso', 'idiomas'].map((t) => { const mi = minimo(t, s), fe = minDia(s, t); return `<div class="linha-tit med" style="padding:4px 0"><span>${TRILHAS[t].nome}</span><span>${fmtMin(fe)}${mi ? ` · mínimo ${fmtMin(mi)}` : ''}</span></div>${mi > fe ? `<div class="peq" style="color:var(--verm)">Faltaram ${fmtMin(mi - fe)}: vão para o banco de estudo.</div>` : ''}`; }).join('');
+      const linhas = ['concurso', 'idiomas'].map((t) => { const mi = minimo(t, s), fe = minDia(s, t); return `<div class="linha-tit med" style="padding:4px 0"><span>${nomeT(t)}</span><span>${fmtMin(fe)}${mi ? ` · mínimo ${fmtMin(mi)}` : ''}</span></div>${mi > fe ? `<div class="peq" style="color:var(--verm)">Faltaram ${fmtMin(mi - fe)}: vão para o banco de estudo.</div>` : ''}`; }).join('');
       const th = tarefasHoje();
       return `<h2>Check-out do dia</h2>${linhas}<div class="linha-tit med" style="padding:4px 0"><span>Hobbies</span><span>${fmtMin(minDia(s, 'hobbies'))}</span></div><div class="linha-tit med" style="padding:4px 0"><span>Motion</span><span>${fmtMin(minDia(s, 'motion'))}</span></div><div class="linha-tit med" style="padding:4px 0"><span>Tarefas feitas</span><span>${th.feitas.length}</span></div>
         <div class="peq mute">Estudou algo fora do app? Registre antes de fechar.</div><button class="sec" data-a="folha" data-f="registrar">Registrar estudo</button>
         <button class="prim baixo" data-a="checkout">Fechar o dia${dow(s) === 5 ? ' e ver a revisão semanal' : ''}</button>`;
     }
-    case 'edital': return `<h2>Adicionar edital</h2><div class="peq mute" style="line-height:18px">Cole o conteúdo programático, uma linha por tópico, no formato <b>Disciplina | Tópico | horas</b>. As horas são opcionais (padrão: 2). Se precisar, eu monto essa lista para você a partir do PDF.</div>
+    case 'edital': return `<h2>Adicionar edital</h2>
       <form data-form="edital" style="display:flex;flex-direction:column;gap:12px"><label class="campo">Nome<input name="nome" required placeholder="PRF — Agente Administrativo"></label>
+        <label class="campo">Situação<select name="tipo"><option value="publicado">Edital publicado</option><option value="previsto">Previsto: vou usar o edital anterior como base</option></select></label>
+        <label class="campo">Se for previsto, de qual edital é o conteúdo? (opcional)<input name="base" placeholder="Ex.: edital de 2021"></label>
         <div class="grade2"><label class="campo">Banca<input name="banca"></label><label class="campo">Data da prova<input type="date" name="prova"></label></div>
-        <label class="campo">Conteúdo<textarea name="conteudo" style="min-height:160px" placeholder="Língua Portuguesa | Interpretação de textos | 2&#10;Direito Administrativo | Atos administrativos | 3"></textarea></label>
+        <details class="peq mute" style="line-height:18px"><summary style="text-decoration:underline">Como montar a lista</summary><div style="margin-top:8px">Uma linha por tópico: <b>Disciplina | Tópico | horas</b> (horas são opcionais; o padrão é 2). Para separar em blocos, use uma linha começando com <b>#</b>, por exemplo <b># Conhecimentos básicos (40 itens)</b>. Se preferir, me mande o PDF do edital no chat que eu devolvo a lista pronta para colar.</div></details>
+        <label class="campo">Conteúdo<textarea name="conteudo" style="min-height:160px" placeholder="# Conhecimentos básicos (40 itens)&#10;Língua Portuguesa | Interpretação de textos | 2&#10;Direito Administrativo | Atos administrativos | 3"></textarea></label>
         <label class="campo">Prioridade<select name="status"><option value="manutencao">Manutenção leve</option><option value="principal">Principal (o atual vira manutenção)</option></select></label>
-        <div class="peq mute">Se já existir um edital com o mesmo nome (por exemplo PRF), o conteúdo entra nele.</div>
+        <div class="peq mute">Se já existir um edital com o mesmo nome (por exemplo PRF), o conteúdo entra nele. Tópicos iguais aos de outros editais aproveitam o que você já estudou.</div>
         <button class="prim baixo">Adicionar</button></form>`;
+    case 'atualizarEdital': {
+      const e = edital(f.id); if (!e) return '';
+      const temConteudo = e.disciplinas.length > 0;
+      return `<h2>${temConteudo ? 'Atualizar com o edital novo' : 'Conteúdo do edital'}</h2><div class="peq mute">${esc(e.nome)}</div>
+      ${temConteudo ? '<div class="aviso">Cole o conteúdo do edital publicado. Tópicos que continuam iguais mantêm o seu progresso. Tópicos novos entram na lista, e os que não aparecem mais ficam marcados como "fora do edital", para você decidir se remove.</div>' : ''}
+      <form data-form="atualizarEdital" style="display:flex;flex-direction:column;gap:12px"><input type="hidden" name="id" value="${e.id}">
+        <label class="campo">Situação<select name="tipo"><option value="publicado" ${!e.previsto ? 'selected' : ''}>Edital publicado</option><option value="previsto" ${e.previsto ? 'selected' : ''}>Previsto: conteúdo de um edital anterior</option></select></label>
+        <label class="campo">Se for previsto, de qual edital é o conteúdo? (opcional)<input name="base" value="${esc(e.base || '')}" placeholder="Ex.: edital de 2021"></label>
+        <div class="grade2"><label class="campo">Banca<input name="banca" value="${esc(e.banca || '')}"></label><label class="campo">Data da prova<input type="date" name="prova" value="${e.prova || ''}"></label></div>
+        <details class="peq mute" style="line-height:18px"><summary style="text-decoration:underline">Como montar a lista</summary><div style="margin-top:8px">Uma linha por tópico: <b>Disciplina | Tópico | horas</b> (horas são opcionais; o padrão é 2). Para separar em blocos, use uma linha começando com <b>#</b>, por exemplo <b># Conhecimentos básicos (40 itens)</b>. Se preferir, me mande o PDF do edital no chat que eu devolvo a lista pronta para colar.</div></details>
+        <label class="campo">Conteúdo<textarea name="conteudo" required style="min-height:180px"></textarea></label>
+        <label class="tarefa"><input type="checkbox" name="principal" ${e.status === 'principal' ? 'checked' : ''}><span>Tornar este o edital principal</span></label>
+        <button class="prim baixo">${temConteudo ? 'Atualizar' : 'Salvar conteúdo'}</button></form>`;
+    }
     case 'pausa': return `<h2>Programar uma pausa</h2><form data-form="pausa" style="display:flex;flex-direction:column;gap:12px"><label class="campo">Nome<input name="nome" required placeholder="Ex.: viagem, folga"></label>
       <div class="grade2"><label class="campo">Início<input type="date" name="inicio" required value="${s}"></label><label class="campo">Fim<input type="date" name="fim" required value="${s}"></label></div>
-      <label class="campo">Tipo<select name="tipo"><option value="idioma">Mantém 15 min de chinês</option><option value="total">Pausa total</option></select></label><button class="prim baixo">Salvar</button></form>`;
-    case 'unidade': return `<h2>Nova unidade</h2><form data-form="unidade" style="display:flex;flex-direction:column;gap:12px"><label class="campo">Nome<input name="nome" required placeholder="Lição 1"></label><label class="campo">Nível<select name="nivel">${['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4'].map((n) => `<option>${n}</option>`).join('')}</select></label><button class="prim baixo">Adicionar</button></form>`;
+      <label class="campo">Tipo<select name="tipo"><option value="idioma">Mantém o mínimo de idiomas</option><option value="total">Pausa total</option></select></label><button class="prim baixo">Salvar</button></form>`;
+    case 'colarPalavras': return `<h2>Colar lista · ${esc(LU().nome)}</h2>
+      <div class="peq mute" style="line-height:18px">Uma palavra por linha: <b>palavra | ${esc(LU().pronLabel.toLowerCase())} | significado</b>. Dá para acrescentar, nessa ordem: cada caractere | tipo | observações | lição. Também dá para copiar as linhas direto de uma planilha. Palavras que já estão no dicionário são puladas.</div>
+      <form data-form="colarPalavras" style="display:flex;flex-direction:column;gap:12px"><label class="campo"><span class="sr">Lista</span><textarea name="lista" required class="zh" style="min-height:200px" placeholder="你好 | nǐ hǎo | olá&#10;谢谢 | xièxie | obrigado(a)"></textarea></label>
+        <div class="grade2"><label class="campo">Nível<select name="nivel">${LU().niveis.map((n) => `<option>${esc(n)}</option>`).join('')}</select></label><label class="campo">Status<select name="status"><option value="conhecido">Já conheço</option><option value="aprendendo">Aprendendo</option></select></label></div>
+        <button class="prim baixo">Adicionar ao dicionário</button></form>`;
+    case 'treino': {
+      const reg = f.id ? treinos().find((t) => t.id === f.id) : null; const dv = divisoes(); const r = f.rascunho || {}; const base = reg ? reg.dados : {};
+      const pl = planoTreino(hoje());
+      const div = r.divisao || (reg ? base.divisao : pl ? pl.chave : Object.keys(dv)[0]);
+      const val = (k, def) => (r[k] !== undefined ? r[k] : base[k] !== undefined && base[k] !== null ? base[k] : def);
+      const tipo = div === 'OUTRO' ? 'outro' : (dv[div] || {}).tipo;
+      let det = '';
+      if (tipo === 'musculacao') {
+        const lista = r.exercicios || (reg && base.divisao === div && base.exercicios) || ((dv[div] || {}).exercicios || []).map((e) => { const u = ultimoDoExercicio(e.nome); return { nome: e.nome, series: e.series, reps: u ? u.reps : e.reps, carga: u && u.carga != null ? u.carga : '' }; });
+        det = `<div style="display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr));gap:6px;align-items:end"><span class="peq mute">Exercício</span><span class="peq mute">Séries</span><span class="peq mute">Reps</span><span class="peq mute">Carga</span>
+          ${lista.map((e, i) => `<input class="ex" data-ex="nome" value="${esc(e.nome)}" aria-label="Exercício ${i + 1}"><input class="ex" data-ex="series" type="number" min="0" inputmode="numeric" value="${esc(e.series ?? '')}" aria-label="Séries"><input class="ex" data-ex="reps" value="${esc(e.reps ?? '')}" aria-label="Repetições"><input class="ex" data-ex="carga" type="number" step="0.5" min="0" inputmode="decimal" value="${esc(e.carga ?? '')}" aria-label="Carga em kg">`).join('')}</div>
+          <button type="button" class="lnk" style="align-self:flex-start" data-a="maisExercicio">+ Exercício</button><div class="peq mute">A carga vem preenchida com a do último treino. Combine cargas e técnica com o seu professor.</div>`;
+      } else if (tipo === 'muaythai') det = `<div class="grade2"><label class="campo">Rounds<input type="number" min="0" inputmode="numeric" name="rounds" value="${esc(val('rounds', ''))}"></label><label class="campo">Foco da aula<select name="foco">${FOCOS_MT.map((x) => `<option ${val('foco', 'Misto') === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label></div>`;
+      else det = `<label class="campo">Atividade<input name="atividade" value="${esc(val('atividade', ''))}" placeholder="Ex.: corrida 5 km"></label>`;
+      return `<h2>${reg ? 'Treino' : 'Registrar treino'}</h2><form data-form="treino" style="display:flex;flex-direction:column;gap:12px"><input type="hidden" name="id" value="${reg ? reg.id : ''}">
+        <div class="grade2"><label class="campo">Treino<select name="divisao" data-muda="treino">${Object.entries(dv).map(([k, v]) => `<option value="${esc(k)}" ${div === k ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}<option value="OUTRO" ${div === 'OUTRO' ? 'selected' : ''}>Outro (corrida, alongamento…)</option></select></label>
+        <label class="campo">Data<input type="date" name="data" value="${r.data || (reg ? reg.data : hoje())}"></label></div>
+        <div class="grade2"><label class="campo">Duração (min)<input type="number" min="0" inputmode="numeric" name="duracao" value="${esc(val('duracao', 60))}"></label><label class="campo">Esforço (1 a 10)<input type="number" min="1" max="10" inputmode="numeric" name="pse" value="${esc(val('pse', 7))}"></label></div>
+        ${det}
+        <label class="campo">Notas<textarea name="notas">${esc(val('notas', ''))}</textarea></label>
+        <button class="prim baixo">Salvar treino</button>${reg ? `<button type="button" class="lnk" data-a="apagarTreino" data-id="${reg.id}">Excluir treino</button>` : ''}</form>`;
+    }
+    case 'planoTreino': {
+      const dv = divisoes(), pl = planoSem();
+      return `<h2>Plano de treinos</h2><form data-form="planoTreino" style="display:flex;flex-direction:column;gap:12px"><div class="grade2">${[1, 2, 3, 4, 5, 6, 0].map((w) => `<label class="campo">${DIAS[w]}<select name="dia${w}"><option value="">Descanso</option>${Object.entries(dv).map(([k, v]) => `<option value="${esc(k)}" ${pl[w] === k ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}</select></label>`).join('')}</div>
+        <h2>Exercícios de cada treino</h2><div class="peq mute">Um por linha, no formato: exercício | séries | repetições.</div>
+        ${Object.entries(dv).filter(([, v]) => v.tipo === 'musculacao').map(([k, v]) => `<label class="campo">Nome do treino ${esc(k)}<input name="nome_${esc(k)}" value="${esc(v.nome)}"></label><label class="campo"><span class="sr">Exercícios do treino ${esc(k)}</span><textarea name="ex_${esc(k)}" style="min-height:150px">${esc(v.exercicios.map((e) => `${e.nome} | ${e.series} | ${e.reps}`).join('\n'))}</textarea></label>`).join('')}
+        <button class="prim baixo">Salvar plano</button></form>`;
+    }
+    case 'unidade': return `<h2>Nova unidade · ${esc(LU().nome)}</h2><form data-form="unidade" style="display:flex;flex-direction:column;gap:12px"><label class="campo">Nome<input name="nome" required placeholder="Lição 1"></label><label class="campo">Nível<select name="nivel">${LU().niveis.map((n) => `<option>${esc(n)}</option>`).join('')}</select></label><button class="prim baixo">Adicionar</button></form>`;
     case 'projeto': return `<h2>Novo projeto de portfólio</h2><form data-form="projeto" style="display:flex;flex-direction:column;gap:12px"><label class="campo">Nome<input name="nome" required placeholder="Ex.: vinheta animada do meu logo"></label><button class="prim baixo">Criar</button></form>`;
     default: return '';
   }
@@ -866,7 +1234,7 @@ const A = {
   toLivre: () => { const a = fila(ui.tempo)[0]; if (a) iniciarFoco(a, Math.round(ui.tempo / 25), true); },
   escolher: (d) => { const a = ui._ops[Number(d.i)]; if (a) iniciarFoco(a, Math.round(ui.tempo / 25), false); },
   estudar: (d) => { const x = acharTopico(d.id); if (!x) return; const rev = x.t.proxRev && x.t.proxRev <= hoje(); iniciarFoco(rev ? alvoRevisao(x) : alvoTopico(x, 'escolhido por você'), Math.round(ui.tempo / 25), false); },
-  estudarIdioma: () => iniciarFoco(alvoIdioma('estudo do dia'), 1, false),
+  estudarIdioma: () => iniciarFoco(alvoIdioma('estudo do dia', LU()), 1, false),
   estudarMotion: () => iniciarFoco(alvoMotion(), 2, false),
   hobbyFoco: (d) => iniciarFoco({ trilha: 'hobbies', tipo: 'hobby', titulo: d.h, sub: 'Hobbies' }, 1, false),
   hobby: (d) => { const m = Number(d.m); addMinutos('hobbies', m); const x = dia(hoje()); x.hobbyNomes = x.hobbyNomes || {}; x.hobbyNomes[d.h] = (x.hobbyNomes[d.h] || 0) + m; salvar(); render(); },
@@ -887,12 +1255,21 @@ const A = {
   dif: (d) => { for (const e of S.editais) for (const x of e.disciplinas) if (x.id === d.id) { const ord = ['facil', 'medio', 'dificil']; x.dificuldade = ord[(ord.indexOf(x.dificuldade) + 1) % 3]; } salvar(); render(); },
   edital: (d) => { ui.editalId = d.id; render(); },
   tornarPrincipal: (d) => { S.editais.forEach((e) => { e.status = e.id === d.id ? 'principal' : 'manutencao'; }); ui.editalId = null; salvar(); render(); },
+  removerTopico: (d) => { for (const e of S.editais) for (const x of e.disciplinas) x.topicos = x.topicos.filter((t) => t.id !== d.id); salvar(); render(); },
+  maisExercicio: () => { const r = capturarTreino(); r.exercicios = (r.exercicios || []).concat([{ nome: '', series: 3, reps: '10-12', carga: '' }]); ui.folha.rascunho = r; render(); const fo = document.querySelector('.folha'); if (fo) fo.scrollTop = fo.scrollHeight; const ns = document.querySelectorAll('[data-ex=nome]'); if (ns.length) ns[ns.length - 1].focus(); },
+  apagarTreino: (d) => { if (!confirm('Excluir este treino?')) return; apagarTreinoReg(d.id); ui.folha = null; aviso('Treino excluído.'); },
+  syncAgora: () => { sync.estado = 'sincronizando'; render(); sincronizar().then(() => { if (sync.estado === 'ok') aviso('Sincronizado.'); }); },
+  sairNuvem: () => { NUVEM.sair().then(() => { sync.estado = 'off'; aviso('Você saiu. Os dados continuam neste aparelho.'); }); },
+  esquecerCfg: () => { try { localStorage.removeItem(NUVEM.chaveCfg); } catch (e) { /* ok */ } render(); },
   apagarEdital: (d) => { if (confirm('Remover este edital e todo o progresso dele?')) { S.editais = S.editais.filter((e) => e.id !== d.id); salvar(); render(); } },
   etapa: (d) => { avancarEtapa(d.id); salvar(); render(); },
   voltarEtapa: (d) => { const a = acharTopico(d.id); if (a && a.t.etapa > 0) { a.t.etapa--; a.t.proxRev = INTERVALO[a.t.etapa] ? addDays(hoje(), INTERVALO[a.t.etapa]) : null; salvar(); render(); } },
   pendOk: (d) => { const a = acharTopico(d.t); const p = a && a.t.pendencias.find((x) => x.id === d.id); if (p) { p.feita = !p.feita; salvar(); render(); } },
-  itemUnidade: (d) => { const u = S.idioma.unidades.find((x) => x.id === d.id); if (!u) return; const i = Number(d.i); u.itens[i] = !u.itens[i]; const antes = u.feita; u.feita = u.itens.every(Boolean); if (u.feita && !antes) S.log.push({ data: hoje(), tipo: 'unidade', id: u.id }); salvar(); render(); },
-  apagarPalavra: (d) => { S.idioma.dicionario = S.idioma.dicionario.filter((x) => x.id !== d.id); salvar(); fechar(); },
+  itemUnidade: (d) => { const u = LU().unidades.find((x) => x.id === d.id); if (!u) return; const i = Number(d.i); u.itens[i] = !u.itens[i]; const antes = u.feita; u.feita = u.itens.every(Boolean); if (u.feita && !antes) S.log.push({ data: hoje(), tipo: 'unidade', id: u.id }); salvar(); render(); },
+  apagarPalavra: (d) => { const Lg = LU(); Lg.dicionario = Lg.dicionario.filter((x) => x.id !== d.id); salvar(); fechar(); },
+  lingua: (d) => { ui.lingua = d.id; ui.busca = ''; render(); },
+  linguaPrincipal: (d) => { S.linguas.forEach((l) => { l.principal = l.id === d.id; }); salvar(); render(); },
+  apagarLingua: (d) => { const l = S.linguas.find((x) => x.id === d.id); if (!l || S.linguas.length < 2) { aviso('É preciso ter pelo menos um idioma.'); return; } if (!confirm(`Remover ${l.nome} e todo o dicionário dela?`)) return; S.linguas = S.linguas.filter((x) => x.id !== d.id); if (!S.linguas.some((x) => x.principal)) S.linguas[0].principal = true; if (ui.lingua === d.id) ui.lingua = null; salvar(); render(); },
   licao: (d) => { const m = S.motion.modulos[Number(d.n)]; const v = Math.min(m.total, Math.max(0, m.feitas + Number(d.d))); if (v > m.feitas) S.log.push({ data: hoje(), tipo: 'licao', n: m.n }); m.feitas = v; salvar(); render(); },
   etapaProj: (d) => { const p = S.motion.projetos.find((x) => x.id === d.id); if (!p) return; const i = Number(d.i); p.etapa = p.etapa === i + 1 ? i : i + 1; salvar(); render(); },
   ativarProj: (d) => { S.motion.projetos.forEach((p) => { p.ativo = p.id === d.id; }); salvar(); render(); },
@@ -916,13 +1293,14 @@ const F = {
   registrar: (fd) => {
     const t = fd.get('trilha'); const m = Math.max(1, Number(fd.get('min')) || 0); const data = fd.get('data') || hoje(); const top = fd.get('topico');
     addMinutos(t, m, data);
+    if (t === 'idiomas') { const lid = fd.get('lingua') || (LP() && LP().id); const dd = dia(data); dd.minL = dd.minL || {}; dd.minL[lid] = (dd.minL[lid] || 0) + m; }
     let titulo = String(fd.get('titulo') || '').trim();
     if (t === 'concurso' && top) { const a = acharTopico(top); if (a) { a.t.feitasMin += m; titulo = titulo || a.t.nome; } }
-    S.sessoes.push({ id: uid(), data, trilha: t, tipo: 'avulso', alvoId: top || null, titulo: titulo || TRILHAS[t].nome, minutos: m, pomodoros: 0, resultado: 'concluido', avulso: true, ts: Date.now() });
-    salvar(); ui.folha = null; aviso(`${fmtMin(m)} de ${TRILHAS[t].nome.toLowerCase()} registrados.`);
+    S.sessoes.push({ id: uid(), data, trilha: t, tipo: 'avulso', alvoId: top || null, titulo: titulo || nomeT(t), minutos: m, pomodoros: 0, resultado: 'concluido', avulso: true, ts: Date.now() });
+    salvar(); ui.folha = null; aviso(`${fmtMin(m)} de ${nomeT(t).toLowerCase()} registrados.`);
   },
   questoes: (fd) => {
-    const e = principal(); let n = 0;
+    const e = edital(fd.get('e')) || principal(); let n = 0;
     for (const d of e.disciplinas) {
       const c = Number(fd.get('c_' + d.id)) || 0, er = Number(fd.get('e_' + d.id)) || 0, b = Number(fd.get('b_' + d.id)) || 0;
       if (c || er || b) { S.questoes.push({ id: uid(), data: hoje(), editalId: e.id, discId: d.id, certas: c, erradas: er, branco: b }); n++; }
@@ -930,28 +1308,37 @@ const F = {
     salvar(); ui.folha = null; aviso(n ? 'Questões guardadas.' : 'Nada para guardar.');
   },
   palavra: (fd) => {
-    const id = fd.get('id'); const dados = { termo: String(fd.get('termo')).trim(), pron: String(fd.get('pron') || '').trim(), signif: String(fd.get('signif') || '').trim(), exemplo: String(fd.get('exemplo') || '').trim(), nivel: fd.get('nivel'), licao: String(fd.get('licao') || '').trim(), status: fd.get('status') };
-    if (id) Object.assign(S.idioma.dicionario.find((x) => x.id === id), dados); else S.idioma.dicionario.push(Object.assign({ id: uid(), data: hoje() }, dados));
+    const id = fd.get('id'); const dados = { termo: String(fd.get('termo')).trim(), pron: String(fd.get('pron') || '').trim(), signif: String(fd.get('signif') || '').trim(), exemplo: String(fd.get('exemplo') || '').trim(), tipo: fd.get('tipo') || '', partes: String(fd.get('partes') || '').trim(), obs: String(fd.get('obs') || '').trim(), nivel: fd.get('nivel'), licao: String(fd.get('licao') || '').trim(), status: fd.get('status') };
+    const Lg = LU(); if (id) Object.assign(Lg.dicionario.find((x) => x.id === id), dados); else Lg.dicionario.push(Object.assign({ id: uid(), data: hoje() }, dados));
     salvar(); fechar();
+  },
+  colarPalavras: (fd) => {
+    const L = LU(); const r = adicionarPalavras(L, String(fd.get('lista') || '').split('\n').map(linhaPalavra).filter(Boolean).map((w) => Object.assign({ nivel: fd.get('nivel'), status: fd.get('status') }, w)));
+    salvar(); ui.folha = null; aviso(`${r.novas} palavra${r.novas === 1 ? '' : 's'} adicionada${r.novas === 1 ? '' : 's'}${r.repetidas ? ` · ${r.repetidas} já estava${r.repetidas === 1 ? '' : 'm'} no dicionário` : ''}.`);
   },
   pendencia: (fd) => { const a = acharTopico(fd.get('t')); const tx = String(fd.get('texto') || '').trim(); if (a && tx) { a.t.pendencias.push({ id: uid(), texto: tx, feita: false }); salvar(); render(); } },
   links: (fd) => { const a = acharTopico(fd.get('t')); if (!a) return; a.t.gran = String(fd.get('gran') || '').trim(); a.t.onenote = String(fd.get('onenote') || '').trim(); a.t.horas = Math.max(0.5, Number(fd.get('horas')) || a.t.horas); a.t.feitasMin = Math.max(0, Number(fd.get('feitas')) || 0); salvar(); render(); },
   edital: (fd) => {
-    const nome = String(fd.get('nome')).trim(); const linhas = String(fd.get('conteudo') || '').split('\n').map((l) => l.trim()).filter(Boolean);
-    let e = S.editais.find((x) => semAcento(x.nome).split(' — ')[0] === semAcento(nome).split(' — ')[0]);
+    const nome = String(fd.get('nome')).trim();
+    let e = S.editais.find((x) => normal(x.nome.split(' — ')[0]) === normal(nome.split(' — ')[0]));
     if (!e) { e = { id: uid(), nome, banca: '', prova: '', status: 'manutencao', blocos: {}, disciplinas: [] }; S.editais.push(e); }
-    e.nome = nome; e.banca = String(fd.get('banca') || e.banca || ''); e.prova = fd.get('prova') || e.prova;
-    for (const l of linhas) {
-      const [disc, top, h] = l.split('|').map((x) => (x || '').trim()); if (!disc || !top) continue;
-      let d = e.disciplinas.find((x) => semAcento(x.nome) === semAcento(disc));
-      if (!d) { d = { id: uid(), bloco: 'Conteúdo', nome: disc, dificuldade: 'medio', final: false, topicos: [] }; e.disciplinas.push(d); }
-      d.topicos.push(novoTopico(top, Number(String(h).replace(',', '.')) || 2));
-    }
+    e.nome = nome; e.banca = String(fd.get('banca') || e.banca || ''); e.prova = fd.get('prova') || e.prova || '';
+    e.previsto = fd.get('tipo') === 'previsto'; e.base = String(fd.get('base') || '').trim();
+    const r = importarConteudo(e, fd.get('conteudo'), false);
     if (fd.get('status') === 'principal') S.editais.forEach((x) => { x.status = x.id === e.id ? 'principal' : 'manutencao'; });
-    salvar(); ui.folha = null; ui.editalId = e.id; ui.tab = 'concurso'; aviso(`${linhas.length} tópico(s) adicionados a ${esc(e.nome)}.`);
+    salvar(); ui.folha = null; ui.editalId = e.id; ui.tab = 'concurso'; aviso(`${esc(e.nome)}: ${resumoImport(r)}`);
+  },
+  atualizarEdital: (fd) => {
+    const e = edital(fd.get('id')); if (!e) return;
+    const tinha = e.disciplinas.length > 0;
+    e.banca = String(fd.get('banca') || '').trim() || e.banca; e.prova = fd.get('prova') || e.prova || '';
+    e.previsto = fd.get('tipo') === 'previsto'; e.base = String(fd.get('base') || '').trim();
+    const r = importarConteudo(e, fd.get('conteudo'), tinha);
+    if (fd.get('principal')) S.editais.forEach((x) => { x.status = x.id === e.id ? 'principal' : 'manutencao'; });
+    salvar(); ui.folha = null; ui.editalId = e.id; aviso(`${esc(e.nome)}: ${resumoImport(r)}`);
   },
   pausa: (fd) => { const ini = fd.get('inicio'), fim = fd.get('fim'); S.pausas.push({ id: uid(), nome: String(fd.get('nome')).trim(), inicio: ini <= fim ? ini : fim, fim: ini <= fim ? fim : ini, tipo: fd.get('tipo') }); salvar(); ui.folha = null; aviso('Pausa programada.'); },
-  unidade: (fd) => { S.idioma.unidades.push({ id: uid(), nome: String(fd.get('nome')).trim(), nivel: fd.get('nivel'), itens: [false, false, false, false], feita: false }); salvar(); fechar(); },
+  unidade: (fd) => { LU().unidades.push({ id: uid(), nome: String(fd.get('nome')).trim(), nivel: fd.get('nivel'), itens: [false, false, false, false], feita: false }); salvar(); fechar(); },
   projeto: (fd) => { const ativo = !projetoAtivo(); S.motion.projetos.push({ id: uid(), nome: String(fd.get('nome')).trim(), etapa: 0, ativo }); salvar(); fechar(); },
   config: (fd) => {
     const n = (k, min) => Math.max(min, Number(fd.get(k)) || 0); const c = S.config;
@@ -959,6 +1346,41 @@ const F = {
     c.hobbyMeta = n('hob', 0); c.teto = n('teto', 30);
     c.pomodoro = { foco: n('pf', 1), pausa: n('pp', 1), longa: n('pl', 1), ciclos: n('pc', 1) };
     salvar(); aviso('Tempos salvos.');
+  },
+  treino: (fd) => {
+    const r = capturarTreino(); const dv = divisoes(); const k = r.divisao; const d0 = dv[k] || {}; const tipo = k === 'OUTRO' ? 'outro' : d0.tipo;
+    const nd = { divisao: k, tipo, nome: k === 'OUTRO' ? r.atividade || 'Outro treino' : d0.nome, duracao: Number(r.duracao) || null, pse: Number(r.pse) || null, notas: r.notas || '' };
+    if (tipo === 'musculacao') nd.exercicios = (r.exercicios || []).filter((e) => String(e.nome).trim()).map((e) => ({ nome: String(e.nome).trim(), series: Number(e.series) || null, reps: e.reps, carga: e.carga === '' || e.carga == null ? null : Number(e.carga) }));
+    if (tipo === 'muaythai') { nd.rounds = Number(r.rounds) || null; nd.foco = r.foco; }
+    if (tipo === 'outro') nd.atividade = r.atividade || '';
+    salvarTreino(fd.get('id') || null, r.data || hoje(), nd); ui.folha = null; aviso('Treino registrado.');
+  },
+  planoTreino: (fd) => {
+    const plano = {}; for (let w = 0; w < 7; w++) { const v = fd.get('dia' + w); if (v) plano[w] = v; }
+    const nd = JSON.parse(JSON.stringify(divisoes()));
+    Object.keys(nd).filter((k) => nd[k].tipo === 'musculacao').forEach((k) => {
+      nd[k].nome = String(fd.get('nome_' + k) || '').trim() || nd[k].nome;
+      nd[k].exercicios = String(fd.get('ex_' + k) || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => { const [nome, series, reps] = l.split('|').map((x) => (x || '').trim()); return { nome, series: Number(series) || 3, reps: reps || '10-12' }; });
+    });
+    salvarPlanoTreino({ plano, divisoes: nd }); ui.folha = null; aviso('Plano de treinos salvo.');
+  },
+  entrar: (fd) => {
+    const email = String(fd.get('email') || '').trim(), senha = String(fd.get('senha') || '');
+    sync.estado = 'sincronizando'; render();
+    NUVEM.entrar(email, senha).then(() => sincronizar()).then(() => { if (sync.estado === 'ok') aviso('Pronto: este aparelho está sincronizado.'); else render(); }).catch((e) => { sync.estado = 'erro'; sync.msg = e.message; aviso(esc(e.message)); });
+  },
+  nuvemCfg: (fd) => {
+    const url = String(fd.get('url') || '').trim(), key = String(fd.get('key') || '').trim();
+    if (!/^https:\/\/.+/.test(url) || !key) { aviso('Confira o endereço (começa com https://) e a chave.'); return; }
+    try { localStorage.setItem(NUVEM.chaveCfg, JSON.stringify({ url, key })); } catch (e) { /* ok */ }
+    render();
+  },
+  lingua: (fd) => {
+    const nome = String(fd.get('nome') || '').trim(); if (!nome) return;
+    if (S.linguas.some((l) => semAcento(l.nome) === semAcento(nome))) { aviso(`${esc(nome)} já está na lista.`); return; }
+    const niveis = String(fd.get('niveis') || '').split(',').map((x) => x.trim()).filter(Boolean);
+    const L = novaLingua(nome, String(fd.get('pron') || '').trim() || 'Pronúncia', niveis, false);
+    S.linguas.push(L); ui.lingua = L.id; salvar(); aviso(`${esc(nome)} adicionado. Ele aparece na aba Idiomas.`);
   },
   hobbies: (fd) => { const l = String(fd.get('h') || '').split(',').map((x) => x.trim()).filter(Boolean); if (l.length) S.hobbies = l; salvar(); aviso('Hobbies salvos.'); },
   comentario: (fd) => { const ws = segunda(hoje()); S.semanas[ws] = Object.assign(S.semanas[ws] || {}, { comentario: String(fd.get('c') || '').trim() }); salvar(); aviso('Guardado.'); },
@@ -979,14 +1401,16 @@ document.addEventListener('submit', (ev) => {
 document.addEventListener('input', (ev) => {
   if (ev.target.id === 'busca') {
     ui.busca = ev.target.value; const q = semAcento(ui.busca);
-    const dic = S.idioma.dicionario.filter((w) => !q || semAcento(w.termo).includes(q) || semAcento(w.pron).replace(/\s/g, '').includes(q.replace(/\s/g, '')) || semAcento(w.signif).includes(q));
+    const dic = filtrarDic(LU());
     const l = document.getElementById('dicLista'); if (l) l.innerHTML = vDicLista(dic);
   }
 });
 document.addEventListener('change', (ev) => {
+  if (ev.target.matches && ev.target.matches('[data-muda=treino]')) { const r = capturarTreino(); delete r.exercicios; ui.folha.rascunho = r; render(); return; }
+  if (ev.target.id === 'exSel') { ui.exSel = ev.target.value; render(); return; }
   if (ev.target.id !== 'arquivo' || !ev.target.files[0]) return;
   const r = new FileReader();
-  r.onload = () => { try { const novo = JSON.parse(r.result); if (!novo || !novo.editais || !novo.config) throw new Error('formato'); S = novo; salvar(); ui.tab = 'hoje'; aviso('Backup importado.'); } catch (e) { aviso('Esse arquivo não parece um backup do app.'); } };
+  r.onload = () => { try { const novo = JSON.parse(r.result); if (!novo || !novo.editais || !novo.config) throw new Error('formato'); S = migrar(novo); salvar(); ui.tab = 'hoje'; aviso('Backup importado.'); } catch (e) { aviso('Esse arquivo não parece um backup do app.'); } };
   r.readAsText(ev.target.files[0]);
 });
 document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && ui.folha) fechar(); });
@@ -1000,14 +1424,17 @@ function empurrao() {
   if (desde && Date.now() - desde > 30 * 60000) { ui.ultimoEmpurrao = Date.now(); avisar('Dia livre', 'Que tal um pomodoro? O "Tô livre" já tem uma sugestão.'); if (!ui.folha && ui.tab === 'hoje') aviso('Faz 30 min sem nenhum bloco. Que tal um pomodoro agora?'); }
 }
 setInterval(() => {
-  if (hoje() !== diaAtual) { diaAtual = hoje(); fecharPendentes(); salvar(); if (!ui.folha) render(); }
+  if (hoje() !== diaAtual) { diaAtual = hoje(); fecharPendentes(); localSalvar(); if (!ui.folha) render(); }
   tick();
 }, 500);
 setInterval(empurrao, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { fecharPendentes(); tick(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { fecharPendentes(); tick(); if (NUVEM.logado()) sincronizar(); } });
 
 /* ============ início ============ */
-fecharPendentes(); salvar(); render();
+NUVEM.carregar();
+fecharPendentes(); localSalvar(); render();
+if (NUVEM.logado()) sincronizar().then(aplicarPacotes); else aplicarPacotes();
+setInterval(() => { if (!document.hidden && NUVEM.logado()) sincronizar(); }, 90000);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
