@@ -1,6 +1,21 @@
-ROTINA E ESTUDOS (versão 5)
+ROTINA E ESTUDOS (versão 6)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 6
+- Cada tela tem a sua cor, bem suave, no botão principal e nas manchas do
+  fundo: Hoje lilás, Foco azul, Concurso caramelo, Idiomas coral, Semana
+  verde-sálvia, Treino verde, Motion rosa e Hobbies pêssego.
+- Cores dos pontinhos e barras: concurso caramelo, chinês coral, motion
+  rosa, hobbies azul-petróleo.
+- Tarefas: na aba Tarefas, escolha "Todas" ou "Só pendentes". No Hoje, o
+  link "Esconder feitas" faz o mesmo. A escolha vale nos dois lugares e
+  sincroniza entre os aparelhos.
+- "Fazer outra coisa" agora mostra, em grupos: sugestões, o próximo tópico
+  de cada disciplina do edital principal, os próximos dos editais em
+  manutenção, as lições de idiomas, motion e hobbies. O botão "Ver todos os
+  tópicos dos editais" abre a lista completa, por edital e disciplina, para
+  escolher qualquer tópico.
 
 NOVO NA VERSÃO 5
 - Dicionário em páginas de 8 palavras: deslize para o lado (ou use as

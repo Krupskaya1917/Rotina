@@ -16,7 +16,7 @@
 <style>
 :root{
   --ink:#2B2B30; --mute:#5F5F68; --bg:#FBFAF8; --linha:rgba(43,43,48,.08);
-  --azul:#394B9B; --coral:#E0705A; --lilas:#8B6FD6; --pessego:#E59A5C;
+  --azul:#AE8450; --coral:#E2554E; --lilas:#C2578A; --pessego:#3D8EA3;
   --btn:#F1DDF8; --btnb:#9A6DAD; --verde:#49AD33; --verm:#A00812;
   --vidro:rgba(255,255,255,.58); --vidrob:rgba(255,255,255,.9);
 }
@@ -28,9 +28,18 @@ button{cursor:pointer}
 a{color:var(--ink)}
 .fundo{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
 .fundo span{position:absolute;border-radius:50%;transition:opacity .6s}
-.b1{width:340px;height:340px;left:-120px;top:-80px;background:#DABDE3;filter:blur(75px);opacity:.48}
-.b2{width:320px;height:320px;right:-130px;top:280px;background:#F8D4BE;filter:blur(85px);opacity:.48}
-.b3{width:300px;height:300px;left:10px;bottom:-110px;background:#CFE3F5;filter:blur(85px);opacity:.54}
+.b1{width:340px;height:340px;left:-120px;top:-80px;background:var(--c1);filter:blur(75px);opacity:.48;transition:background-color .6s,opacity .6s}
+.b2{width:320px;height:320px;right:-130px;top:280px;background:var(--c2);filter:blur(85px);opacity:.48;transition:background-color .6s,opacity .6s}
+.b3{width:300px;height:300px;left:10px;bottom:-110px;background:var(--c3);filter:blur(85px);opacity:.54;transition:background-color .6s,opacity .6s}
+/* temas por tela: o botão principal e as manchas do fundo seguem a cor da tela */
+body{--btn:#F1DDF8;--btnb:#9A6DAD;--sombra:rgba(154,109,173,.22);--c1:#DABDE3;--c2:#F8D4BE;--c3:#CFE3F5}
+body.tela-concurso{--btn:#EAD3C5;--btnb:#C09479;--sombra:rgba(192,148,121,.24);--c1:#F1D6C4;--c2:#F7E2D2;--c3:#EBDDD4}
+body.tela-idiomas{--btn:#FADAD2;--btnb:#D9826C;--sombra:rgba(217,130,108,.22);--c1:#F7D2C6;--c2:#FBE2D6;--c3:#F3DCE0}
+body.tela-semana{--btn:#DFE9DA;--btnb:#8FA888;--sombra:rgba(143,168,136,.24);--c1:#D7E5D1;--c2:#E7EEDF;--c3:#DCE7E4}
+body.tela-treino{--btn:#D6EDCC;--btnb:#6BAF55;--sombra:rgba(107,175,85,.22);--c1:#D2EAC7;--c2:#E3F1D8;--c3:#D8EAE1}
+body.tela-motion{--btn:#F8D9E7;--btnb:#C77A9F;--sombra:rgba(199,122,159,.22);--c1:#F4D0E1;--c2:#FBE1EC;--c3:#EEDCEB}
+body.tela-hobbies{--btn:#F9E0CD;--btnb:#D69A6C;--sombra:rgba(214,154,108,.22);--c1:#F7DCC6;--c2:#FBE8D9;--c3:#F2E2D8}
+.foco,.mini{--btn:#BCC3EE;--btnb:#7781BD;--sombra:rgba(119,129,189,.24);--c1:#CFDAF5;--c2:#DCE0F6;--c3:#E6E4F4}
 body.modo-livre .b2{opacity:.62} body.modo-livre .b1{opacity:.55}
 body.modo-cheio .b1,body.modo-cheio .b2{opacity:.3}
 #app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 36px) 20px 130px}
@@ -52,7 +61,7 @@ h3{margin:0;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppe
 .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.5);border:1px solid var(--vidrob);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .seg button{flex:1;height:38px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-size:13px}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(43,43,48,.08)}
-.prim{min-height:56px;width:100%;border-radius:999px;background:var(--btn);border:1.5px solid var(--btnb);color:var(--ink);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(154,109,173,.22);padding:0 20px}
+.prim{min-height:56px;width:100%;border-radius:999px;background:var(--btn);border:1.5px solid var(--btnb);color:var(--ink);font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px var(--sombra);padding:0 20px;transition:background-color .4s,border-color .4s}
 .prim.baixo{min-height:48px;font-size:15px;box-shadow:none}
 .sec{min-height:48px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--vidrob);color:var(--ink);font-size:15px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .sec.largo,.prim.largo{width:100%}
@@ -79,7 +88,7 @@ h3{margin:0;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppe
 .tarefa{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px}
 .tarefa input{width:22px;height:22px;accent-color:var(--btnb);margin:0;flex:none}
 .tarefa .feita{color:var(--mute);text-decoration:line-through}
-.aviso{padding:14px 16px;border-radius:18px;background:rgba(241,221,248,.6);border:1px solid rgba(154,109,173,.35);font-size:13px;line-height:18px}
+.aviso{padding:14px 16px;border-radius:18px;background:rgba(241,221,248,.6);border:1px solid rgba(154,109,173,.35);background:color-mix(in srgb,var(--btn) 60%,transparent);border-color:color-mix(in srgb,var(--btnb) 35%,transparent);font-size:13px;line-height:18px}
 .acoes{display:flex;gap:10px;flex-wrap:wrap}
 .acoes>*{flex:1}
 .vazio{font-size:13px;color:var(--mute);line-height:19px}
@@ -96,6 +105,7 @@ h3{margin:0;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppe
 .folha{width:100%;max-width:520px;max-height:88vh;overflow:auto;background:#FBFAF8;border-radius:28px 28px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:14px;box-shadow:0 -10px 40px rgba(43,43,48,.12)}
 .folha .puxador{width:40px;height:4px;border-radius:2px;background:rgba(43,43,48,.18);align-self:center;margin-bottom:4px}
 .opcao{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid var(--vidrob);background:rgba(255,255,255,.7);min-height:56px}
+.folha>*{flex-shrink:0}
 .opcao small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .foco{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto}
 .foco .dentro{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 20px 40px;display:flex;flex-direction:column;align-items:center;gap:22px}
@@ -105,7 +115,7 @@ h3{margin:0;font-size:13px;font-weight:600;color:var(--mute);text-transform:uppe
 .anel .tempo b{font-size:60px;line-height:64px;font-weight:400;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .pontos{display:flex;gap:8px}
 .pontos i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(43,43,48,.25)}
-.pontos i.f{background:var(--azul);border-color:var(--azul)}
+.pontos i.f{background:var(--btnb);border-color:var(--btnb)}
 .mini{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:21;width:min(440px,calc(100% - 32px));min-height:52px;border-radius:999px;background:var(--btn);border:1.5px solid var(--btnb);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px;font-size:14px}
 .zh{font-family:'Noto Sans SC','DM Sans',sans-serif}
 .num{font-variant-numeric:tabular-nums}
@@ -134,10 +144,10 @@ const KEY = 'rotina-estudos-v1';
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const DIAS = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const TRILHAS = {
-  concurso: { nome: 'Concurso', cor: '#394B9B' },
-  idiomas: { nome: 'Chinês', cor: '#E0705A' },
-  motion: { nome: 'Motion design', cor: '#8B6FD6' },
-  hobbies: { nome: 'Hobbies', cor: '#E59A5C' },
+  concurso: { nome: 'Concurso', cor: '#AE8450' },
+  idiomas: { nome: 'Chinês', cor: '#E2554E' },
+  motion: { nome: 'Motion design', cor: '#C2578A' },
+  hobbies: { nome: 'Hobbies', cor: '#3D8EA3' },
 };
 const ETAPAS = ['Não iniciado','Teoria feita','Questões feitas','Revisão 1 feita','Revisão 2 feita','Dominado'];
 const PROXIMA = ['Marcar teoria feita','Marcar questões feitas','Marcar revisão 1 feita','Marcar revisão 2 feita','Marcar revisão 3 feita'];
@@ -460,6 +470,18 @@ function resumoImport(r) {
   if (r.fora) p.push(r.fora === 1 ? '1 saiu do edital e ficou marcado como "fora do edital"' : `${r.fora} saíram do edital e ficaram marcados como "fora do edital"`);
   return p.join(' · ') + '.';
 }
+function proximosPorDisc(e) {
+  if (!e) return [];
+  const finalOk = e.prova && hoje() >= addDays(e.prova, -14);
+  const r = [];
+  for (const d of e.disciplinas) {
+    if (d.final && !finalOk) continue;
+    const t = d.topicos.find((tp) => !tp.fora && tp.etapa < 2);
+    if (t) r.push({ e, d, t, nota: vistoDisc(d) / Math.max(1, horasDisc(d) * 60) / DIF[d.dificuldade].peso });
+  }
+  return r.sort((a, b) => a.nota - b.nota);
+}
+const nomeCurto = (e) => { const [a, b] = e.nome.split(' — '); return S.editais.filter((x) => x.nome.split(' — ')[0] === a).length > 1 && b ? b : a; };
 function proxTopico(excluir) {
   const e = principal(); if (!e) return null;
   const t = hoje();
@@ -619,7 +641,7 @@ function aplicarPacotes() {
 }
 
 /* ============ fila do "Tô livre" ============ */
-function alvoTopico(x, motivo) { return { trilha: 'concurso', tipo: 'topico', id: x.t.id, titulo: x.t.nome, sub: `${x.d.nome} · ${motivo}` }; }
+function alvoTopico(x, motivo) { return { trilha: 'concurso', tipo: 'topico', id: x.t.id, titulo: x.t.nome, sub: motivo ? `${x.d.nome} · ${motivo}` : x.d.nome }; }
 function alvoRevisao(x) { return { trilha: 'concurso', tipo: 'revisao', id: x.t.id, titulo: x.t.nome, sub: `Revisão vencida · ${x.d.nome}` }; }
 function escolherLingua() { const s = hoje(); return S.linguas.slice().sort((a, b) => minLingua(s, a.id) - minLingua(s, b.id) || (b.principal ? 1 : 0) - (a.principal ? 1 : 0))[0] || LP(); }
 function alvoIdioma(motivo, L) { L = L || LP(); const u = unidadeAtual(L); return { trilha: 'idiomas', tipo: 'unidade', id: u ? u.id : null, linguaId: L.id, titulo: u ? u.nome : 'Revisão de vocabulário', sub: `${L.nome} · ${motivo}` }; }
@@ -724,7 +746,7 @@ function finalizarFoco(resultado, pendencia) {
 /* ============ render ============ */
 function render() {
   const s = hoje(); const m = modoDo(s);
-  document.body.className = `modo-${m}`;
+  document.body.className = `modo-${m} tela-${ui.tab}`;
   const v = { hoje: vHoje, concurso: vConcurso, idiomas: vIdiomas, semana: vSemana, tarefas: vTarefas, motion: vMotion, hobbies: vHobbies, ajustes: vAjustes, treino: vTreino }[ui.tab] || vHoje;
   document.getElementById('app').innerHTML = v();
   document.getElementById('nav').innerHTML = vNav();
@@ -773,8 +795,9 @@ function vHoje() {
   const bancoTot = S.banco.concurso + S.banco.idiomas;
   const sug = fila(ui.tempo)[0];
   const th = tarefasHoje();
+  const ocultar = !!S.config.ocultarFeitas;
   const tarefasHtml = th.pend.slice(0, 6).map((t) => `<label class="tarefa"><input type="checkbox" data-a="tarefaOk" data-id="${t.id}"><span style="flex:1">${esc(t.titulo)}</span><span class="peq mute">${t.hora ? esc(t.hora) : t.rec === 'diaria' ? 'todo dia' : t.rec === 'semanal' ? 'semanal' : t.data ? dataCurta(t.data) : ''}${t.min ? ` · ${t.min} min` : ''}</span></label>`).join('')
-    + th.feitas.slice(0, 3).map((t) => `<label class="tarefa"><input type="checkbox" checked data-a="tarefaDesfaz" data-id="${t.id}"><span class="feita" style="flex:1">${esc(t.titulo)}</span><span class="peq mute">feito</span></label>`).join('');
+    + (ocultar ? '' : th.feitas.slice(0, 3).map((t) => `<label class="tarefa"><input type="checkbox" checked data-a="tarefaDesfaz" data-id="${t.id}"><span class="feita" style="flex:1">${esc(t.titulo)}</span><span class="peq mute">feito</span></label>`).join(''));
   return `${cabecalho(titulo, dataLonga(s))}
   <div class="pilha">
     ${seg}
@@ -793,8 +816,8 @@ function vHoje() {
       <div style="display:flex;justify-content:center;gap:16px"><button class="lnk" data-a="folha" data-f="outra">Fazer outra coisa</button><button class="lnk" data-a="folha" data-f="registrar">Registrar estudo</button></div>
     </div>
     <section class="card" aria-label="Tarefas do dia">
-      <div class="linha-tit"><h2>Tarefas</h2><button class="lnk peq" style="min-height:0;padding:0" data-a="tab" data-t="tarefas">Ver todas</button></div>
-      ${tarefasHtml || '<div class="vazio">Nenhuma tarefa para hoje.</div>'}
+      <div class="linha-tit"><h2>Tarefas</h2><span style="display:flex;gap:14px">${th.feitas.length ? `<button class="lnk peq" style="min-height:0;padding:0" data-a="ocultarFeitas">${ocultar ? `Mostrar feitas (${th.feitas.length})` : 'Esconder feitas'}</button>` : ''}<button class="lnk peq" style="min-height:0;padding:0" data-a="tab" data-t="tarefas">Ver todas</button></span></div>
+      ${tarefasHtml || (th.feitas.length ? '<div class="vazio">Tudo feito por hoje.</div>' : '<div class="vazio">Nenhuma tarefa para hoje.</div>')}
       <form data-form="tarefaRapida" style="display:flex;gap:8px"><label class="sr" for="tr">Nova tarefa</label><input id="tr" name="titulo" placeholder="Nova tarefa" style="flex:1;min-height:44px;border-radius:999px;border:1px solid rgba(43,43,48,.12);background:rgba(255,255,255,.8);padding:0 16px"><button class="sec" style="min-height:44px">Adicionar</button></form>
     </section>
     ${(() => { const pl = planoTreino(s); const ft = treinos().find((t) => t.data === s); if (!pl && !ft) return ''; return `<section class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:12px"><div><h2>Treino</h2><div class="peq mute" style="margin-top:4px">${ft ? `${esc(ft.dados.nome || 'Treino')} · feito` : esc(pl.nome)}</div></div>${ft ? `<button class="sec" style="min-height:44px" data-a="tab" data-t="treino">Ver</button>` : `<button class="prim baixo" style="width:auto;min-height:44px;padding:0 18px" data-a="folha" data-f="treino">Registrar</button>`}</section>`; })()}
@@ -823,7 +846,7 @@ function vFoco() {
   return `<div class="foco"><div class="fundo" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="dentro">
     <div style="align-self:stretch;display:flex;justify-content:space-between;align-items:center"><button class="icone" data-a="minimizar" aria-label="Minimizar o foco">${ICON.voltar}</button><span class="med mute">Foco</span><span style="width:44px"></span></div>
     <div style="align-self:stretch;display:flex;flex-direction:column;gap:6px"><div class="peq mute"><span class="ponto" style="background:${tr.cor}"></span>${esc(f.alvo.sub)}</div><h1 style="font-size:26px;line-height:32px">${esc(f.alvo.titulo)}</h1></div>
-    <div class="anel"><svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="116" fill="rgba(255,255,255,.55)" stroke="rgba(43,43,48,.08)" stroke-width="10"/>${prog ? `<circle id="anelProg" cx="130" cy="130" r="116" fill="none" stroke="${f.fase === 'foco' ? tr.cor : '#9A6DAD'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C} ${C}" transform="rotate(-90 130 130)"/>` : ''}</svg>
+    <div class="anel"><svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="116" fill="rgba(255,255,255,.55)" stroke="rgba(43,43,48,.08)" stroke-width="10"/>${prog ? `<circle id="anelProg" cx="130" cy="130" r="116" fill="none" stroke="${f.fase === 'foco' ? tr.cor : '#7781BD'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C} ${C}" transform="rotate(-90 130 130)"/>` : ''}</svg>
       <div class="tempo"><b id="relogio" role="timer" aria-live="off">${prog ? '--:--' : fmtMin(f.minutos)}</b><span class="med mute">${faseTxt}</span></div></div>
     <div class="pontos" aria-label="${f.feitos} de ${f.planejados} pomodoros">${Array.from({ length: f.planejados }, (_, i) => `<i class="${i < f.feitos ? 'f' : ''}"></i>`).join('')}</div>
     ${controles}
@@ -1011,10 +1034,14 @@ function vSemana() {
 /* ---- Tarefas ---- */
 function vTarefas() {
   const s = hoje();
-  const grupos = CATS.map((c) => [c, S.tarefas.filter((t) => t.cat === c)]).filter(([, l]) => l.length);
+  const ocultar = !!S.config.ocultarFeitas;
+  const nFeitas = S.tarefas.filter((t) => !tarefaPendente(t, s)).length;
+  const grupos = CATS.map((c) => [c, S.tarefas.filter((t) => t.cat === c && (!ocultar || tarefaPendente(t, s)))]).filter(([, l]) => l.length);
   return `${cabecalho('Tarefas', 'Casa e pessoal', true)}
   <div class="pilha"><button class="prim baixo" data-a="folha" data-f="tarefa">Nova tarefa</button>
-  ${grupos.length ? grupos.map(([c, l]) => `<section class="card"><h2>${c}</h2>${l.map((t) => { const p = tarefaPendente(t, s); return `<div class="tarefa"><input type="checkbox" ${p ? '' : 'checked'} data-a="${p ? 'tarefaOk' : 'tarefaDesfaz'}" data-id="${t.id}" aria-label="${esc(t.titulo)}"><button style="flex:1;text-align:left;background:none;border:0;padding:0;font-size:14px;min-height:40px" data-a="folha" data-f="tarefa" data-id="${t.id}"><span class="${p ? '' : 'feita'}">${esc(t.titulo)}</span><br><span class="peq mute">${t.rec === 'diaria' ? 'Todo dia' : t.rec === 'semanal' ? 'Toda semana' : t.data ? dataCurta(t.data) : 'Sem data'}${t.hora ? ' · ' + esc(t.hora) : ''}${t.min ? ` · ${t.min} min` : ''}</span></button></div>`; }).join('')}</section>`).join('') : '<div class="vazio">Nenhuma tarefa ainda.</div>'}
+  ${S.tarefas.length ? `<div class="seg" role="group" aria-label="Filtrar tarefas"><button data-a="ocultarFeitas" data-v="0" aria-pressed="${!ocultar}">Todas</button><button data-a="ocultarFeitas" data-v="1" aria-pressed="${ocultar}">Só pendentes</button></div>` : ''}
+  ${ocultar && nFeitas ? `<div class="peq mute" style="text-align:center">${nFeitas === 1 ? '1 tarefa feita está escondida.' : `${nFeitas} tarefas feitas estão escondidas.`}</div>` : ''}
+  ${grupos.length ? grupos.map(([c, l]) => `<section class="card"><h2>${c}</h2>${l.map((t) => { const p = tarefaPendente(t, s); return `<div class="tarefa"><input type="checkbox" ${p ? '' : 'checked'} data-a="${p ? 'tarefaOk' : 'tarefaDesfaz'}" data-id="${t.id}" aria-label="${esc(t.titulo)}"><button style="flex:1;text-align:left;background:none;border:0;padding:0;font-size:14px;min-height:40px" data-a="folha" data-f="tarefa" data-id="${t.id}"><span class="${p ? '' : 'feita'}">${esc(t.titulo)}</span><br><span class="peq mute">${t.rec === 'diaria' ? 'Todo dia' : t.rec === 'semanal' ? 'Toda semana' : t.data ? dataCurta(t.data) : 'Sem data'}${t.hora ? ' · ' + esc(t.hora) : ''}${t.min ? ` · ${t.min} min` : ''}</span></button></div>`; }).join('')}</section>`).join('') : `<div class="vazio">${S.tarefas.length ? 'Nenhuma tarefa pendente.' : 'Nenhuma tarefa ainda.'}</div>`}
   </div>`;
 }
 
@@ -1124,15 +1151,40 @@ function vFolha() {
   switch (f.tipo) {
     case 'mais': return `<h2>Adicionar</h2>${opcao('data-a="folha" data-f="tarefa"', 'Nova tarefa', 'Casa, cachorros, carro, pessoal')}${opcao('data-a="folha" data-f="treino"', 'Registrar treino', 'Musculação, muay thai ou outro')}${opcao('data-a="folha" data-f="registrar"', 'Registrar estudo', 'Algo que você estudou fora do previsto')}${opcao('data-a="folha" data-f="questoes"', 'Lançar questões', 'Acertos e erros por matéria')}${opcao('data-a="folha" data-f="palavra"', 'Nova palavra', `Dicionário de ${esc(LU().nome.toLowerCase())}`)}${opcao('data-a="folha" data-f="pausa"', 'Programar uma pausa', 'Viagem, folga, doença')}`;
     case 'outra': {
-      const ops = [];
-      const x = proxTopico(); if (x) ops.push([alvoTopico(x, 'próximo do edital')]);
-      revisoesVencidas().slice(0, 3).forEach((r) => ops.push([alvoRevisao(r)]));
-      if (principal()) ops.push([{ trilha: 'concurso', tipo: 'questoes', titulo: 'Bateria de questões misturadas', sub: 'Concurso' }]);
-      ops.push([alvoIdioma('vocabulário e lição')]);
-      ops.push([alvoMotion()]);
-      S.hobbies.forEach((h) => ops.push([{ trilha: 'hobbies', tipo: 'hobby', titulo: h, sub: 'Hobbies' }]));
-      ui._ops = ops.map((o) => o[0]);
-      return `<h2>Fazer outra coisa</h2><div class="peq mute">Com ${ui.tempo} min (${Math.round(ui.tempo / 25)} pomodoro${ui.tempo > 25 ? 's' : ''}). Para outro tópico do edital, use "Estudar" na aba Concurso.</div>${ui._ops.map((a, i) => `<button class="opcao" data-a="escolher" data-i="${i}"><span class="ponto" style="background:${TRILHAS[a.trilha].cor}"></span><span>${esc(a.titulo)}<small>${esc(a.sub)}</small></span></button>`).join('')}`;
+      const ops = []; const grupos = [];
+      const add = (titulo, lista) => { if (!lista.length) return; grupos.push([titulo, lista.map((a) => { ops.push(a); return ops.length - 1; })]); };
+      const pe = principal(); const x = proxTopico();
+      const sug = [];
+      if (x) sug.push(alvoTopico(x, 'próximo do edital'));
+      revisoesVencidas().slice(0, 3).forEach((r) => sug.push(alvoRevisao(r)));
+      if (pe && pe.disciplinas.length) sug.push({ trilha: 'concurso', tipo: 'questoes', titulo: 'Bateria de questões misturadas', sub: 'Concurso' });
+      add('Sugestões', sug);
+      if (pe) add(`Concurso · ${nomeCurto(pe)}`, proximosPorDisc(pe).filter((o) => !x || o.t.id !== x.t.id).map((o) => alvoTopico(o, '')));
+      S.editais.filter((e) => e !== pe && e.disciplinas.length).forEach((e) => { const l = proximosPorDisc(e).slice(0, 2); add(`${nomeCurto(e)} · manutenção`, l.map((o) => alvoTopico(o, nomeCurto(e)))); });
+      const id = [];
+      S.linguas.forEach((L) => {
+        L.unidades.filter((u) => !u.feita).slice(0, 3).forEach((u, i) => id.push({ trilha: 'idiomas', tipo: 'unidade', id: u.id, linguaId: L.id, titulo: u.nome, sub: `${L.nome} · ${i ? 'outra lição' : 'lição atual'}` }));
+        id.push({ trilha: 'idiomas', tipo: 'unidade', id: null, linguaId: L.id, titulo: 'Revisão de vocabulário', sub: `${L.nome} · dicionário` });
+      });
+      add('Idiomas', id);
+      add('Motion', [alvoMotion()]);
+      add('Hobbies', S.hobbies.map((h) => ({ trilha: 'hobbies', tipo: 'hobby', titulo: h, sub: 'Hobbies' })));
+      ui._ops = ops;
+      const btn = (i) => { const a = ops[i]; return `<button class="opcao" data-a="escolher" data-i="${i}"><span class="ponto" style="background:${TRILHAS[a.trilha].cor}"></span><span>${esc(a.titulo)}<small>${esc(a.sub)}</small></span></button>`; };
+      return `<h2>Fazer outra coisa</h2><div class="peq mute">Com ${ui.tempo} min (${Math.round(ui.tempo / 25)} pomodoro${ui.tempo > 25 ? 's' : ''}). Escolha qualquer tema do seu planejamento.</div>
+        ${grupos.map(([t, ix]) => `<h3 style="margin-top:6px">${esc(t)}</h3>${ix.map(btn).join('')}`).join('')}
+        ${S.editais.some((e) => e.disciplinas.length) ? `<button class="sec largo" data-a="folha" data-f="escolherTopico">Ver todos os tópicos dos editais</button>` : ''}`;
+    }
+    case 'escolherTopico': {
+      const eds = S.editais.filter((e) => e.disciplinas.length);
+      if (!ui.escE || !edital(ui.escE)) ui.escE = (principal() || eds[0] || {}).id;
+      const e = edital(ui.escE);
+      const chips = eds.length > 1 ? `<div class="chips" role="group" aria-label="Edital">${eds.map((k) => `<button class="chipt" data-a="escE" data-id="${k.id}" aria-pressed="${k.id === ui.escE}">${esc(nomeCurto(k))}</button>`).join('')}</div>` : '';
+      const disc = e ? e.disciplinas.map((d) => { const ts = d.topicos.filter((t) => !t.fora); if (!ts.length) return ''; const feitos = ts.filter((t) => t.etapa >= 2).length;
+        return `<details class="card" style="padding:12px 16px;gap:8px"><summary style="display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:36px"><span class="med" style="font-weight:600">${esc(d.nome)}</span><span class="peq mute">${feitos}/${ts.length}</span></summary>
+          ${ts.map((t) => `<button class="opcao" data-a="estudar" data-id="${t.id}" style="min-height:48px;padding:10px 12px"><span>${esc(t.nome)}<small>${ETAPAS[t.etapa]}${t.proxRev && t.proxRev <= hoje() ? ' · revisão vencida' : ''}</small></span></button>`).join('')}</details>`; }).join('') : '';
+      return `<div style="display:flex;align-items:center;gap:8px"><button class="icone" data-a="folha" data-f="outra" aria-label="Voltar">${ICON.voltar}</button><h2>Escolher um tópico</h2></div>
+        <div class="peq mute">Com ${ui.tempo} min. Toque numa disciplina para ver os tópicos.</div>${chips}${disc}`;
     }
     case 'registrar': {
       const e = principal();
@@ -1277,6 +1329,7 @@ const A = {
   tempo: (d) => { ui.tempo = Number(d.n); render(); },
   toLivre: () => { const a = fila(ui.tempo)[0]; if (a) iniciarFoco(a, Math.round(ui.tempo / 25), true); },
   escolher: (d) => { const a = ui._ops[Number(d.i)]; if (a) iniciarFoco(a, Math.round(ui.tempo / 25), false); },
+  escE: (d) => { ui.escE = d.id; render(); },
   estudar: (d) => { const x = acharTopico(d.id); if (!x) return; const rev = x.t.proxRev && x.t.proxRev <= hoje(); iniciarFoco(rev ? alvoRevisao(x) : alvoTopico(x, 'escolhido por você'), Math.round(ui.tempo / 25), false); },
   estudarIdioma: () => iniciarFoco(alvoIdioma('estudo do dia', LU()), 1, false),
   estudarMotion: () => iniciarFoco(alvoMotion(), 2, false),
@@ -1298,6 +1351,7 @@ const A = {
   minimizar: () => { ui.focoMin = true; render(); },
   abrirFoco: () => { ui.focoMin = false; render(); },
   tarefaOk: (d) => { const t = S.tarefas.find((x) => x.id === d.id); if (!t) return; t.feitaEm = hoje(); S.log.push({ data: hoje(), tipo: 'tarefa', id: t.id }); salvar(); render(); },
+  ocultarFeitas: (d) => { S.config.ocultarFeitas = d.v != null ? d.v === '1' : !S.config.ocultarFeitas; salvar(); render(); },
   tarefaDesfaz: (d) => { const t = S.tarefas.find((x) => x.id === d.id); if (!t) return; t.feitaEm = null; salvar(); render(); },
   apagarTarefa: (d) => { S.tarefas = S.tarefas.filter((x) => x.id !== d.id); salvar(); fechar(); },
   abrir: (d) => { ui.abertos[d.id] = !ui.abertos[d.id]; render(); },
