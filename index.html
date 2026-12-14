@@ -470,32 +470,68 @@ function resumoImport(r) {
   if (r.fora) p.push(r.fora === 1 ? '1 saiu do edital e ficou marcado como "fora do edital"' : `${r.fora} saíram do edital e ficaram marcados como "fora do edital"`);
   return p.join(' · ') + '.';
 }
+/* peso na prova: lê "(40 questões, peso 2)" do bloco; sem número, a disciplina fica neutra */
+function infoBloco(txt) {
+  const x = String(txt || '');
+  const q = x.match(/(\d+)\s*(quest|ite|q\b)/i); const p = x.match(/peso\s*(\d+(?:[.,]\d+)?)/i);
+  return { q: q ? Number(q[1]) : null, peso: p ? Number(p[1].replace(',', '.')) : 1 };
+}
+function pesosProva(e) {
+  const rel = new Map(), qs = new Map(); if (!e) return { rel, qs };
+  const porBloco = {};
+  for (const d of e.disciplinas) if (ativos(d).length) (porBloco[d.bloco] = porBloco[d.bloco] || []).push(d);
+  const pts = new Map(); let P = 0, H = 0;
+  for (const [b, ds] of Object.entries(porBloco)) {
+    const inf = infoBloco((e.blocos || {})[b]);
+    const qMan = ds.reduce((a, d) => a + (d.questoes > 0 ? d.questoes : 0), 0);
+    const hLivre = ds.filter((d) => !(d.questoes > 0)).reduce((a, d) => a + horasDisc(d), 0);
+    for (const d of ds) {
+      let q = null;
+      if (d.questoes > 0) q = d.questoes;
+      else if (inf.q != null && hLivre) q = Math.max(0, inf.q - qMan) * horasDisc(d) / hLivre;
+      if (q == null) continue;
+      qs.set(d.id, q); const pt = q * inf.peso; pts.set(d.id, pt); P += pt; H += horasDisc(d);
+    }
+  }
+  const media = H ? P / H : 0;
+  for (const d of e.disciplinas) { const pt = pts.get(d.id); const h = horasDisc(d); rel.set(d.id, pt == null || !media || !h ? 1 : Math.min(1.8, Math.max(0.6, (pt / h) / media))); }
+  return { rel, qs };
+}
+/* quanto de tempo cada disciplina "merece": conteúdo (horas) x dificuldade x peso na prova */
+const metaDisc = (d, rel) => horasDisc(d) * 60 * DIF[d.dificuldade].peso * (rel.get(d.id) || 1);
+/* plano para n pomodoros: a cada pomodoro vai a disciplina mais atrasada em relação ao que merece */
+function planoConcurso(n, e, excluir) {
+  e = e || principal(); if (!e || n < 1) return [];
+  const finalOk = e.prova && hoje() >= addDays(e.prova, -14);
+  const { rel } = pesosProva(e); const pf = P().foco;
+  const cand = e.disciplinas.filter((d) => !(d.final && !finalOk)).map((d) => {
+    const fila = d.topicos.filter((tp) => !tp.fora && tp.etapa < 2 && tp.id !== excluir).map((tp) => ({ t: tp, resta: Math.max(pf, tp.horas * 60 - tp.feitasMin) }));
+    return { d, meta: metaDisc(d, rel), visto: vistoDisc(d), extra: 0, fila };
+  }).filter((c) => c.meta > 0 && c.fila.length);
+  const out = [];
+  for (let k = 0; k < n && cand.length; k++) {
+    cand.sort((a, b) => (a.visto + a.extra) / a.meta - (b.visto + b.extra) / b.meta || b.meta - a.meta);
+    const c = cand[0]; const it = c.fila[0];
+    out.push({ e, d: c.d, t: it.t });
+    c.extra += pf; it.resta -= pf;
+    if (it.resta <= 0) { c.fila.shift(); if (!c.fila.length) cand.shift(); }
+  }
+  return out;
+}
 function proximosPorDisc(e) {
   if (!e) return [];
   const finalOk = e.prova && hoje() >= addDays(e.prova, -14);
-  const r = [];
+  const { rel } = pesosProva(e); const r = [];
   for (const d of e.disciplinas) {
     if (d.final && !finalOk) continue;
     const t = d.topicos.find((tp) => !tp.fora && tp.etapa < 2);
-    if (t) r.push({ e, d, t, nota: vistoDisc(d) / Math.max(1, horasDisc(d) * 60) / DIF[d.dificuldade].peso });
+    const m = metaDisc(d, rel);
+    if (t && m > 0) r.push({ e, d, t, nota: vistoDisc(d) / m, meta: m });
   }
-  return r.sort((a, b) => a.nota - b.nota);
+  return r.sort((a, b) => a.nota - b.nota || b.meta - a.meta);
 }
 const nomeCurto = (e) => { const [a, b] = e.nome.split(' — '); return S.editais.filter((x) => x.nome.split(' — ')[0] === a).length > 1 && b ? b : a; };
-function proxTopico(excluir) {
-  const e = principal(); if (!e) return null;
-  const t = hoje();
-  const finalOk = e.prova && t >= addDays(e.prova, -14);
-  let melhor = null, nota = Infinity;
-  for (const d of e.disciplinas) {
-    if (d.final && !finalOk) continue;
-    const resta = d.topicos.find((tp) => !tp.fora && tp.etapa < 2 && tp.id !== excluir);
-    if (!resta) continue;
-    const r = vistoDisc(d) / Math.max(1, horasDisc(d) * 60) / DIF[d.dificuldade].peso;
-    if (r < nota) { nota = r; melhor = { d, t: resta }; }
-  }
-  return melhor;
-}
+function proxTopico(excluir) { return planoConcurso(1, null, excluir)[0] || null; }
 function revisoesVencidas() {
   const t = hoje(); const out = [];
   for (const e of S.editais) for (const d of e.disciplinas) for (const tp of d.topicos) if (!tp.fora && tp.proxRev && tp.proxRev <= t) out.push({ e, d, t: tp });
@@ -656,6 +692,18 @@ function alvoConcurso(motivo) {
   if (rv.length) return alvoRevisao(rv[0]);
   const x = proxTopico(); return x ? alvoTopico(x, motivo) : null;
 }
+/* o bloco do "Tô livre": se o primeiro item é estudo de edital, cada pomodoro pode ser de uma matéria diferente */
+function blocoLivre(tempo) {
+  const n = Math.max(1, Math.round(tempo / 25)); const a = fila(tempo)[0];
+  if (!a) return null;
+  if (a.trilha !== 'concurso' || (a.tipo !== 'topico' && a.tipo !== 'revisao')) return { alvo: a, n, fila: null };
+  const motivo = a.tipo === 'topico' ? (a.sub.split(' · ').slice(1).join(' · ') || '') : '';
+  const resto = planoConcurso(a.tipo === 'revisao' ? n - 1 : n).map((x) => alvoTopico(x, motivo));
+  const lista = a.tipo === 'revisao' ? [a, ...resto] : resto;
+  if (!lista.length) return { alvo: a, n, fila: null };
+  while (lista.length < n) lista.push(lista[lista.length - 1]);
+  return { alvo: lista[0], n, fila: lista };
+}
 function fila(tempo) {
   const s = hoje(); const out = [];
   if (minDia(s, 'concurso') < minimo('concurso', s)) { const a = alvoConcurso('mínimo do dia'); if (a) out.push(a); }
@@ -698,12 +746,14 @@ function avisar(titulo, corpo) {
 function registrar(f, m) {
   if (m <= 0) return;
   f.minutos += m; addMinutos(f.alvo.trilha, m);
+  f.partes = f.partes || []; const k = `${f.alvo.tipo}|${f.alvo.id || f.alvo.titulo}`;
+  const pt = f.partes.find((x) => x.k === k); if (pt) pt.min += m; else f.partes.push({ k, alvo: f.alvo, min: m });
   if (f.alvo.trilha === 'idiomas' && f.alvo.linguaId) { const d = dia(hoje()); d.minL = d.minL || {}; d.minL[f.alvo.linguaId] = (d.minL[f.alvo.linguaId] || 0) + m; }
   if ((f.alvo.tipo === 'topico' || f.alvo.tipo === 'revisao') && f.alvo.id) { const a = acharTopico(f.alvo.id); if (a) a.t.feitasMin += m; }
 }
-function iniciarFoco(alvo, n, sugerido) {
-  prepararAudio();
-  S.foco = { alvo, planejados: Math.max(1, n), feitos: 0, fase: 'foco', fimEm: Date.now() + P().foco * 60000, pausado: null, minutos: 0, inicio: Date.now(), sugerido: !!sugerido };
+function iniciarFoco(alvo, n, sugerido, filaAlvos) {
+  prepararAudio(); ui.sent = {};
+  S.foco = { alvo, planejados: Math.max(1, n), feitos: 0, fase: 'foco', fimEm: Date.now() + P().foco * 60000, pausado: null, minutos: 0, inicio: Date.now(), sugerido: !!sugerido, fila: filaAlvos && filaAlvos.length > 1 ? filaAlvos : null, partes: [] };
   ui.focoMin = false; ui.folha = null; salvar(); render();
 }
 function tick() {
@@ -714,7 +764,7 @@ function tick() {
       guarda++; mudou = true;
       if (f.fase === 'foco') {
         registrar(f, P().foco); f.feitos++; S.cicloTotal = (S.cicloTotal || 0) + 1; dia(hoje()).pomodoros = (dia(hoje()).pomodoros || 0) + 1;
-        if (f.feitos >= f.planejados) { f.fase = 'fim'; avisar('Bloco concluído', `${f.alvo.titulo}: ${fmtMin(f.minutos)}`); }
+        if (f.feitos >= f.planejados) { f.fase = 'fim'; avisar('Bloco concluído', `${f.fila ? 'Estudo' : f.alvo.titulo}: ${fmtMin(f.minutos)}`); }
         else { const longa = S.cicloTotal % P().ciclos === 0; f.fase = longa ? 'longa' : 'pausa'; f.fimEm += (longa ? P().longa : P().pausa) * 60000; avisar(longa ? 'Pausa longa' : 'Pausa', longa ? `${P().longa} minutos de descanso` : `${P().pausa} minutos de descanso`); }
       } else { f.fase = 'aguardando'; avisar('A pausa acabou', 'Pronta para o próximo pomodoro?'); }
     }
@@ -722,6 +772,30 @@ function tick() {
   }
   atualizarRelogio();
 }
+/* "Como foi?": fácil encurta a estimativa do tópico, difícil aumenta; duas respostas iguais seguidas mudam a dificuldade da matéria */
+const FATOR_SENT = { facil: 0.8, medio: 1, dificil: 1.3 };
+const fmtH = (h) => fmtMin(Math.round(h * 60));
+function sentirTopico(id, nivel) {
+  const a = acharTopico(id); if (!a || !FATOR_SENT[nivel]) return null;
+  const { t, d } = a; const antes = t.horas;
+  if (t.horasBase == null) t.horasBase = t.horas;
+  t.sentidos = (t.sentidos || []).concat([{ nivel, ts: Date.now() }]).slice(-4);
+  const f = t.sentidos.reduce((x, k) => x + FATOR_SENT[k.nivel], 0) / t.sentidos.length;
+  t.horas = Math.max(0.5, Math.round(t.horasBase * f * 4) / 4);
+  const ult = d.topicos.flatMap((x) => x.sentidos || []).sort((x, y) => x.ts - y.ts).slice(-2);
+  let mud = '';
+  if (ult.length === 2 && ult[0].nivel === ult[1].nivel && d.dificuldade !== ult[0].nivel) { d.dificuldade = ult[0].nivel; mud = ` ${d.nome} agora está como ${DIF[d.dificuldade].nome.toLowerCase()}.`; }
+  return { mudouH: t.horas !== antes, txt: t.horas !== antes ? `${t.nome}: estimativa de ${fmtH(antes)} para ${fmtH(t.horas)}.` : '', mud: mud.trim() };
+}
+function aplicarSentidos() {
+  const rs = Object.entries(ui.sent || {}).filter(([, n]) => n).map(([id, n]) => sentirTopico(id, n)).filter(Boolean);
+  ui.sent = {}; if (!rs.length) return '';
+  const ajust = rs.filter((r) => r.mudouH);
+  const h = ajust.length === 1 ? ajust[0].txt : ajust.length ? `Ajustei a estimativa de ${ajust.length} tópicos.` : 'Anotei como foi.';
+  return [h, ...rs.map((r) => r.mud).filter(Boolean)].join(' ');
+}
+function vezDaFila(f) { if (f.fila && f.fila[f.feitos]) f.alvo = f.fila[f.feitos]; }
+const proxDaFila = (f) => (f.fila && f.fila[f.feitos + (f.fase === 'foco' ? 1 : 0)]) || null;
 function restante() { const f = S.foco; if (!f) return 0; if (f.pausado != null) return f.pausado; return Math.max(0, f.fimEm - Date.now()); }
 function duracaoFase() { const f = S.foco; return (f.fase === 'foco' ? P().foco : f.fase === 'longa' ? P().longa : P().pausa) * 60000; }
 function atualizarRelogio() {
@@ -737,7 +811,9 @@ function atualizarRelogio() {
 }
 function finalizarFoco(resultado, pendencia) {
   const f = S.foco; if (!f) return;
-  S.sessoes.push({ id: uid(), data: hoje(), trilha: f.alvo.trilha, tipo: f.alvo.tipo, alvoId: f.alvo.id, titulo: f.alvo.titulo, minutos: f.minutos, pomodoros: f.feitos, resultado, sugerido: f.sugerido, ts: Date.now() });
+  const partes = (f.partes || []).filter((x) => x.min > 0);
+  if (partes.length > 1) partes.forEach((x) => S.sessoes.push({ id: uid(), data: hoje(), trilha: x.alvo.trilha, tipo: x.alvo.tipo, alvoId: x.alvo.id, titulo: x.alvo.titulo, minutos: x.min, pomodoros: Math.round(x.min / P().foco), resultado, sugerido: f.sugerido, ts: Date.now() }));
+  else S.sessoes.push({ id: uid(), data: hoje(), trilha: f.alvo.trilha, tipo: f.alvo.tipo, alvoId: f.alvo.id, titulo: f.alvo.titulo, minutos: f.minutos, pomodoros: f.feitos, resultado, sugerido: f.sugerido, ts: Date.now() });
   if (pendencia && f.alvo.id && (f.alvo.tipo === 'topico' || f.alvo.tipo === 'revisao')) { const a = acharTopico(f.alvo.id); if (a) a.t.pendencias.push({ id: uid(), texto: pendencia, feita: false }); }
   if (f.alvo.tipo === 'hobby') { const d = dia(hoje()); d.hobbyNomes = d.hobbyNomes || {}; d.hobbyNomes[f.alvo.titulo] = (d.hobbyNomes[f.alvo.titulo] || 0) + f.minutos; }
   S.foco = null; document.title = 'Rotina e Estudos'; salvar();
@@ -793,7 +869,10 @@ function vHoje() {
   const x = proxTopico(); const u = unidadeAtual();
   const rv = revisoesVencidas();
   const bancoTot = S.banco.concurso + S.banco.idiomas;
-  const sug = fila(ui.tempo)[0];
+  const bl = blocoLivre(ui.tempo); const sug = bl && bl.alvo;
+  const sugTxt = !bl ? '' : bl.fila && new Set(bl.fila.map((a) => a.id)).size > 1
+    ? `Sugestão para ${ui.tempo} min: ${bl.fila.map((a) => esc(a.sub.split(' · ')[0] === 'Revisão vencida' ? 'Revisão' : a.sub.split(' · ')[0])).join(' → ')}`
+    : `Sugestão: ${esc(sug.titulo)}`;
   const th = tarefasHoje();
   const ocultar = !!S.config.ocultarFeitas;
   const tarefasHtml = th.pend.slice(0, 6).map((t) => `<label class="tarefa"><input type="checkbox" data-a="tarefaOk" data-id="${t.id}"><span style="flex:1">${esc(t.titulo)}</span><span class="peq mute">${t.hora ? esc(t.hora) : t.rec === 'diaria' ? 'todo dia' : t.rec === 'semanal' ? 'semanal' : t.data ? dataCurta(t.data) : ''}${t.min ? ` · ${t.min} min` : ''}</span></label>`).join('')
@@ -812,7 +891,7 @@ function vHoje() {
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="prim" data-a="toLivre">${ICON.relogio} Tô livre — o que faço agora?</button>
       <div class="chips" style="justify-content:center" role="group" aria-label="Tempo livre">${[25, 50, 75].map((n) => `<button class="chipt" data-a="tempo" data-n="${n}" aria-pressed="${ui.tempo === n}">${n} min</button>`).join('')}</div>
-      ${sug ? `<div class="peq mute" style="text-align:center">Sugestão: ${esc(sug.titulo)}</div>` : ''}
+      ${sug ? `<div class="peq mute" style="text-align:center;line-height:18px">${sugTxt}</div>` : ''}
       <div style="display:flex;justify-content:center;gap:16px"><button class="lnk" data-a="folha" data-f="outra">Fazer outra coisa</button><button class="lnk" data-a="folha" data-f="registrar">Registrar estudo</button></div>
     </div>
     <section class="card" aria-label="Tarefas do dia">
@@ -839,16 +918,22 @@ function vFoco() {
   else controles = `<div class="card" style="align-self:stretch">
       <h2>${fmtMin(f.minutos)} registrados${f.interrompido ? ' antes da demanda' : ''}</h2>
       ${(() => { const longa = ((S.cicloTotal || 0) % P().ciclos) === 0; const pm = longa ? P().longa : P().pausa; return `<div class="peq mute">Estender o bloco: mais um pomodoro</div><div class="acoes"><button class="prim baixo" data-a="maisUm" data-pausa="1">Com pausa de ${pm} min</button><button class="sec" data-a="maisUm" data-pausa="0">Sem pausa</button></div>`; })()}
+      ${(() => { const ts = []; const vistos = new Set();
+        for (const x of (f.partes && f.partes.length ? f.partes : [{ alvo: f.alvo, min: f.minutos }])) { const a = x.alvo; if (x.min > 0 && a.id && (a.tipo === 'topico' || a.tipo === 'revisao') && !vistos.has(a.id)) { vistos.add(a.id); ts.push(a); } }
+        if (!ts.length) return '';
+        return `<div style="display:flex;flex-direction:column;gap:10px"><div class="med" style="font-weight:600">Como foi?</div><div class="peq mute" style="margin-top:-6px">Opcional. Ajusta o tempo estimado do tópico e o peso da matéria nas próximas sugestões.</div>${ts.map((a) => `<div style="display:flex;flex-direction:column;gap:6px"><span class="peq">${esc(a.titulo)}</span><div class="chips" role="group" aria-label="Dificuldade de ${esc(a.titulo)}">${['facil', 'medio', 'dificil'].map((k) => `<button class="chipt" style="height:34px" data-a="sentir" data-id="${a.id}" data-n="${k}" aria-pressed="${(ui.sent || {})[a.id] === k}">${DIF[k].nome}</button>`).join('')}</div></div>`).join('')}</div>`; })()}
       <label class="campo">O que ficou faltando (opcional, vira ponto pendente)<textarea id="pend" placeholder="Ex.: dispensa x inexigibilidade"></textarea></label>
       <div class="grade3"><button class="sec" data-a="fim" data-r="concluido">Concluído</button><button class="sec" data-a="fim" data-r="parcial">Parcial</button><button class="sec" data-a="fim" data-r="naodeu">Não deu</button></div>
       <button class="lnk" data-a="fimTrocar">Fazer outra coisa</button></div>`;
   const prog = ['foco', 'pausa', 'longa'].includes(f.fase);
   return `<div class="foco"><div class="fundo" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div><div class="dentro">
     <div style="align-self:stretch;display:flex;justify-content:space-between;align-items:center"><button class="icone" data-a="minimizar" aria-label="Minimizar o foco">${ICON.voltar}</button><span class="med mute">Foco</span><span style="width:44px"></span></div>
-    <div style="align-self:stretch;display:flex;flex-direction:column;gap:6px"><div class="peq mute"><span class="ponto" style="background:${tr.cor}"></span>${esc(f.alvo.sub)}</div><h1 style="font-size:26px;line-height:32px">${esc(f.alvo.titulo)}</h1></div>
+    <div style="align-self:stretch;display:flex;flex-direction:column;gap:6px">${(() => { const np = new Set((f.partes || []).map((x) => x.k)).size; const varias = f.fase === 'fim' && np > 1;
+      return `<div class="peq mute"><span class="ponto" style="background:${tr.cor}"></span>${varias ? `${esc(TRILHAS[f.alvo.trilha].nome)} · ${np} tópicos neste bloco` : esc(f.alvo.sub)}</div><h1 style="font-size:26px;line-height:32px">${varias ? 'Bloco de estudo' : esc(f.alvo.titulo)}</h1>`; })()}</div>
     <div class="anel"><svg width="260" height="260" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="116" fill="rgba(255,255,255,.55)" stroke="rgba(43,43,48,.08)" stroke-width="10"/>${prog ? `<circle id="anelProg" cx="130" cy="130" r="116" fill="none" stroke="${f.fase === 'foco' ? tr.cor : '#7781BD'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C} ${C}" transform="rotate(-90 130 130)"/>` : ''}</svg>
       <div class="tempo"><b id="relogio" role="timer" aria-live="off">${prog ? '--:--' : fmtMin(f.minutos)}</b><span class="med mute">${faseTxt}</span></div></div>
     <div class="pontos" aria-label="${f.feitos} de ${f.planejados} pomodoros">${Array.from({ length: f.planejados }, (_, i) => `<i class="${i < f.feitos ? 'f' : ''}"></i>`).join('')}</div>
+    ${(() => { const nx = f.fase !== 'fim' ? proxDaFila(f) : null; return nx ? `<div class="peq mute" style="text-align:center">A seguir: <b style="color:var(--ink)">${esc(nx.titulo)}</b> · ${esc(nx.sub.split(' · ')[0])}</div>` : ''; })()}
     ${controles}
   </div></div>`;
 }
@@ -862,10 +947,10 @@ function vConcurso() {
   let proj = '';
   if (pj.fim) { const alerta = e.prova && pj.fim > addDays(e.prova, -23); proj = `No ritmo atual (${fmtMin(pj.semanal)} por semana), você termina o edital em ${dataCurta(pj.fim)}.${alerta ? ' <b>Isso é tarde:</b> o ideal é terminar até ' + dataCurta(addDays(e.prova, -23)) + ', antes da reta final.' : ''}`; }
   else if (pj.total) proj = 'A projeção de quando você termina o edital aparece depois de uma semana de uso.';
-  const blocos = [...new Set(e.disciplinas.map((d) => d.bloco))];
+  const blocos = [...new Set(e.disciplinas.map((d) => d.bloco))]; const pp = pesosProva(e);
   const outros = S.editais.length > 1 ? `<div class="chips">${S.editais.map((x) => `<button class="chipt" data-a="edital" data-id="${x.id}" aria-pressed="${x.id === e.id}">${esc(x.nome.split(' — ')[0])}${S.editais.filter((k) => k.nome.split(' — ')[0] === x.nome.split(' — ')[0]).length > 1 && x.nome.split(' — ')[1] ? ' ' + esc(x.nome.split(' — ')[1].split(' ')[0]) : ''}${x.previsto ? ' · previsto' : x.status === 'manutencao' ? ' · leve' : ''}</button>`).join('')}</div>` : '';
   const discHtml = (d) => {
-    const h = horasDisc(d); const v = vistoDisc(d); const ds = desempenho(d.id);
+    const h = horasDisc(d); const v = vistoDisc(d); const ds = desempenho(d.id); const rl = pp.rel.get(d.id) || 1; const qEst = pp.qs.get(d.id);
     const pend = d.topicos.reduce((a, t) => a + t.pendencias.filter((p) => !p.feita).length, 0);
     const emAndamento = d.topicos.find((t) => t.etapa > 0 && t.etapa < 5) || d.topicos.find((t) => t.etapa === 0);
     const iniciado = d.topicos.some((t) => t.etapa > 0);
@@ -873,6 +958,7 @@ function vConcurso() {
     let st = v === 0 && !iniciado ? `Não iniciado · ${String(h).replace('.', ',')} h estimadas` : `${iniciado && emAndamento ? ETAPAS[emAndamento.etapa] : 'Em andamento'} · ${fmtMin(v)} de ${String(h).replace('.', ',')} h`;
     if (pend) st += ` · ${pend} pendente${pend > 1 ? 's' : ''}`;
     if (ds.pct != null) st += ` · ${ds.pct}% de acerto`;
+    if (rl >= 1.2) st += ' · peso alto na prova'; else if (rl <= 0.85) st += ' · peso menor na prova';
     let dica = '';
     if (ds.tot >= 10 && d.dificuldade === 'facil' && ds.pct < 60) dica = 'Seu acerto caiu abaixo de 60%. Que tal marcar como Médio?';
     if (ds.tot >= 10 && d.dificuldade === 'dificil' && ds.pct > 85) dica = 'Seu acerto passou de 85%. Dá para marcar como Médio.';
@@ -880,6 +966,7 @@ function vConcurso() {
     return `<div class="item"><div class="item-l"><button data-a="abrir" data-id="${d.id}" aria-expanded="${!!aberto}" style="background:none;border:0;padding:0;text-align:left;font-size:14px;flex:1;min-height:32px">${esc(d.nome)}</button>${chipDif(d, true)}</div>
       <div class="peq mute">${st}</div>${barra((v / Math.max(1, h * 60)) * 100, TRILHAS.concurso.cor, true)}
       ${dica ? `<div class="aviso">${dica}</div>` : ''}
+      ${aberto ? `<label class="campo peq" style="margin:4px 0">Questões desta matéria na prova (opcional)<input type="number" min="0" max="200" inputmode="numeric" data-qdisc="${d.id}" value="${d.questoes > 0 ? d.questoes : ''}" placeholder="${qEst != null ? `Estimativa: ${Math.round(qEst)}` : 'Ex.: 10'}"></label>` : ''}
       ${aberto ? `<div class="lista" style="padding-left:8px;border-left:2px solid var(--linha);margin-top:4px">${d.topicos.map((t) => `<div class="item" style="${t.fora ? 'opacity:.55' : ''}"><div class="item-l"><span class="med">${esc(t.nome)}</span>${t.fora ? `<button class="lnk peq" style="min-height:0;padding:0" data-a="removerTopico" data-id="${t.id}">Remover</button>` : ''}</div>${t.fora ? '<div class="peq" style="color:var(--verm)">Fora do edital novo</div>' : ''}
         <div class="peq mute">${ETAPAS[t.etapa]}${t.proxRev ? ` · revisão em ${dataCurta(t.proxRev)}` : ''}${t.pendencias.filter((p) => !p.feita).length ? ` · ${t.pendencias.filter((p) => !p.feita).length} pendente(s)` : ''} · ${fmtMin(t.feitasMin)} de ${String(t.horas).replace('.', ',')} h</div>
         <div class="acoes"><button class="sec" style="min-height:40px" data-a="estudar" data-id="${t.id}">Estudar</button><button class="sec" style="min-height:40px" data-a="folha" data-f="topico" data-id="${t.id}">Detalhes</button></div></div>`).join('')}</div>` : ''}</div>`;
@@ -1327,7 +1414,7 @@ const A = {
   fecharFolha: () => fechar(),
   modo: (d) => { const x = dia(hoje()); x.modo = d.m; if (d.m === 'pausa') x.pausaTipo = 'idioma'; if (d.m === 'livre') x.livreDesde = Date.now(); salvar(); render(); },
   tempo: (d) => { ui.tempo = Number(d.n); render(); },
-  toLivre: () => { const a = fila(ui.tempo)[0]; if (a) iniciarFoco(a, Math.round(ui.tempo / 25), true); },
+  toLivre: () => { const b = blocoLivre(ui.tempo); if (b) iniciarFoco(b.alvo, b.n, true, b.fila); },
   escolher: (d) => { const a = ui._ops[Number(d.i)]; if (a) iniciarFoco(a, Math.round(ui.tempo / 25), false); },
   escE: (d) => { ui.escE = d.id; render(); },
   estudar: (d) => { const x = acharTopico(d.id); if (!x) return; const rev = x.t.proxRev && x.t.proxRev <= hoje(); iniciarFoco(rev ? alvoRevisao(x) : alvoTopico(x, 'escolhido por você'), Math.round(ui.tempo / 25), false); },
@@ -1338,16 +1425,18 @@ const A = {
   pausar: () => { const f = S.foco; if (f.pausado != null) { f.fimEm = Date.now() + f.pausado; f.pausado = null; } else { f.pausado = Math.max(0, f.fimEm - Date.now()); } salvar(); render(); },
   demanda: () => { const f = S.foco; const decorrido = P().foco * 60000 - restante(); registrar(f, Math.floor(decorrido / 60000)); f.fase = 'fim'; f.pausado = null; f.interrompido = true; salvar(); render(); },
   pularPausa: () => { S.foco.fase = 'aguardando'; salvar(); render(); },
-  proximo: () => { prepararAudio(); const f = S.foco; f.fase = 'foco'; f.fimEm = Date.now() + P().foco * 60000; f.pausado = null; salvar(); render(); },
+  proximo: () => { prepararAudio(); const f = S.foco; vezDaFila(f); f.fase = 'foco'; f.fimEm = Date.now() + P().foco * 60000; f.pausado = null; salvar(); render(); },
   encerrar: () => { S.foco.fase = 'fim'; salvar(); render(); },
   maisUm: (d) => {
     prepararAudio(); const f = S.foco; f.planejados++; f.interrompido = false; f.pausado = null;
+    if (f.fila) { const x = planoConcurso(1)[0]; f.fila.push(x ? alvoTopico(x, 'bloco estendido') : f.alvo); }
     if (d.pausa === '1') { const longa = ((S.cicloTotal || 0) % P().ciclos) === 0; f.fase = longa ? 'longa' : 'pausa'; f.fimEm = Date.now() + (longa ? P().longa : P().pausa) * 60000; }
-    else { f.fase = 'foco'; f.fimEm = Date.now() + P().foco * 60000; }
+    else { vezDaFila(f); f.fase = 'foco'; f.fimEm = Date.now() + P().foco * 60000; }
     salvar(); render();
   },
-  fim: (d) => { const p = (document.getElementById('pend') || {}).value || ''; finalizarFoco(d.r, p.trim()); aviso(d.r === 'naodeu' ? 'Tudo bem. Amanhã tem mais.' : 'Bloco registrado.'); },
-  fimTrocar: () => { const p = (document.getElementById('pend') || {}).value || ''; finalizarFoco('concluido', p.trim()); abrirFolha('outra'); },
+  sentir: (d) => { ui.sent = ui.sent || {}; ui.sent[d.id] = ui.sent[d.id] === d.n ? null : d.n; const p = document.getElementById('pend'); const txt = p ? p.value : ''; render(); const p2 = document.getElementById('pend'); if (p2) p2.value = txt; },
+  fim: (d) => { const p = (document.getElementById('pend') || {}).value || ''; const m = aplicarSentidos(); finalizarFoco(d.r, p.trim()); aviso((d.r === 'naodeu' ? 'Tudo bem. Amanhã tem mais.' : 'Bloco registrado.') + (m ? ' ' + m : '')); },
+  fimTrocar: () => { const p = (document.getElementById('pend') || {}).value || ''; const m = aplicarSentidos(); finalizarFoco('concluido', p.trim()); if (m) ui.msg = m; abrirFolha('outra'); },
   minimizar: () => { ui.focoMin = true; render(); },
   abrirFoco: () => { ui.focoMin = false; render(); },
   tarefaOk: (d) => { const t = S.tarefas.find((x) => x.id === d.id); if (!t) return; t.feitaEm = hoje(); S.log.push({ data: hoje(), tipo: 'tarefa', id: t.id }); salvar(); render(); },
@@ -1511,6 +1600,7 @@ document.addEventListener('input', (ev) => {
   }
 });
 document.addEventListener('change', (ev) => {
+  if (ev.target.matches && ev.target.matches('[data-qdisc]')) { const v = Math.max(0, Math.round(Number(ev.target.value) || 0)); for (const e of S.editais) for (const d of e.disciplinas) if (d.id === ev.target.dataset.qdisc) d.questoes = v || null; salvar(); render(); return; }
   if (ev.target.matches && ev.target.matches('[data-muda=treino]')) { const r = capturarTreino(); delete r.exercicios; ui.folha.rascunho = r; render(); return; }
   if (ev.target.id === 'exSel') { ui.exSel = ev.target.value; render(); return; }
   if (ev.target.id !== 'arquivo' || !ev.target.files[0]) return;

@@ -1,6 +1,22 @@
-ROTINA E ESTUDOS (versão 6)
+ROTINA E ESTUDOS (versão 7)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 7
+- Sugestão de estudo mais inteligente. Cada matéria "merece" um tempo que
+  soma três coisas: quantidade de conteúdo (horas), sua dificuldade e o peso
+  na prova (lido do bloco do edital, por exemplo "40 questões, peso 2").
+  A cada pomodoro, o app escolhe a matéria mais atrasada em relação ao que
+  ela merece.
+- O tempo livre agora muda o plano: com 50 ou 75 minutos, cada pomodoro pode
+  ser de uma matéria diferente. No Hoje aparece a sequência (ex.: Direito do
+  Trabalho → Processual → Administrativo) e, no Foco, o que vem a seguir.
+- Na aba Concurso, abrindo uma matéria, dá para informar quantas questões
+  ela tem na prova. Sem isso, o app estima pelo bloco.
+- Ao fechar um estudo, o app pergunta "Como foi?" (Fácil, Médio, Difícil)
+  para cada tópico. Difícil aumenta o tempo estimado do tópico e fácil
+  diminui. Duas respostas iguais seguidas na mesma matéria mudam a
+  dificuldade dela. É opcional.
 
 NOVO NA VERSÃO 6
 - Cada tela tem a sua cor, bem suave, no botão principal e nas manchas do
