@@ -1,6 +1,25 @@
-ROTINA E ESTUDOS (versão 3)
+ROTINA E ESTUDOS (versão 5)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 5
+- Dicionário em páginas de 8 palavras: deslize para o lado (ou use as
+  setas) para passar de página. Dá para ver as mais recentes primeiro ou
+  na ordem do caderno. A busca volta para a página 1.
+- Pomodoro: ao estender o bloco, o app pergunta se você quer a pausa
+  antes do próximo pomodoro ou se segue sem pausa.
+- Ao abrir esta versão pela primeira vez, o app adiciona o edital previsto
+  do TRT 9 (Técnico Judiciário, Área Administrativa), com o conteúdo do
+  edital de 2022 (FCC). Fica em manutenção; para torná-lo o principal,
+  abra o TRT 9 na aba Concurso e toque em
+  "Tornar este o edital principal". Tópicos iguais aos da PRF e do
+  INSS aproveitam o que você já estudou.
+
+COMO ATUALIZAR
+Envie para o GitHub todos os arquivos deste pacote. Ele não traz o
+config.js de propósito: o seu, com a URL e a chave do Supabase, continua
+como está. Depois de 1 a 2 minutos, feche
+e abra o app de novo.
 
 NOVO NA VERSÃO 3
 - Dicionário: campos novos (tipo, cada caractere, observações) e o botão
