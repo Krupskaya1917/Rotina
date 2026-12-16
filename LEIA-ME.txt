@@ -1,6 +1,30 @@
-ROTINA E ESTUDOS (versão 7)
+ROTINA E ESTUDOS (versão 9)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 9 (inclui tudo da versão 8)
+- Motion com vários cursos. Ao abrir esta versão, entra o Motion Machine
+  (Layer Lemonade) com os 11 módulos. As aulas por módulo são estimadas:
+  ajuste em "Editar módulos". O learnto.day continua como curso ativo; para
+  trocar, toque em "Tornar ativo" no Motion Machine.
+- Meta de motion por semana: 2h, dividida em um pouco por dia útil (cerca de
+  25 a 35 min). Entra nas sugestões depois do concurso e do chinês, nunca
+  antes. Em dia Cheio, de Pausa ou no fim de semana, motion sai da lista, mas
+  o que você fizer conta para a meta. Não gera banco de horas.
+- A meta muda em Ajustes › Tempos › "Motion: meta por semana".
+
+NOVO NA VERSÃO 8
+- Prioridade por edital: Foco, Forte, Leve ou Pausa. Ajuste na aba
+  Concurso, no cartão "Divisão entre editais" (toque em "Ajustar").
+  Foco vale 4, Forte 3, Leve 1 e Pausa 0; o app mostra a porcentagem de
+  cada um e quanto você estudou de cada edital nos últimos 7 dias.
+- A cada pomodoro, o app escolhe primeiro o edital que está mais atrasado
+  em relação à divisão na semana e, dentro dele, a matéria mais atrasada.
+- Ao abrir esta versão, a PRF já entra como Forte (o Coren segue em Foco).
+- O botão do meio da barra agora abre as outras seções: Treino, Motion,
+  Hobbies, Tarefas e Ajustes. As ações continuam nas próprias telas
+  (Registrar estudo no Hoje, Lançar questões no Concurso, Nova palavra no
+  dicionário, Registrar treino no Treino, pausas em Ajustes).
 
 NOVO NA VERSÃO 7
 - Sugestão de estudo mais inteligente. Cada matéria "merece" um tempo que
