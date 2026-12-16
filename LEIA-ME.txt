@@ -1,33 +1,25 @@
-ROTINA E ESTUDOS (versão 10)
+ROTINA E ESTUDOS (versão 11)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
 
-NOVO NA VERSÃO 10 (inclui tudo das versões 8 e 9)
-- Motion+Machine vira o curso ativo. O Motion Design Essencial entra como
-  curso de consulta (dá para marcar módulos, mas ele não entra nas
-  sugestões).
-- Roteiro de motion na tela de Motion, com as etapas e as datas
-  sugeridas, a pausa de 24/12 a 03/01 e uma previsão recalculada:
-  - as datas sugeridas não mudam;
-  - a previsão usa 2h30 por semana até haver 2 semanas de dados; depois
-    passa a usar a sua média real das últimas semanas;
-  - o "Tô livre" e o botão "Estudar motion" seguem a próxima aula ou
-    tarefa do roteiro.
-- Meta de motion: 3 sessões de 50 min (2h30) por semana, de preferência em
-  dia Livre. Em dia Normal, só entra quando não sobra outro dia útil na
-  semana. Nunca em dia Cheio, de Pausa, fim de semana ou na pausa do
-  roteiro.
-
-NOVO NA VERSÃO 9
-- Motion com vários cursos. Ao abrir esta versão, entra o Motion Machine
-  (Layer Lemonade) com os 11 módulos. As aulas por módulo são estimadas:
-  ajuste em "Editar módulos". O learnto.day continua como curso ativo; para
-  trocar, toque em "Tornar ativo" no Motion Machine.
-- Meta de motion por semana: 2h, dividida em um pouco por dia útil (cerca de
-  25 a 35 min). Entra nas sugestões depois do concurso e do chinês, nunca
-  antes. Em dia Cheio, de Pausa ou no fim de semana, motion sai da lista, mas
-  o que você fizer conta para a meta. Não gera banco de horas.
-- A meta muda em Ajustes › Tempos › "Motion: meta por semana".
+NOVO NA VERSÃO 11 (inclui tudo das versões 8, 9 e 10)
+- Motion: a programação nova, com os cursos da Domestika, substitui o
+  Motion+Machine e o Essencial, que saem do app. São 29 sessões de 50 min
+  (2 pomodoros) às terças, quartas e quintas, montando a campanha de um
+  evento fictício. Sem sessões no fim de ano (24/12 a 04/01), no Carnaval
+  (05 a 10/02) e entre 13/02 e 08/03 (BH e reta final do Coren).
+- Marque a sessão como feita na tela de Motion. Ao terminar um bloco de
+  motion pelo Foco como "concluído", ela é marcada sozinha.
+- Recálculo: uma sessão que passa da data fica amarela e vai para o
+  próximo dia de motion livre; as seguintes andam junto. O fim previsto
+  aparece no topo.
+- Peças da campanha e a lista de aulas para pular e trocas também estão
+  na tela de Motion.
+- Motion entra no Hoje e no "Tô livre" nos dias de sessão, sempre depois
+  do concurso e do chinês. Em dia Livre, uma sessão atrasada pode entrar
+  também. O learnto.day fica em espera.
+- Já inclui o "Divisão entre editais" (Foco, Forte, Leve, Pausa) e o
+  botão do meio como menu de seções, da versão 8.
 
 NOVO NA VERSÃO 8
 - Prioridade por edital: Foco, Forte, Leve ou Pausa. Ajuste na aba

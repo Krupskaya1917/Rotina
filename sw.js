@@ -1,5 +1,5 @@
 // Guarda os arquivos do app para ele abrir mesmo sem internet.
-const CACHE = 'rotina-v10';
+const CACHE = 'rotina-v11';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
