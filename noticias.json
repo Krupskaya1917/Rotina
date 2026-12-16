@@ -1,0 +1,17 @@
+{
+  "atualizado": "2026-12-16",
+  "editais": [
+    { "chave": "Coren", "fase": "inscricoes", "prova": "2027-03-07", "data": "2026-11-25",
+      "texto": "Edital publicado (Quadrix): inscrições até 11/01/2027 e provas objetiva e discursiva em 07/03/2027.",
+      "link": "https://www.novaconcursos.com.br/portal/?p=318809" },
+    { "chave": "PRF", "fase": "solicitado", "data": "2026-11-18",
+      "texto": "Área administrativa com pedido de 264 vagas em análise no MGI. A ministra da Gestão prevê concurso PRF em 2027, ainda sem autorização.",
+      "link": "https://folha.qconcursos.com/n/concurso-prf-administrativo-ministra-fala-sobre-edital-em-2027" },
+    { "chave": "TRT 9", "fase": "comissao", "data": "2026-11-30",
+      "texto": "Grupo de trabalho criado para o novo concurso, com prazo de 8 meses. Banca, cargos e vagas a definir.",
+      "link": "https://www.novaconcursos.com.br/portal/concursos/concurso-trt-pr/" },
+    { "chave": "INSS", "fase": "solicitado", "data": "2026-07-24",
+      "texto": "Pedido de 10 mil vagas (8.501 para Técnico do Seguro Social) aguarda autorização do MGI. Sem previsão de edital.",
+      "link": "https://jcconcursos.com.br/noticia/concursos/concurso-inss-selecao-pode-ser-autorizada-antes-das-eleicoes-com-oferta-de-vagas-reduzida-144249" }
+  ]
+}
