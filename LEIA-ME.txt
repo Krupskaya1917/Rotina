@@ -1,8 +1,29 @@
-ROTINA E ESTUDOS (versão 11)
+ROTINA E ESTUDOS (versão 12)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
 
-NOVO NA VERSÃO 11 (inclui tudo das versões 8, 9 e 10)
+NOVO NA VERSÃO 12 (inclui tudo das versões 8 a 11)
+- Etapas do tópico: Não iniciado → Teoria feita → Revisão 1 (+1 dia) →
+  Revisão 2 (+7) → Revisão 3 (+30) → Dominado. "Teoria feita" já tira o
+  tópico da fila de estudo novo; as revisões continuam aparecendo.
+- Questões por matéria: quando 3 tópicos de uma matéria têm teoria feita e
+  ainda não têm questões, entra "Questões de <matéria>". Fechar esse bloco
+  como concluído, ou lançar acertos daquela matéria, marca as questões.
+  Sexta continua sendo dia de questões.
+- Marcar um tópico marca também o tópico de mesmo nome nos outros editais.
+- No Hoje, embaixo da sugestão: "Já estudei isso" e "Trocar".
+- Divisão entre editais por porcentagem (−/+ de 5 em 5). Já vem com
+  Coren 40%, PRF 30%, TRT 9 25% e INSS 5%. Editais abaixo de 30% só entram
+  nas sugestões com matérias em comum com os editais maiores.
+- Dificuldade vale para a matéria em todos os editais. Difícil agora pesa
+  1,5 (antes 1,3).
+- Situação de cada edital (fase, data da prova e última notícia) na aba
+  Concurso. O app lê o arquivo noticias.json: quando ele muda, aparece um
+  aviso de novidade. Se um edital com menos porcentagem ficar mais perto
+  da prova do que outro, o app sugere trocar as porcentagens.
+- Envie também o arquivo noticias.json para o GitHub.
+
+NOVO NA VERSÃO 11
 - Motion: a programação nova, com os cursos da Domestika, substitui o
   Motion+Machine e o Essencial, que saem do app. São 29 sessões de 50 min
   (2 pomodoros) às terças, quartas e quintas, montando a campanha de um
