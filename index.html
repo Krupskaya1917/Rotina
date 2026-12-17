@@ -277,6 +277,7 @@ function migrar(x) {
     (x.editais || []).forEach((e) => e.disciplinas.forEach((d) => d.topicos.forEach((t) => { if (t.etapa >= 2) { t.questoes = t.questoes || true; if (t.etapa < 5) t.etapa -= 1; } })));
     x.etapasV2 = true;
   }
+  if (!x.revV13) { const am = addDays(hoje(), 1); (x.editais || []).forEach((e) => e.disciplinas.forEach((d) => d.topicos.forEach((t) => { if (t.etapa >= 1 && t.etapa < 5 && !t.proxRev) t.proxRev = am; }))); x.revV13 = true; }
   (x.editais || []).forEach((e) => { if (e.pct == null) e.pct = { foco: 40, forte: 30, leve: 10, pausa: 0 }[e.nivel || (e.status === 'principal' ? 'foco' : 'leve')]; });
   return x;
 }
@@ -687,7 +688,8 @@ function proxTopico(excluir) { return planoConcurso(1, null, excluir)[0] || null
 const alvoPlano = (x, motivo) => (x.q ? alvoQuestoes(x) : alvoTopico(x, motivo));
 function revisoesVencidas() {
   const t = hoje(); const out = [];
-  for (const e of S.editais) for (const d of e.disciplinas) for (const tp of d.topicos) if (!tp.fora && tp.proxRev && tp.proxRev <= t) out.push({ e, d, t: tp });
+  const vistos = new Set();
+  for (const e of S.editais) for (const d of e.disciplinas) for (const tp of d.topicos) if (!tp.fora && tp.proxRev && tp.proxRev <= t && !vistos.has(normal(tp.nome))) { vistos.add(normal(tp.nome)); out.push({ e, d, t: tp }); }
   return out.sort((a, b) => (a.t.proxRev < b.t.proxRev ? -1 : 1));
 }
 function avancarEtapa(id) {
@@ -984,6 +986,12 @@ function atualizarRelogio() {
 function finalizarFoco(resultado, pendencia) {
   const f = S.foco; if (!f) return;
   if (resultado === 'concluido' && f.minutos > 0) {
+    const partesC = (f.partes && f.partes.length ? f.partes : [{ alvo: f.alvo, min: f.minutos }]).filter((x) => x.min > 0);
+    const feitas = new Set();
+    for (const x of partesC) { const a = x.alvo; if (!a.id || feitas.has(a.id)) continue;
+      if (a.tipo === 'revisao') { feitas.add(a.id); avancarEtapa(a.id); }
+      if (a.tipo === 'topico') { const t = acharTopico(a.id); const ok = (ui.teoriaOk || {})[a.id] != null ? ui.teoriaOk[a.id] : t && t.t.feitasMin >= t.t.horas * 60; if (t && t.t.etapa < 1 && ok) { feitas.add(a.id); avancarEtapa(a.id); } } }
+    ui.teoriaOk = {};
     const qs = [f.alvo, ...(f.partes || []).map((x) => x.alvo)].filter((a) => a.tipo === 'questoesDisc');
     const vistos = new Set(); let nq = 0;
     for (const a of qs) if (!vistos.has(a.id)) { vistos.add(a.id); for (const e of S.editais) for (const d of e.disciplinas) if (d.id === a.id) nq += marcarQuestoes(d); }
@@ -1065,18 +1073,18 @@ function vHoje() {
     ${avisos.join('')}
     <section class="card" aria-label="Estudos de hoje">
       <div class="linha-tit"><h2>Estudos de hoje</h2><span class="peq mute">${bancoTot ? `Banco: ${fmtMin(bancoTot)}` : 'Banco zerado'}</span></div>
-      ${linhaTrilha('concurso', s, x ? (x.q ? `Questões de ${x.d.nome}` : x.t.nome) : '')}
+      ${linhaTrilha('concurso', s, rv.length ? `Primeiro a revisão: ${rv[0].t.nome}` : x ? (x.q ? `Questões de ${x.d.nome}` : x.t.nome) : '')}
       ${linhaTrilha('idiomas', s, u ? u.nome : 'Revisão de vocabulário')}
       ${S.config.motionSemana && (meta('motion', s) || minDia(s, 'motion')) ? linhaTrilha('motion', s, alvoMotionBase().titulo) : ''}
       ${linhaTrilha('hobbies', s, '')}
-      ${rv.length ? `<button class="lnk peq" style="text-align:left;border-top:1px solid var(--linha);padding-top:12px;text-decoration:none" data-a="tab" data-t="concurso">Revisão vencida: <b>${esc(rv[0].t.nome)}</b>${rv.length > 1 ? ` e mais ${rv.length - 1}` : ''}</button>` : ''}
+      ${rv.length ? `<button class="lnk peq" style="text-align:left;border-top:1px solid var(--linha);padding-top:12px;text-decoration:none" data-a="folha" data-f="revisoes">${rv.length > 1 ? `${rv.length} revisões para fazer` : 'Revisão para fazer'}: <b>${esc(rv[0].t.nome)}</b>${rv.length > 1 ? ` e mais ${rv.length - 1}` : ''}. <u>Ver e revisar</u></button>` : ''}
     </section>
     <div style="display:flex;flex-direction:column;gap:10px">
       <button class="prim" data-a="toLivre">${ICON.relogio} Tô livre — o que faço agora?</button>
       <div class="chips" style="justify-content:center" role="group" aria-label="Tempo livre">${[25, 50, 75].map((n) => `<button class="chipt" data-a="tempo" data-n="${n}" aria-pressed="${ui.tempo === n}">${n} min</button>`).join('')}</div>
       ${sug ? `<div class="peq mute" style="text-align:center;line-height:18px">${sugTxt}</div>
       <div style="display:flex;justify-content:center;gap:18px">${['topico', 'revisao', 'questoesDisc'].includes(sug.tipo) ? `<button class="lnk peq" style="min-height:32px;padding:0" data-a="jaEstudei">Já estudei isso</button>` : ''}<button class="lnk peq" style="min-height:32px;padding:0" data-a="folha" data-f="outra">Trocar</button></div>` : ''}
-      <div style="display:flex;justify-content:center;gap:16px"><button class="lnk" data-a="folha" data-f="outra">Fazer outra coisa</button><button class="lnk" data-a="folha" data-f="registrar">Registrar estudo</button></div>
+      <div style="display:flex;justify-content:center;gap:16px"><button class="lnk" data-a="folha" data-f="registrar">Registrar estudo</button></div>
     </div>
     <section class="card" aria-label="Tarefas do dia">
       <div class="linha-tit"><h2>Tarefas</h2><span style="display:flex;gap:14px">${th.feitas.length ? `<button class="lnk peq" style="min-height:0;padding:0" data-a="ocultarFeitas">${ocultar ? `Mostrar feitas (${th.feitas.length})` : 'Esconder feitas'}</button>` : ''}<button class="lnk peq" style="min-height:0;padding:0" data-a="tab" data-t="tarefas">Ver todas</button></span></div>
@@ -1102,6 +1110,11 @@ function vFoco() {
   else controles = `<div class="card" style="align-self:stretch">
       <h2>${fmtMin(f.minutos)} registrados${f.interrompido ? ' antes da demanda' : ''}</h2>
       ${(() => { const longa = ((S.cicloTotal || 0) % P().ciclos) === 0; const pm = longa ? P().longa : P().pausa; return `<div class="peq mute">Estender o bloco: mais um pomodoro</div><div class="acoes"><button class="prim baixo" data-a="maisUm" data-pausa="1">Com pausa de ${pm} min</button><button class="sec" data-a="maisUm" data-pausa="0">Sem pausa</button></div>`; })()}
+      ${(() => { const tops = []; const vs = new Set();
+        for (const x of (f.partes && f.partes.length ? f.partes : [{ alvo: f.alvo, min: f.minutos }])) { const a = x.alvo; if (x.min > 0 && a.id && a.tipo === 'topico' && !vs.has(a.id)) { vs.add(a.id); const t = acharTopico(a.id); if (t && t.t.etapa < 1) tops.push({ a, t: t.t }); } }
+        if (!tops.length) return '';
+        ui.teoriaOk = ui.teoriaOk || {};
+        return `<div style="display:flex;flex-direction:column;gap:6px"><div class="med" style="font-weight:600">Terminou a teoria?</div><div class="peq mute" style="margin-top:-2px">Marque o que terminou: sai da fila de matéria nova e entra nas revisões. Ao fechar como concluído, revisões feitas neste bloco já são marcadas.</div>${tops.map(({ a, t }) => { const ok = ui.teoriaOk[a.id] != null ? ui.teoriaOk[a.id] : t.feitasMin >= t.horas * 60; return `<label class="tarefa"><input type="checkbox" data-a="teoriaOk" data-id="${a.id}" ${ok ? 'checked' : ''}><span style="flex:1">${esc(a.titulo)}<small class="peq mute" style="display:block">${fmtMin(t.feitasMin)} de ${fmtMin(Math.round(t.horas * 60))} estimados</small></span></label>`; }).join('')}</div>`; })()}
       ${(() => { const ts = []; const vistos = new Set();
         for (const x of (f.partes && f.partes.length ? f.partes : [{ alvo: f.alvo, min: f.minutos }])) { const a = x.alvo; if (x.min > 0 && a.id && (a.tipo === 'topico' || a.tipo === 'revisao') && !vistos.has(a.id)) { vistos.add(a.id); ts.push(a); } }
         if (!ts.length) return '';
@@ -1520,6 +1533,12 @@ function vFolha() {
       return `<div style="display:flex;align-items:center;gap:8px"><button class="icone" data-a="folha" data-f="outra" aria-label="Voltar">${ICON.voltar}</button><h2>Escolher um tópico</h2></div>
         <div class="peq mute">Com ${ui.tempo} min. Toque numa disciplina para ver os tópicos.</div>${chips}${disc}`;
     }
+    case 'revisoes': {
+      const rv = revisoesVencidas();
+      return `<h2>Revisões para fazer</h2><div class="peq mute" style="line-height:18px">Cada tópico volta para revisão 1, 7 e 30 dias depois da teoria. A revisão vencida entra primeiro no "Tô livre", antes de matéria nova.</div>
+        ${rv.length ? rv.map((r) => `<div class="card" style="padding:14px 16px;gap:8px"><div class="med" style="font-weight:600">${esc(r.t.nome)}</div><div class="peq mute">${esc(nomeCurto(r.e))} · ${esc(r.d.nome)} · ${ETAPAS[r.t.etapa]} · venceu em ${dataCurta(r.t.proxRev)}</div>
+          <div class="acoes"><button class="prim baixo" style="min-height:44px" data-a="revisarAgora" data-id="${r.t.id}">Revisar agora</button><button class="sec" style="min-height:44px" data-a="jaRevisei" data-id="${r.t.id}">Já revisei</button></div></div>`).join('') : '<div class="vazio">Nenhuma revisão vencida.</div>'}`;
+    }
     case 'registrar': {
       const e = principal();
       const tops = e ? e.disciplinas.map((d) => `<optgroup label="${esc(d.nome)}">${d.topicos.map((t) => `<option value="${t.id}">${esc(t.nome)}</option>`).join('')}</optgroup>`).join('') : '';
@@ -1693,6 +1712,7 @@ const A = {
     else { vezDaFila(f); f.fase = 'foco'; f.fimEm = Date.now() + P().foco * 60000; }
     salvar(); render();
   },
+  teoriaOk: (d) => { ui.teoriaOk = ui.teoriaOk || {}; const t = acharTopico(d.id); const atual = ui.teoriaOk[d.id] != null ? ui.teoriaOk[d.id] : t && t.t.feitasMin >= t.t.horas * 60; ui.teoriaOk[d.id] = !atual; const p = document.getElementById('pend'); const txt = p ? p.value : ''; render(); const p2 = document.getElementById('pend'); if (p2) p2.value = txt; },
   sentir: (d) => { ui.sent = ui.sent || {}; ui.sent[d.id] = ui.sent[d.id] === d.n ? null : d.n; const p = document.getElementById('pend'); const txt = p ? p.value : ''; render(); const p2 = document.getElementById('pend'); if (p2) p2.value = txt; },
   fim: (d) => { const p = (document.getElementById('pend') || {}).value || ''; const m = aplicarSentidos(); finalizarFoco(d.r, p.trim()); const lq = ui.lancarAviso; ui.lancarAviso = false; aviso((d.r === 'naodeu' ? 'Tudo bem. Amanhã tem mais.' : 'Bloco registrado.') + (m ? ' ' + m : '') + (lq ? ' Lance os acertos em Concurso › Lançar questões.' : '')); },
   fimTrocar: () => { const p = (document.getElementById('pend') || {}).value || ''; const m = aplicarSentidos(); finalizarFoco('concluido', p.trim()); if (m) ui.msg = m; abrirFolha('outra'); },
@@ -1720,6 +1740,8 @@ const A = {
   esquecerCfg: () => { try { localStorage.removeItem(NUVEM.chaveCfg); } catch (e) { /* ok */ } render(); },
   apagarEdital: (d) => { if (confirm('Remover este edital e todo o progresso dele?')) { S.editais = S.editais.filter((e) => e.id !== d.id); salvar(); render(); } },
   etapa: (d) => { avancarEtapa(d.id); salvar(); render(); },
+  revisarAgora: (d) => { const a = acharTopico(d.id); if (!a) return; ui.folha = null; iniciarFoco(alvoRevisao(a), 1, true); },
+  jaRevisei: (d) => { const a = acharTopico(d.id); if (!a) return; avancarEtapa(d.id); salvar(); aviso(`${esc(a.t.nome)}: ${ETAPAS[a.t.etapa].toLowerCase()}. Próxima revisão em ${a.t.proxRev ? dataCurta(a.t.proxRev) : '—'}.`); if (!revisoesVencidas().length) ui.folha = null; render(); },
   toggleQ: (d) => { const a = acharTopico(d.id); if (!a) return; a.t.questoes = a.t.questoes ? null : hoje(); salvar(); render(); },
   jaEstudei: () => { const a = (blocoLivre(ui.tempo) || {}).alvo; if (!a) return;
     if (a.tipo === 'questoesDisc') { for (const e of S.editais) for (const d of e.disciplinas) if (d.id === a.id) marcarQuestoes(d); aviso('Questões marcadas como feitas. A próxima sugestão já está aí.'); }

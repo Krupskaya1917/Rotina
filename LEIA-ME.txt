@@ -1,6 +1,19 @@
-ROTINA E ESTUDOS (versão 12)
+ROTINA E ESTUDOS (versão 13)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 13
+- Revisões: o aviso "Revisão para fazer" no Hoje abre a lista de revisões
+  vencidas, com "Revisar agora" (1 pomodoro) e "Já revisei". A linha do
+  concurso mostra quando a revisão vem antes da matéria nova.
+- Fechar um bloco de revisão como "Concluído" já marca a revisão e agenda
+  a próxima (1, 7 e 30 dias).
+- Ao fechar um bloco de matéria nova, o app pergunta se a teoria terminou.
+  Marcada, o tópico sai da fila e entra nas revisões.
+- Tópicos com teoria feita que estavam sem data de revisão ganharam
+  revisão para o dia seguinte.
+- A mesma revisão em dois editais aparece uma vez só.
+- No Hoje, saiu o "Fazer outra coisa": o "Trocar" faz o mesmo.
 
 NOVO NA VERSÃO 12 (inclui tudo das versões 8 a 11)
 - Etapas do tópico: Não iniciado → Teoria feita → Revisão 1 (+1 dia) →
