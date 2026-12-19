@@ -1,6 +1,11 @@
-ROTINA E ESTUDOS (versão 13)
+ROTINA E ESTUDOS (versão 14)
 Rotina do dia, pomodoro, concurso, idiomas, treino, motion, hobbies e tarefas.
 É um app separado do Pauta: banco próprio e login próprio.
+
+NOVO NA VERSÃO 14
+- Receita Federal (Auditor-Fiscal) entra com 0%, só para acompanhar as
+  notícias. Não entra nas sugestões. Para estudar, aumente a porcentagem
+  na Divisão entre editais e cole o conteúdo do edital.
 
 NOVO NA VERSÃO 13
 - Revisões: o aviso "Revisão para fazer" no Hoje abre a lista de revisões
